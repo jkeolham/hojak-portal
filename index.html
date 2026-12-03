@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>호작 (Hojak) 안드로이드 포털 앱</title>
+<style>
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; background:#10151d; color:#e8edf4; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+  .card { max-width:440px; width:100%; background:#18202c; border:1px solid #2a3544; border-radius:16px; padding:26px; box-shadow:0 16px 40px rgba(0,0,0,.45); }
+  h1 { margin:0 0 8px; font-size:24px; color:#e3a94c; }
+  p { color:#9fb0c3; font-size:14px; line-height:1.6; }
+  .btn { display:inline-block; margin-top:16px; background:#e3a94c; color:#10151d; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:10px; font-size:14px; }
+  .meta { margin-top:18px; font-size:12.5px; color:#8894a3; border-top:1px dashed #2a3544; padding-top:12px; white-space:pre-line; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚓ 호작 (Hojak) 포털 앱</h1>
+    <p>조행일지, 선사정보, 물때와날씨, 2027추천, 오픈런, 레시피를 하나의 안드로이드 앱에서 바로 이용하세요.</p>
+    <a id="dlBtn" class="btn" href="https://github.com/jkeolham/hojak-portal/releases/download/v1.0.6/Hojak-v1.0.6.apk">📥 최신 APK 다운로드</a>
+    <div id="verMeta" class="meta">최신 버전 불러오는 중...</div>
+  </div>
+  <script>
+    fetch('./version.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      document.getElementById('dlBtn').href = d.apkUrl;
+      document.getElementById('dlBtn').textContent = '📥 최신 APK 다운로드 (v' + d.versionName + ')';
+      document.getElementById('verMeta').textContent = '버전: v' + d.versionName + ' (code ' + d.versionCode + ')\n\n' + (d.releaseNotes || '');
+    }).catch(() => {});
+  </script>
+</body>
+</html>

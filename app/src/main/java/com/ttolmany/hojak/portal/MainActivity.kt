@@ -2,6 +2,7 @@ package com.ttolmany.hojak.portal
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.net.Uri
 import android.net.http.SslError
@@ -16,7 +17,10 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -24,17 +28,25 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.core.widget.ImageViewCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val URL_DIARY = "https://jkeol-ubuntu.tail364926.ts.net:8790"
         private const val URL_BOATS = "https://jkeolham.github.io/hojak-boats/"
-        private const val URL_RECIPES = "https://jkeolham.github.io/hojak-recipes/"
+        private const val URL_TIDE = "https://jkeolham.github.io/sea-fishing-calendar/"
         private const val URL_SEASON = "https://jkeolham.github.io/hojak-season-2027/"
         private const val URL_OPENRUN = "https://jkeolham.github.io/hojak-season-2027/openrun.html"
+        private const val URL_RECIPES = "https://jkeolham.github.io/hojak-recipes/"
+
+        private const val TAB_DIARY = 0
+        private const val TAB_BOATS = 1
+        private const val TAB_TIDE = 2
+        private const val TAB_SEASON = 3
+        private const val TAB_OPENRUN = 4
+        private const val TAB_RECIPES = 5
 
         private val HOJAK_DOMAINS = listOf(
             "tail364926.ts.net",
@@ -44,24 +56,36 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private data class NavTabViews(
+        val container: LinearLayout,
+        val icon: ImageView,
+        val label: TextView
+    )
+
     private lateinit var progressBar: ProgressBar
     private lateinit var webContainer: FrameLayout
-    private lateinit var bottomNav: BottomNavigationView
+    private lateinit var bottomNav: LinearLayout
+    private lateinit var tvAppVersion: TextView
+    private lateinit var btnAppUpdate: TextView
+    private lateinit var appUpdater: AppUpdater
 
-    // 5개 탭 각각의 독립된 컨테이너 (SwipeRefreshLayout + WebView)
+    // 6개 탭 각각의 독립된 컨테이너 (SwipeRefreshLayout + WebView)
     private lateinit var diarySwipe: SwipeRefreshLayout
     private lateinit var boatsSwipe: SwipeRefreshLayout
-    private lateinit var recipesSwipe: SwipeRefreshLayout
+    private lateinit var tideSwipe: SwipeRefreshLayout
     private lateinit var seasonSwipe: SwipeRefreshLayout
     private lateinit var openrunSwipe: SwipeRefreshLayout
+    private lateinit var recipesSwipe: SwipeRefreshLayout
 
     private lateinit var diaryWebView: WebView
     private lateinit var boatsWebView: WebView
-    private lateinit var recipesWebView: WebView
+    private lateinit var tideWebView: WebView
     private lateinit var seasonWebView: WebView
     private lateinit var openrunWebView: WebView
+    private lateinit var recipesWebView: WebView
 
-    private var currentTabId = R.id.menu_diary
+    private lateinit var navTabs: List<NavTabViews>
+    private var currentTabIndex = TAB_DIARY
     private var lastBackPressTime = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,16 +96,21 @@ class MainActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         webContainer = findViewById(R.id.webContainer)
         bottomNav = findViewById(R.id.bottomNav)
+        tvAppVersion = findViewById(R.id.tvAppVersion)
+        btnAppUpdate = findViewById(R.id.btnAppUpdate)
+
+        tvAppVersion.text = "⚓ 호작 v${BuildConfig.VERSION_NAME}"
+        appUpdater = AppUpdater(this)
+        btnAppUpdate.setOnClickListener {
+            appUpdater.checkForUpdates(silent = false)
+        }
 
         // 시스템 바(상단 상태바, 하단 제스처 내비게이션 바) 안전 영역(WindowInsets) 동적 패딩 적용
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
             val statusBarInset = insets.getInsets(WindowInsetsCompat.Type.statusBars())
             val navBarInset = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
 
-            // 상단 여백: 상태바 높이만큼 상단 패딩 적용 (상태바와 웹뷰 콘텐츠 겹침 방지 및 쾌적한 상단 여백)
             rootLayout.updatePadding(top = statusBarInset.top)
-
-            // 하단 여백: 시스템 제스처바/내비게이션바 높이만큼 바텀 내비게이션 하단 패딩 적용 (글자 겹침 방지)
             bottomNav.updatePadding(bottom = navBarInset.bottom)
 
             insets
@@ -90,6 +119,13 @@ class MainActivity : AppCompatActivity() {
         setupWebViews()
         setupBottomNav()
         setupBackNavigation()
+
+        // 앱 시작 시 백그라운드 버전 체크 (새 버전 발견 시 상단 버튼 강조 및 다이얼로그 안내)
+        appUpdater.checkForUpdates(silent = true) { remote ->
+            btnAppUpdate.text = "🆕 v${remote.versionName} 업데이트"
+            btnAppUpdate.setBackgroundColor(ContextCompat.getColor(this, R.color.accent_amber))
+            btnAppUpdate.setTextColor(ContextCompat.getColor(this, R.color.bg_navy))
+        }
     }
 
     private fun setupWebViews() {
@@ -106,12 +142,12 @@ class MainActivity : AppCompatActivity() {
         boatsSwipe.visibility = View.GONE
         webContainer.addView(boatsSwipe)
 
-        // 3. 집밥 레시피 노트
-        val (rSwipe, rWv) = createWebViewTab(URL_RECIPES)
-        recipesSwipe = rSwipe
-        recipesWebView = rWv
-        recipesSwipe.visibility = View.GONE
-        webContainer.addView(recipesSwipe)
+        // 3. 물때와날씨 (바다낚시 최적화 조석 달력)
+        val (tSwipe, tWv) = createWebViewTab(URL_TIDE)
+        tideSwipe = tSwipe
+        tideWebView = tWv
+        tideSwipe.visibility = View.GONE
+        webContainer.addView(tideSwipe)
 
         // 4. 2027 쭈갑시즌 예약 추천일
         val (sSwipe, sWv) = createWebViewTab(URL_SEASON)
@@ -126,6 +162,13 @@ class MainActivity : AppCompatActivity() {
         openrunWebView = oWv
         openrunSwipe.visibility = View.GONE
         webContainer.addView(openrunSwipe)
+
+        // 6. 집밥 레시피 노트 (맨 오른쪽 끝)
+        val (rSwipe, rWv) = createWebViewTab(URL_RECIPES)
+        recipesSwipe = rSwipe
+        recipesWebView = rWv
+        recipesSwipe.visibility = View.GONE
+        webContainer.addView(recipesSwipe)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -196,13 +239,11 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 private fun handleUrlNavigation(view: WebView?, url: String): Boolean {
-                    // Hojak 생태계 도메인은 웹뷰 내부에서 로딩
                     val isHojakDomain = HOJAK_DOMAINS.any { domain -> url.contains(domain, ignoreCase = true) }
                     if (isHojakDomain) {
                         return false
                     }
 
-                    // 외부 선사 예약 사이트, 윈디, 바다타임, 유튜브 등은 외부 기본 브라우저로 실행
                     try {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
                             addCategory(Intent.CATEGORY_BROWSABLE)
@@ -231,7 +272,6 @@ class MainActivity : AppCompatActivity() {
 
                 @SuppressLint("WebViewClientOnReceivedSslError")
                 override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
-                    // Tailscale MagicDNS 등 사설 HTTPS 환경 호환을 위한 핸들링
                     val host = Uri.parse(error?.url ?: "").host ?: ""
                     if (host.contains("tail364926.ts.net") || host.contains("localhost")) {
                         handler?.proceed()
@@ -242,7 +282,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 스크롤이 최상단일 때만 스와이프 리프레시 활성화
         swipe.setOnChildScrollUpCallback { _, _ -> webView.scrollY > 0 }
         swipe.setOnRefreshListener { webView.reload() }
         swipe.addView(webView)
@@ -252,31 +291,57 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNav() {
-        bottomNav.setOnItemSelectedListener { item ->
-            if (item.itemId == currentTabId) {
-                // 이미 선택된 탭을 다시 누른 경우: 최상단으로 부드럽게 스크롤
-                getActiveWebView().scrollTo(0, 0)
-                return@setOnItemSelectedListener true
+        navTabs = listOf(
+            NavTabViews(findViewById(R.id.tabDiary), findViewById(R.id.iconDiary), findViewById(R.id.labelDiary)),
+            NavTabViews(findViewById(R.id.tabBoats), findViewById(R.id.iconBoats), findViewById(R.id.labelBoats)),
+            NavTabViews(findViewById(R.id.tabTide), findViewById(R.id.iconTide), findViewById(R.id.labelTide)),
+            NavTabViews(findViewById(R.id.tabSeason), findViewById(R.id.iconSeason), findViewById(R.id.labelSeason)),
+            NavTabViews(findViewById(R.id.tabOpenrun), findViewById(R.id.iconOpenrun), findViewById(R.id.labelOpenrun)),
+            NavTabViews(findViewById(R.id.tabRecipes), findViewById(R.id.iconRecipes), findViewById(R.id.labelRecipes))
+        )
+
+        navTabs.forEachIndexed { index, tab ->
+            tab.container.setOnClickListener {
+                selectTab(index)
             }
-
-            currentTabId = item.itemId
-            diarySwipe.visibility = if (currentTabId == R.id.menu_diary) View.VISIBLE else View.GONE
-            boatsSwipe.visibility = if (currentTabId == R.id.menu_boats) View.VISIBLE else View.GONE
-            recipesSwipe.visibility = if (currentTabId == R.id.menu_recipes) View.VISIBLE else View.GONE
-            seasonSwipe.visibility = if (currentTabId == R.id.menu_season) View.VISIBLE else View.GONE
-            openrunSwipe.visibility = if (currentTabId == R.id.menu_openrun) View.VISIBLE else View.GONE
-
-            progressBar.visibility = View.GONE
-            true
         }
+
+        selectTab(TAB_DIARY)
+    }
+
+    private fun selectTab(index: Int) {
+        if (index == currentTabIndex && diarySwipe.visibility == View.VISIBLE && index == TAB_DIARY) {
+            // 초기 설정 시에는 스크롤하지 않음, 이미 선택된 탭 재클릭 시에만 최상단 스크롤
+        } else if (index == currentTabIndex) {
+            getActiveWebView().scrollTo(0, 0)
+            return
+        }
+
+        currentTabIndex = index
+        val swipes = listOf(diarySwipe, boatsSwipe, tideSwipe, seasonSwipe, openrunSwipe, recipesSwipe)
+        swipes.forEachIndexed { i, swipe ->
+            swipe.visibility = if (i == index) View.VISIBLE else View.GONE
+        }
+
+        val activeColor = ContextCompat.getColor(this, R.color.accent_amber)
+        val inactiveColor = ContextCompat.getColor(this, R.color.text_dim)
+
+        navTabs.forEachIndexed { i, tab ->
+            val color = if (i == index) activeColor else inactiveColor
+            ImageViewCompat.setImageTintList(tab.icon, ColorStateList.valueOf(color))
+            tab.label.setTextColor(color)
+        }
+
+        progressBar.visibility = View.GONE
     }
 
     private fun getActiveWebView(): WebView {
-        return when (currentTabId) {
-            R.id.menu_boats -> boatsWebView
-            R.id.menu_recipes -> recipesWebView
-            R.id.menu_season -> seasonWebView
-            R.id.menu_openrun -> openrunWebView
+        return when (currentTabIndex) {
+            TAB_BOATS -> boatsWebView
+            TAB_TIDE -> tideWebView
+            TAB_SEASON -> seasonWebView
+            TAB_OPENRUN -> openrunWebView
+            TAB_RECIPES -> recipesWebView
             else -> diaryWebView
         }
     }
@@ -286,19 +351,16 @@ class MainActivity : AppCompatActivity() {
             override fun handleOnBackPressed() {
                 val activeWv = getActiveWebView()
 
-                // 1. 현재 웹뷰에 뒤로갈 히스토리가 있으면 이전 페이지로
                 if (activeWv.canGoBack()) {
                     activeWv.goBack()
                     return
                 }
 
-                // 2. 다른 탭에서 히스토리가 소진되면 첫 번째 탭(조행일지)으로 전환
-                if (currentTabId != R.id.menu_diary) {
-                    bottomNav.selectedItemId = R.id.menu_diary
+                if (currentTabIndex != TAB_DIARY) {
+                    selectTab(TAB_DIARY)
                     return
                 }
 
-                // 3. 첫 번째 탭의 최상단에서 2초 내 재입력 시 안전 종료
                 val now = System.currentTimeMillis()
                 if (now - lastBackPressTime < 2000L) {
                     finish()
@@ -312,22 +374,23 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        // 웹 스토리지 및 쿠키의 디스크 즉시 동기화(Flush)
         CookieManager.getInstance().flush()
         if (::diaryWebView.isInitialized) diaryWebView.onPause()
         if (::boatsWebView.isInitialized) boatsWebView.onPause()
-        if (::recipesWebView.isInitialized) recipesWebView.onPause()
+        if (::tideWebView.isInitialized) tideWebView.onPause()
         if (::seasonWebView.isInitialized) seasonWebView.onPause()
         if (::openrunWebView.isInitialized) openrunWebView.onPause()
+        if (::recipesWebView.isInitialized) recipesWebView.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         if (::diaryWebView.isInitialized) diaryWebView.onResume()
         if (::boatsWebView.isInitialized) boatsWebView.onResume()
-        if (::recipesWebView.isInitialized) recipesWebView.onResume()
+        if (::tideWebView.isInitialized) tideWebView.onResume()
         if (::seasonWebView.isInitialized) seasonWebView.onResume()
         if (::openrunWebView.isInitialized) openrunWebView.onResume()
+        if (::recipesWebView.isInitialized) recipesWebView.onResume()
     }
 
     override fun onDestroy() {
@@ -335,8 +398,9 @@ class MainActivity : AppCompatActivity() {
         CookieManager.getInstance().flush()
         if (::diaryWebView.isInitialized) diaryWebView.destroy()
         if (::boatsWebView.isInitialized) boatsWebView.destroy()
-        if (::recipesWebView.isInitialized) recipesWebView.destroy()
+        if (::tideWebView.isInitialized) tideWebView.destroy()
         if (::seasonWebView.isInitialized) seasonWebView.destroy()
         if (::openrunWebView.isInitialized) openrunWebView.destroy()
+        if (::recipesWebView.isInitialized) recipesWebView.destroy()
     }
 }
