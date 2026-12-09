@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.0.6",
-  "apkUrl": "https://github.com/jkeolham/hojak-portal/releases/download/v1.0.6/Hojak-v1.0.6.apk",
-  "releaseNotes": "• 하단 탭 6개 개편 (물때와날씨 탭 추가, 레시피 우측 끝 이동)\n• 앱 내 원클릭 업데이트 확인 및 자동 다운로드·설치 기능 추가"
+  "versionCode": 8,
+  "versionName": "1.0.7",
+  "apkUrl": "https://github.com/jkeolham/hojak-portal/releases/download/v1.0.7/Hojak-v1.0.7.apk",
+  "releaseNotes": "• 2027추천 및 오픈런 탭을 N100 Tailscale 내부망 전용 보안 접속으로 전환"
 }
