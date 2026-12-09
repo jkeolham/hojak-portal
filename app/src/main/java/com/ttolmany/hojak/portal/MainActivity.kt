@@ -37,8 +37,8 @@ class MainActivity : AppCompatActivity() {
         private const val URL_DIARY = "https://jkeol-ubuntu.tail364926.ts.net:8790"
         private const val URL_BOATS = "https://jkeolham.github.io/hojak-boats/"
         private const val URL_TIDE = "https://jkeolham.github.io/sea-fishing-calendar/"
-        private const val URL_SEASON = "https://jkeolham.github.io/hojak-season-2027/"
-        private const val URL_OPENRUN = "https://jkeolham.github.io/hojak-season-2027/openrun.html"
+        private const val URL_SEASON = "https://jkeol-ubuntu.tail364926.ts.net:8790/season-2027/"
+        private const val URL_OPENRUN = "https://jkeol-ubuntu.tail364926.ts.net:8790/season-2027/openrun.html"
         private const val URL_RECIPES = "https://jkeolham.github.io/hojak-recipes/"
 
         private const val TAB_DIARY = 0
