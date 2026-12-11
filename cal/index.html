@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JKHam Calendar Screensaver</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: rgba(20, 27, 41, 0.78);
+    --border: rgba(148, 163, 184, 0.14);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --today-bg: rgba(96, 165, 250, 0.16);
+    --today-ring: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 18% 20%, #151e30 0%, var(--bg) 65%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  .denied {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 20px;
+  }
+  .stage {
+    width: 100vw; height: 100vh;
+    padding: 3.2vh 3.5vw;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2.4vw;
+    transition: transform 2s ease;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 2.6vh 2.2vw;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(12px);
+    min-height: 0;
+  }
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2vh;
+  }
+  .month-title {
+    font-size: clamp(24px, 2.8vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: clamp(12px, 1vw, 15px);
+    color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: clamp(12px, 1vw, 15px);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 1vh;
+  }
+  .weekdays div:first-child { color: #f87171; }
+  .weekdays div:last-child { color: #60a5fa; }
+
+  .days-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 6px;
+    min-height: 0;
+  }
+  .day-cell {
+    border-radius: 12px;
+    padding: 7px 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .day-cell.other-month { opacity: 0.32; }
+  .day-cell.today {
+    background: var(--today-bg);
+    border-color: var(--today-ring);
+  }
+  .day-num {
+    font-size: clamp(13px, 1.15vw, 18px);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .day-cell.sun .day-num, .day-cell.holiday .day-num { color: #f87171; }
+  .day-cell.sat .day-num { color: #60a5fa; }
+  .day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .chip {
+    font-size: clamp(10px, 0.82vw, 13px);
+    line-height: 1.25;
+    padding: 2px 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid #60a5fa;
+  }
+
+  .clock-box {
+    padding-bottom: 2.2vh;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2vh;
+  }
+  .clock-time {
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+  .clock-date {
+    margin-top: 6px;
+    font-size: clamp(15px, 1.35vw, 22px);
+    color: var(--muted);
+  }
+  .agenda-title {
+    font-size: clamp(16px, 1.35vw, 22px);
+    font-weight: 700;
+    margin-bottom: 1.4vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sync-meta {
+    font-size: clamp(11px, 0.85vw, 13px);
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .agenda-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vh;
+    overflow: hidden;
+  }
+  .agenda-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 1.1vh 1vw;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 4px solid #60a5fa;
+  }
+  .agenda-date {
+    min-width: 72px;
+    font-size: clamp(12px, 0.95vw, 15px);
+    font-weight: 700;
+    color: #93c5fd;
+  }
+  .agenda-body { flex: 1; min-width: 0; }
+  .agenda-name {
+    font-size: clamp(14px, 1.15vw, 18px);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agenda-sub {
+    margin-top: 2px;
+    font-size: clamp(11px, 0.88vw, 14px);
+    color: var(--muted);
+  }
+  .empty {
+    color: var(--muted);
+    font-size: clamp(14px, 1.1vw, 18px);
+    padding: 2vh 0;
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage" style="display:none;">
+    <div class="panel">
+      <div class="cal-header">
+        <div class="month-title" id="monthTitle">--</div>
+        <div class="legend">
+          <span><i class="dot" style="background:#60a5fa"></i>내 일정</span>
+          <span><i class="dot" style="background:#f97316"></i>가족</span>
+          <span><i class="dot" style="background:#f43f5e"></i>공휴일</span>
+        </div>
+      </div>
+      <div class="weekdays">
+        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="clock-box">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">불러오는 중...</div>
+      </div>
+      <div class="agenda-title">
+        <span>다가오는 일정</span>
+        <span class="sync-meta" id="syncMeta">동기화 중...</span>
+      </div>
+      <div class="agenda-list" id="agendaList"></div>
+    </div>
+  </div>
+  <div class="denied" id="denied" style="display:none;">Access Denied</div>
+
+<script>
+  const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  const params = new URLSearchParams(window.location.search);
+  const KEY = params.get('key') || '';
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clockTime').textContent =
+      pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+    document.getElementById('clockDate').textContent =
+      now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WEEKDAYS[now.getDay()] + ')';
+  }
+
+  function dateKey(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function render(data) {
+    document.getElementById('denied').style.display = 'none';
+    document.getElementById('stage').style.display = 'grid';
+
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth() + 1;
+    const todayStr = dateKey(now);
+
+    document.getElementById('monthTitle').textContent = curYear + '년 ' + curMonth + '월';
+    document.getElementById('syncMeta').textContent = '동기화 ' + data.updatedAt;
+
+    const eventsByDay = {};
+    data.events.forEach(ev => {
+      let cur = new Date(ev.startDate + 'T00:00:00');
+      const end = new Date(ev.endDate + 'T00:00:00');
+      while (cur <= end) {
+        const k = dateKey(cur);
+        if (!eventsByDay[k]) eventsByDay[k] = [];
+        eventsByDay[k].push(ev);
+        cur.setDate(cur.getDate() + 1);
+      }
+    });
+
+    const grid = document.getElementById('daysGrid');
+    grid.innerHTML = '';
+
+    const firstDay = new Date(curYear, curMonth - 1, 1);
+    const start = new Date(firstDay);
+    start.setDate(start.getDate() - start.getDay());
+
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const k = dateKey(d);
+      const dow = d.getDay();
+      const dayEvs = eventsByDay[k] || [];
+      const hasHoliday = dayEvs.some(e => e.type === 'holiday');
+
+      const cell = document.createElement('div');
+      cell.className = 'day-cell' +
+        (d.getMonth() !== (curMonth - 1) ? ' other-month' : '') +
+        (k === todayStr ? ' today' : '') +
+        (dow === 0 ? ' sun' : '') +
+        (dow === 6 ? ' sat' : '') +
+        (hasHoliday ? ' holiday' : '');
+
+      const num = document.createElement('div');
+      num.className = 'day-num';
+      num.textContent = d.getDate();
+      cell.appendChild(num);
+
+      const box = document.createElement('div');
+      box.className = 'day-events';
+      dayEvs.slice(0, 3).forEach(ev => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.style.borderLeftColor = ev.color;
+        chip.textContent = (ev.startTime ? ev.startTime + ' ' : '') + ev.title;
+        box.appendChild(chip);
+      });
+      if (dayEvs.length > 3) {
+        const more = document.createElement('div');
+        more.style.fontSize = '11px';
+        more.style.color = '#94a3b8';
+        more.textContent = '+' + (dayEvs.length - 3) + '개 더';
+        box.appendChild(more);
+      }
+      cell.appendChild(box);
+      grid.appendChild(cell);
+    }
+
+    const todayDate = new Date(todayStr + 'T00:00:00');
+    const upcoming = data.events.filter(ev => ev.endDate >= todayStr).slice(0, 8);
+    const agenda = document.getElementById('agendaList');
+    agenda.innerHTML = '';
+
+    if (upcoming.length === 0) {
+      agenda.innerHTML = '<div class="empty">다가오는 일정이 없어요.</div>';
+      return;
+    }
+
+    upcoming.forEach(ev => {
+      const sDate = new Date(ev.startDate + 'T00:00:00');
+      const diff = Math.round((sDate - todayDate) / 86400000);
+      let badge = ev.startDate.slice(5).replace('-', '/');
+      if (diff <= 0) badge = '오늘';
+      else if (diff === 1) badge = '내일';
+      else if (diff <= 7) badge = 'D-' + diff;
+
+      const item = document.createElement('div');
+      item.className = 'agenda-item';
+      item.style.borderLeftColor = ev.color;
+
+      const dateEl = document.createElement('div');
+      dateEl.className = 'agenda-date';
+      dateEl.textContent = badge;
+
+      const body = document.createElement('div');
+      body.className = 'agenda-body';
+
+      const name = document.createElement('div');
+      name.className = 'agenda-name';
+      name.textContent = ev.title;
+
+      const sub = document.createElement('div');
+      sub.className = 'agenda-sub';
+      sub.textContent = ev.label + (ev.allDay ? ' · 종일' : (' · ' + ev.startTime)) + (ev.location ? ' · ' + ev.location : '');
+
+      body.appendChild(name);
+      body.appendChild(sub);
+      item.appendChild(dateEl);
+      item.appendChild(body);
+      agenda.appendChild(item);
+    });
+  }
+
+  async function decryptData(encObj, passphrase) {
+    const salt = b64ToBytes(encObj.salt);
+    const iv = b64ToBytes(encObj.iv);
+    const ct = b64ToBytes(encObj.ct);
+    const km = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(passphrase),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+      km,
+      { name: 'AES-CBC', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, aesKey, ct);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+
+  async function loadData() {
+    if (!KEY) {
+      document.getElementById('stage').style.display = 'none';
+      document.getElementById('denied').style.display = 'flex';
+      return;
+    }
+    try {
+      const res = await fetch('./data.enc?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('fetch failed');
+      const encObj = await res.json();
+      const data = await decryptData(encObj, KEY);
+      render(data);
+    } catch (e) {
+      document.getElementById('stage').style.display = 'none';
+      document.getElementById('denied').style.display = 'flex';
+    }
+  }
+
+  function shiftStage() {
+    const x = Math.floor(Math.random() * 12) - 6;
+    const y = Math.floor(Math.random() * 10) - 5;
+    document.getElementById('stage').style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  loadData();
+  setInterval(loadData, 10 * 60 * 1000);
+  setInterval(shiftStage, 3 * 60 * 1000);
+</script>
+</body>
+</html>
