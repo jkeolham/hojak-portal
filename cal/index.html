@@ -3,20 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JKHam Calendar &amp; AI Control Screensaver</title>
+<title>JKHam Calendar Screensaver</title>
 <style>
   :root {
     --bg: #0b0f17;
-    --panel: rgba(20, 27, 41, 0.80);
-    --card: rgba(30, 41, 59, 0.68);
-    --border: rgba(148, 163, 184, 0.15);
+    --panel: rgba(20, 27, 41, 0.78);
+    --border: rgba(148, 163, 184, 0.14);
     --text: #f1f5f9;
     --muted: #94a3b8;
     --today-bg: rgba(96, 165, 250, 0.16);
     --today-ring: #60a5fa;
-    --ok: #22c55e;
-    --warn: #f59e0b;
-    --idle: #64748b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -34,371 +30,207 @@
   }
   .stage {
     width: 100vw; height: 100vh;
-    padding: 2.2vh 1.8vw;
+    padding: 3.2vh 3.5vw;
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 1.2vw;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2.4vw;
     transition: transform 2s ease;
   }
   .panel {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2vh 1.4vw;
+    border-radius: 22px;
+    padding: 2.6vh 2.2vw;
     display: flex;
     flex-direction: column;
     backdrop-filter: blur(12px);
     min-height: 0;
   }
-
-  /* ── 좌측 50%: 월간 달력 영역 ── */
   .cal-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 1.4vh;
+    margin-bottom: 2vh;
   }
   .month-title {
-    font-size: clamp(22px, 2.2vw, 34px);
+    font-size: clamp(24px, 2.8vw, 42px);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
   .legend {
     display: flex;
-    gap: 12px;
-    font-size: clamp(11px, 0.85vw, 13px);
+    gap: 14px;
+    font-size: clamp(12px, 1vw, 15px);
     color: var(--muted);
   }
-  .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
   .weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 0.45vw;
-    margin-bottom: 0.7vh;
     text-align: center;
-    font-size: clamp(11px, 0.9vw, 13px);
-    color: var(--muted);
+    font-size: clamp(12px, 1vw, 15px);
     font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 1vh;
   }
-  .weekdays .sun { color: #f87171; }
-  .weekdays .sat { color: #60a5fa; }
+  .weekdays div:first-child { color: #f87171; }
+  .weekdays div:last-child { color: #60a5fa; }
 
   .days-grid {
     flex: 1;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     grid-template-rows: repeat(6, 1fr);
-    gap: 0.45vw;
+    gap: 6px;
     min-height: 0;
   }
   .day-cell {
-    background: rgba(15, 23, 42, 0.48);
-    border: 1px solid rgba(148, 163, 184, 0.08);
-    border-radius: 10px;
-    padding: 0.55vh 0.45vw;
+    border-radius: 12px;
+    padding: 7px 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     min-height: 0;
   }
-  .day-cell.other-month { opacity: 0.28; }
+  .day-cell.other-month { opacity: 0.32; }
   .day-cell.today {
     background: var(--today-bg);
-    border: 1.5px solid var(--today-ring);
+    border-color: var(--today-ring);
   }
   .day-num {
-    font-size: clamp(12px, 1vw, 15px);
-    font-weight: 700;
-    margin-bottom: 0.35vh;
-    line-height: 1.1;
+    font-size: clamp(13px, 1.15vw, 18px);
+    font-weight: 600;
+    margin-bottom: 4px;
   }
   .day-cell.sun .day-num, .day-cell.holiday .day-num { color: #f87171; }
   .day-cell.sat .day-num { color: #60a5fa; }
-  .day-cell.today .day-num { color: #93c5fd; }
-
   .day-events {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     overflow: hidden;
   }
   .chip {
-    font-size: clamp(10px, 0.78vw, 12px);
+    font-size: clamp(10px, 0.82vw, 13px);
     line-height: 1.25;
     padding: 2px 5px;
-    border-radius: 4px;
+    border-radius: 5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255,255,255,0.06);
     border-left: 3px solid #60a5fa;
   }
 
-  /* ── 중앙 25%: 시계 + 다가오는 일정 ── */
-  .mid-panel {
-    gap: 1.6vh;
-  }
   .clock-box {
+    padding-bottom: 2.2vh;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 1.6vh;
+    margin-bottom: 2vh;
   }
   .clock-time {
-    font-size: clamp(32px, 3.2vw, 52px);
+    font-size: clamp(42px, 5vw, 76px);
     font-weight: 700;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
     line-height: 1.05;
   }
   .clock-date {
-    margin-top: 0.7vh;
-    font-size: clamp(13px, 1.05vw, 17px);
+    margin-top: 6px;
+    font-size: clamp(15px, 1.35vw, 22px);
     color: var(--muted);
-    font-weight: 500;
-  }
-  .sync-meta {
-    margin-top: 0.5vh;
-    font-size: clamp(11px, 0.8vw, 12.5px);
-    color: rgba(148, 163, 184, 0.65);
   }
   .agenda-title {
-    font-size: clamp(13px, 1.05vw, 16px);
+    font-size: clamp(16px, 1.35vw, 22px);
     font-weight: 700;
+    margin-bottom: 1.4vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sync-meta {
+    font-size: clamp(11px, 0.85vw, 13px);
     color: var(--muted);
-    margin-bottom: 0.8vh;
+    font-weight: 400;
   }
   .agenda-list {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.8vh;
+    gap: 1.1vh;
     overflow: hidden;
-    min-height: 0;
   }
   .agenda-item {
     display: flex;
-    align-items: center;
-    gap: 0.7vw;
-    padding: 0.9vh 0.75vw;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.55);
-    border-left: 3.5px solid #60a5fa;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 1.1vh 1vw;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 4px solid #60a5fa;
   }
   .agenda-date {
-    font-size: clamp(11px, 0.85vw, 13px);
+    min-width: 72px;
+    font-size: clamp(12px, 0.95vw, 15px);
     font-weight: 700;
-    min-width: 46px;
     color: #93c5fd;
-    font-variant-numeric: tabular-nums;
   }
   .agenda-body { flex: 1; min-width: 0; }
   .agenda-name {
-    font-size: clamp(12.5px, 0.95vw, 15px);
+    font-size: clamp(14px, 1.15vw, 18px);
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .agenda-sub {
-    font-size: clamp(10.5px, 0.78vw, 12px);
-    color: var(--muted);
     margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: clamp(11px, 0.88vw, 14px);
+    color: var(--muted);
   }
   .empty {
     color: var(--muted);
-    font-size: 13px;
-    padding: 1.5vh 0;
-  }
-
-  /* ── 우측 25%: 영문 AI 비서 관제 대시보드 ── */
-  .agents-panel {
-    gap: 1.3vh;
-  }
-  .ai-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1vh;
-  }
-  .ai-title {
-    font-size: clamp(13px, 1.08vw, 17px);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #e2e8f0;
-  }
-  .ai-sync {
-    font-size: clamp(10px, 0.75vw, 12px);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .group-block {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7vh;
-    min-height: 0;
-  }
-  .group-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .group-pill {
-    font-size: clamp(10px, 0.78vw, 11.5px);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: rgba(96, 165, 250, 0.16);
-    color: #93c5fd;
-  }
-  .group-pill.muse {
-    background: rgba(168, 85, 247, 0.18);
-    color: #d8b4fe;
-  }
-  .group-count {
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .agents-stack {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7vh;
-    min-height: 0;
-  }
-  .agent-card {
-    flex: 1;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.85vh 0.9vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.45vh;
-    min-height: 0;
-  }
-  .agent-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-  }
-  .agent-name {
-    font-size: clamp(13px, 1.05vw, 17px);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-  .status-badge {
-    font-size: clamp(9.5px, 0.72vw, 11px);
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 999px;
-    letter-spacing: 0.05em;
-  }
-  .status-ACTIVE {
-    background: rgba(34, 197, 94, 0.18);
-    color: #4ade80;
-    border: 1px solid rgba(34, 197, 94, 0.35);
-  }
-  .status-IDLE {
-    background: rgba(100, 116, 139, 0.22);
-    color: #94a3b8;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-  }
-  .status-WARN {
-    background: rgba(245, 158, 11, 0.22);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.4);
-  }
-  .agent-metrics {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: clamp(10.5px, 0.8vw, 12.5px);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .agent-metrics b {
-    color: var(--text);
-    font-weight: 600;
+    font-size: clamp(14px, 1.1vw, 18px);
+    padding: 2vh 0;
   }
 </style>
 </head>
 <body>
   <div class="stage" id="stage" style="display:none;">
-    <!-- 50% (1/2): 월간 달력 영역 -->
-    <div class="panel cal-panel">
+    <div class="panel">
       <div class="cal-header">
-        <div class="month-title" id="monthTitle">-</div>
+        <div class="month-title" id="monthTitle">--</div>
         <div class="legend">
-          <span><i class="dot" style="background:#60a5fa"></i>개인</span>
-          <span><i class="dot" style="background:#a78bfa"></i>가족</span>
-          <span><i class="dot" style="background:#f87171"></i>공휴일</span>
+          <span><i class="dot" style="background:#60a5fa"></i>내 일정</span>
+          <span><i class="dot" style="background:#f97316"></i>가족</span>
+          <span><i class="dot" style="background:#f43f5e"></i>공휴일</span>
         </div>
       </div>
       <div class="weekdays">
-        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
       </div>
       <div class="days-grid" id="daysGrid"></div>
     </div>
 
-    <!-- 25% (1/4): 시계 + 다가오는 일정 -->
-    <div class="panel mid-panel">
+    <div class="panel">
       <div class="clock-box">
-        <div class="clock-time" id="clockTime">00:00:00</div>
-        <div class="clock-date" id="clockDate">-</div>
-        <div class="sync-meta" id="syncMeta">동기화 대기 중...</div>
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">불러오는 중...</div>
       </div>
-      <div style="flex:1; display:flex; flex-direction:column; min-height:0;">
-        <div class="agenda-title">다가오는 일정</div>
-        <div class="agenda-list" id="agendaList"></div>
+      <div class="agenda-title">
+        <span>다가오는 일정</span>
+        <span class="sync-meta" id="syncMeta">동기화 중...</span>
       </div>
-    </div>
-
-    <!-- 25% (1/4): 영문 AI 비서 관제 대시보드 -->
-    <div class="panel agents-panel">
-      <div class="ai-header">
-        <div class="ai-title">AI ASSISTANT CONTROL</div>
-        <div class="ai-sync" id="aiSyncMeta">Sync -</div>
-      </div>
-
-      <div class="group-block">
-        <div class="group-head">
-          <span class="group-pill">PICKLE</span>
-          <span class="group-count" id="pickleSummary">0 ACTIVE</span>
-        </div>
-        <div class="agents-stack" id="pickleAgents"></div>
-      </div>
-
-      <div class="group-block">
-        <div class="group-head">
-          <span class="group-pill muse">MUSE</span>
-          <span class="group-count" id="museSummary">0 ACTIVE</span>
-        </div>
-        <div class="agents-stack" id="museAgents"></div>
-      </div>
+      <div class="agenda-list" id="agendaList"></div>
     </div>
   </div>
   <div class="denied" id="denied" style="display:none;">Access Denied</div>
 
 <script>
   const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
-  const DEFAULT_AGENTS = [
-    { id: 'may', name: 'May', group: 'pickle', status: 'IDLE', today_count: 0, last_active_at: '-' },
-    { id: 'woni', name: 'Woni', group: 'pickle', status: 'IDLE', today_count: 0, last_active_at: '-' },
-    { id: 'iu', name: 'IU', group: 'pickle', status: 'IDLE', today_count: 0, last_active_at: '-' },
-    { id: 'minami', name: 'Minami', group: 'muse', status: 'IDLE', today_count: 0, last_active_at: '-' },
-    { id: 'jena', name: 'Jena', group: 'muse', status: 'IDLE', today_count: 0, last_active_at: '-' },
-    { id: 'liv', name: 'Liv', group: 'muse', status: 'IDLE', today_count: 0, last_active_at: '-' }
-  ];
-
   const params = new URLSearchParams(window.location.search);
   const KEY = params.get('key') || '';
 
@@ -422,52 +254,6 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
-  function renderAgentGroup(mountId, summaryId, list) {
-    const mount = document.getElementById(mountId);
-    const summaryEl = document.getElementById(summaryId);
-    if (!mount) return;
-    mount.innerHTML = '';
-
-    const activeCount = list.filter(a => a.status === 'ACTIVE').length;
-    if (summaryEl) summaryEl.textContent = activeCount + ' ACTIVE';
-
-    list.forEach(a => {
-      const st = (a.status === 'ACTIVE' || a.status === 'WARN') ? a.status : 'IDLE';
-      const card = document.createElement('div');
-      card.className = 'agent-card';
-
-      const top = document.createElement('div');
-      top.className = 'agent-top';
-
-      const nameEl = document.createElement('div');
-      nameEl.className = 'agent-name';
-      nameEl.textContent = a.name || a.id;
-
-      const badge = document.createElement('span');
-      badge.className = 'status-badge status-' + st;
-      badge.textContent = st;
-
-      top.appendChild(nameEl);
-      top.appendChild(badge);
-
-      const metrics = document.createElement('div');
-      metrics.className = 'agent-metrics';
-
-      const leftM = document.createElement('span');
-      leftM.innerHTML = 'Today <b>' + (Number(a.today_count) || 0) + '</b>';
-
-      const rightM = document.createElement('span');
-      rightM.innerHTML = 'Last <b>' + (a.last_active_at || '-') + '</b>';
-
-      metrics.appendChild(leftM);
-      metrics.appendChild(rightM);
-
-      card.appendChild(top);
-      card.appendChild(metrics);
-      mount.appendChild(card);
-    });
-  }
-
   function render(data) {
     document.getElementById('denied').style.display = 'none';
     document.getElementById('stage').style.display = 'grid';
@@ -478,12 +264,10 @@
     const todayStr = dateKey(now);
 
     document.getElementById('monthTitle').textContent = curYear + '년 ' + curMonth + '월';
-    document.getElementById('syncMeta').textContent = '동기화 ' + (data.updatedAt || '-');
-    document.getElementById('aiSyncMeta').textContent = 'Sync ' + (data.updatedAt || '-');
+    document.getElementById('syncMeta').textContent = '동기화 ' + data.updatedAt;
 
-    // 1. 달력 그리드 렌더링
     const eventsByDay = {};
-    (data.events || []).forEach(ev => {
+    data.events.forEach(ev => {
       let cur = new Date(ev.startDate + 'T00:00:00');
       const end = new Date(ev.endDate + 'T00:00:00');
       while (cur <= end) {
@@ -533,7 +317,7 @@
       });
       if (dayEvs.length > 3) {
         const more = document.createElement('div');
-        more.style.fontSize = '10.5px';
+        more.style.fontSize = '11px';
         more.style.color = '#94a3b8';
         more.textContent = '+' + (dayEvs.length - 3) + '개 더';
         box.appendChild(more);
@@ -542,56 +326,49 @@
       grid.appendChild(cell);
     }
 
-    // 2. 다가오는 일정 렌더링
     const todayDate = new Date(todayStr + 'T00:00:00');
-    const upcoming = (data.events || []).filter(ev => ev.endDate >= todayStr).slice(0, 8);
+    const upcoming = data.events.filter(ev => ev.endDate >= todayStr).slice(0, 8);
     const agenda = document.getElementById('agendaList');
     agenda.innerHTML = '';
 
     if (upcoming.length === 0) {
       agenda.innerHTML = '<div class="empty">다가오는 일정이 없어요.</div>';
-    } else {
-      upcoming.forEach(ev => {
-        const sDate = new Date(ev.startDate + 'T00:00:00');
-        const diff = Math.round((sDate - todayDate) / 86400000);
-        let badge = ev.startDate.slice(5).replace('-', '/');
-        if (diff <= 0) badge = '오늘';
-        else if (diff === 1) badge = '내일';
-        else if (diff <= 7) badge = 'D-' + diff;
-
-        const item = document.createElement('div');
-        item.className = 'agenda-item';
-        item.style.borderLeftColor = ev.color;
-
-        const dateEl = document.createElement('div');
-        dateEl.className = 'agenda-date';
-        dateEl.textContent = badge;
-
-        const body = document.createElement('div');
-        body.className = 'agenda-body';
-
-        const name = document.createElement('div');
-        name.className = 'agenda-name';
-        name.textContent = ev.title;
-
-        const sub = document.createElement('div');
-        sub.className = 'agenda-sub';
-        sub.textContent = ev.label + (ev.allDay ? ' · 종일' : (' · ' + ev.startTime)) + (ev.location ? ' · ' + ev.location : '');
-
-        body.appendChild(name);
-        body.appendChild(sub);
-        item.appendChild(dateEl);
-        item.appendChild(body);
-        agenda.appendChild(item);
-      });
+      return;
     }
 
-    // 3. 영문 AI 비서 관제 대시보드 렌더링
-    const agents = Array.isArray(data.agents_status) && data.agents_status.length > 0
-      ? data.agents_status
-      : DEFAULT_AGENTS;
-    renderAgentGroup('pickleAgents', 'pickleSummary', agents.filter(a => a.group === 'pickle'));
-    renderAgentGroup('museAgents', 'museSummary', agents.filter(a => a.group === 'muse'));
+    upcoming.forEach(ev => {
+      const sDate = new Date(ev.startDate + 'T00:00:00');
+      const diff = Math.round((sDate - todayDate) / 86400000);
+      let badge = ev.startDate.slice(5).replace('-', '/');
+      if (diff <= 0) badge = '오늘';
+      else if (diff === 1) badge = '내일';
+      else if (diff <= 7) badge = 'D-' + diff;
+
+      const item = document.createElement('div');
+      item.className = 'agenda-item';
+      item.style.borderLeftColor = ev.color;
+
+      const dateEl = document.createElement('div');
+      dateEl.className = 'agenda-date';
+      dateEl.textContent = badge;
+
+      const body = document.createElement('div');
+      body.className = 'agenda-body';
+
+      const name = document.createElement('div');
+      name.className = 'agenda-name';
+      name.textContent = ev.title;
+
+      const sub = document.createElement('div');
+      sub.className = 'agenda-sub';
+      sub.textContent = ev.label + (ev.allDay ? ' · 종일' : (' · ' + ev.startTime)) + (ev.location ? ' · ' + ev.location : '');
+
+      body.appendChild(name);
+      body.appendChild(sub);
+      item.appendChild(dateEl);
+      item.appendChild(body);
+      agenda.appendChild(item);
+    });
   }
 
   async function decryptData(encObj, passphrase) {
