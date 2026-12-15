@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-16T04:18:04+09:00",
+  "updated_at": "2026-12-16T04:47:51+09:00",
   "agents": [
     {
       "id": "may",
       "name": "May",
       "group": "PICKLE",
       "status": "ACTIVE",
-      "today_count": 6,
-      "last_active_kst": "2026-12-16T04:07:54+09:00"
+      "today_count": 8,
+      "last_active_kst": "2026-12-16T04:46:38+09:00"
     },
     {
       "id": "woni",
