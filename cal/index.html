@@ -753,7 +753,7 @@
     }
 
     const todayDate = new Date(todayStr + 'T00:00:00');
-    const maxItems = VIEW === 'cal' ? 10 : 8;
+    const maxItems = VIEW === 'cal' ? 10 : 12;
     const upcoming = (data.events || []).filter(ev => ev.endDate >= todayStr).slice(0, maxItems);
     const agenda = document.getElementById('agendaList');
     agenda.innerHTML = '';
