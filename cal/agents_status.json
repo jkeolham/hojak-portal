@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-16T11:47:43+09:00",
+  "updated_at": "2026-12-16T12:17:42+09:00",
   "agents": [
     {
       "id": "may",
       "name": "May",
       "group": "PICKLE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 51,
       "last_active_kst": "2026-12-16T11:46:01+09:00"
     },
@@ -37,7 +37,7 @@
       "id": "jena",
       "name": "Jena",
       "group": "MUSE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 17,
       "last_active_kst": "2026-12-16T11:37:50+09:00"
     },
@@ -45,7 +45,7 @@
       "id": "liv",
       "name": "Liv",
       "group": "MUSE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 4,
       "last_active_kst": "2026-12-16T11:37:12+09:00"
     }
