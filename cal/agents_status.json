@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-17T12:17:54+09:00",
+  "updated_at": "2026-12-17T14:47:56+09:00",
   "agents": [
     {
       "id": "may",
       "name": "May",
       "group": "PICKLE",
       "status": "ACTIVE",
-      "today_count": 32,
-      "last_active_kst": "2026-12-17T11:53:50+09:00"
+      "today_count": 36,
+      "last_active_kst": "2026-12-17T14:46:47+09:00"
     },
     {
       "id": "woni",
       "name": "Woni",
       "group": "PICKLE",
       "status": "ACTIVE",
-      "today_count": 10,
-      "last_active_kst": "2026-12-17T11:53:48+09:00"
+      "today_count": 12,
+      "last_active_kst": "2026-12-17T14:44:56+09:00"
     },
     {
       "id": "iu",
@@ -29,7 +29,7 @@
       "id": "minami",
       "name": "Minami",
       "group": "MUSE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 9,
       "last_active_kst": "2026-12-17T12:08:49+09:00"
     },
@@ -37,7 +37,7 @@
       "id": "jena",
       "name": "Jena",
       "group": "MUSE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 2,
       "last_active_kst": "2026-12-17T11:53:52+09:00"
     },
