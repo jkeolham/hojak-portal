@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-17T22:47:52+09:00",
+  "updated_at": "2026-12-18T04:17:52+09:00",
   "agents": [
     {
       "id": "may",
       "name": "May",
       "group": "PICKLE",
       "status": "ACTIVE",
-      "today_count": 86,
-      "last_active_kst": "2026-12-17T22:33:55+09:00"
+      "today_count": 2,
+      "last_active_kst": "2026-12-18T04:11:16+09:00"
     },
     {
       "id": "woni",
       "name": "Woni",
       "group": "PICKLE",
       "status": "IDLE",
-      "today_count": 20,
-      "last_active_kst": "2026-12-17T18:27:29+09:00"
+      "today_count": 1,
+      "last_active_kst": "2026-12-18T00:52:56+09:00"
     },
     {
       "id": "iu",
       "name": "IU",
       "group": "PICKLE",
       "status": "IDLE",
-      "today_count": 8,
+      "today_count": 0,
       "last_active_kst": "2026-12-17T07:42:15+09:00"
     },
     {
@@ -30,7 +30,7 @@
       "name": "Minami",
       "group": "MUSE",
       "status": "IDLE",
-      "today_count": 11,
+      "today_count": 0,
       "last_active_kst": "2026-12-17T20:06:21+09:00"
     },
     {
@@ -38,16 +38,16 @@
       "name": "Jena",
       "group": "MUSE",
       "status": "IDLE",
-      "today_count": 2,
+      "today_count": 0,
       "last_active_kst": "2026-12-17T11:53:52+09:00"
     },
     {
       "id": "liv",
       "name": "Liv",
       "group": "MUSE",
-      "status": "IDLE",
+      "status": "ACTIVE",
       "today_count": 1,
-      "last_active_kst": "2026-12-17T03:45:33+09:00"
+      "last_active_kst": "2026-12-18T04:05:28+09:00"
     }
   ]
 }
