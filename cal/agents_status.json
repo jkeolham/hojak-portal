@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:17:52+09:00",
+  "updated_at": "2026-12-19T02:47:55+09:00",
   "agents": [
     {
       "id": "may",
@@ -45,9 +45,9 @@
       "id": "liv",
       "name": "Liv",
       "group": "MUSE",
-      "status": "IDLE",
-      "today_count": 1,
-      "last_active_kst": "2026-12-19T00:15:08+09:00"
+      "status": "ACTIVE",
+      "today_count": 2,
+      "last_active_kst": "2026-12-19T02:35:28+09:00"
     }
   ]
 }
