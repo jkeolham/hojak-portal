@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T02:47:47+09:00",
+  "updated_at": "2026-12-22T03:18:22+09:00",
   "agents": [
     {
       "id": "may",
@@ -13,7 +13,7 @@
       "id": "woni",
       "name": "Woni",
       "group": "PICKLE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 15,
       "last_active_kst": "2026-12-22T02:31:22+09:00"
     },
@@ -45,7 +45,7 @@
       "id": "liv",
       "name": "Liv",
       "group": "MUSE",
-      "status": "ACTIVE",
+      "status": "IDLE",
       "today_count": 3,
       "last_active_kst": "2026-12-22T02:34:55+09:00"
     }
