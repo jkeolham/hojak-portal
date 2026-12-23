@@ -223,66 +223,79 @@
   }
 
   /* ===== 1/4: AI ASSISTANT CONTROL (English only) ===== */
-  .agents-panel { gap: 1.4vh; }
+  .agents-panel { gap: 0.8vh; }
   .dash-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 1.1vh;
+    padding-bottom: 0.8vh;
   }
   .dash-title {
+    font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
     font-size: clamp(13px, 1.05vw, 18px);
     font-weight: 800;
-    letter-spacing: 0.06em;
-    line-height: 1.2;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
   }
   .dash-sub {
-    margin-top: 4px;
-    font-size: clamp(9px, 0.7vw, 11px);
-    letter-spacing: 0.08em;
+    margin-top: 2px;
+    font-size: clamp(8px, 0.63vw, 10px);
+    letter-spacing: 0.1em;
     color: var(--muted);
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .dash-meta {
     text-align: right;
-    font-size: clamp(9px, 0.72vw, 11px);
+    font-size: clamp(8px, 0.64vw, 10px);
     letter-spacing: 0.05em;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
-    line-height: 1.5;
+    line-height: 1.45;
     white-space: nowrap;
   }
   .dash-meta .dash-src { color: #93c5fd; }
 
-  .group-block {
+  .groups {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 0.7vh;
     min-height: 0;
   }
-  .group-block.grow { flex: 1; }
+  .group-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32vh;
+    min-height: 0;
+    flex: var(--rows, 1) 1 0;
+  }
   .group-head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex: 0 0 auto;
   }
   .group-name {
-    font-size: clamp(10px, 0.78vw, 12px);
+    font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(8.5px, 0.68vw, 11px);
     font-weight: 800;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.15em;
     color: #cbd5e1;
+    white-space: nowrap;
   }
   .group-line { flex: 1; height: 1px; background: var(--border); }
   .group-pill {
-    font-size: clamp(9px, 0.66vw, 10px);
-    padding: 2px 7px;
+    font-size: clamp(7.5px, 0.55vw, 9px);
+    padding: 1px 6px;
     border-radius: 999px;
     background: rgba(96, 165, 250, 0.16);
     color: #93c5fd;
     font-weight: 700;
     letter-spacing: 0.06em;
+    line-height: 1.3;
   }
   .group-pill.muse {
     background: rgba(168, 85, 247, 0.18);
@@ -293,95 +306,147 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.7vh;
+    gap: 0.3vh;
     min-height: 0;
   }
   .agent-row {
-    flex: 1;
+    flex: 1 1 0;
+    min-height: 0;
     background: var(--card);
     border: 1px solid var(--border);
-    border-left-width: 3px;
-    border-radius: 12px;
-    padding: 0.9vh 0.7vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.45vh;
-    min-height: 0;
+    border-left: 3px solid rgba(100, 116, 139, 0.7);
+    border-radius: 8px;
+    padding: 0 0.55vw 0 0.5vw;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(4px, 0.45vw, 8px);
     overflow: hidden;
   }
-  .agent-row.st-active { border-left-color: rgba(34, 197, 94, 0.8); }
+  .agent-row.st-active { border-left-color: rgba(34, 197, 94, 0.85); }
   .agent-row.st-idle { border-left-color: rgba(100, 116, 139, 0.7); }
   .agent-row.st-warn { border-left-color: rgba(245, 158, 11, 0.85); }
+  .agent-row.st-standby { border-left-color: rgba(71, 85, 105, 0.55); background: rgba(30, 41, 59, 0.42); }
 
-  .agent-top {
+  .agent-led {
+    width: clamp(6px, 0.45vw, 8px);
+    height: clamp(6px, 0.45vw, 8px);
+    border-radius: 50%;
+    background: var(--idle);
+    box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.08);
+    flex: 0 0 auto;
+  }
+  .agent-row.st-active .agent-led { background: #4ade80; box-shadow: 0 0 7px rgba(74, 222, 128, 0.75); }
+  .agent-row.st-warn .agent-led { background: #fbbf24; box-shadow: 0 0 7px rgba(251, 191, 36, 0.7); }
+  .agent-row.st-standby .agent-led { background: #475569; }
+
+  .agent-idn {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
+    align-items: baseline;
+    gap: clamp(4px, 0.4vw, 7px);
     min-width: 0;
+    white-space: nowrap;
   }
   .agent-name {
-    font-size: clamp(14px, 1.1vw, 19px);
+    font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(11px, 0.95vw, 16px);
     font-weight: 700;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
+    letter-spacing: 0.045em;
+    flex: 0 0 auto;
+  }
+  .agent-role {
+    font-size: clamp(7.5px, 0.6vw, 10px);
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-transform: uppercase;
     overflow: hidden;
     text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .agent-last {
+    font-size: clamp(7.5px, 0.58vw, 9.5px);
+    font-variant-numeric: tabular-nums;
+    color: #64748b;
+    letter-spacing: 0.02em;
+    flex: 0 0 auto;
+  }
+  .agent-row.st-active .agent-last,
+  .agent-row.st-active .agent-role { color: #94a3b8; }
+  .agent-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.45vw, 8px);
+    white-space: nowrap;
+    justify-content: flex-end;
+  }
+  .stat-today {
+    font-size: clamp(8px, 0.62vw, 10px);
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-today .metric-val {
+    color: var(--text);
+    font-weight: 700;
+    margin-left: 2px;
   }
   .status-badge {
-    font-size: clamp(8px, 0.62vw, 10px);
+    font-size: clamp(7px, 0.54vw, 9px);
     font-weight: 800;
-    padding: 2px 7px;
+    padding: 1px 5px;
     border-radius: 999px;
     letter-spacing: 0.08em;
+    line-height: 1.4;
     white-space: nowrap;
   }
   .status-active { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
-  .status-idle { background: rgba(100, 116, 139, 0.2); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
+  .status-idle { background: rgba(100, 116, 139, 0.16); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.2); }
   .status-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .status-standby { background: rgba(71, 85, 105, 0.16); color: #64748b; border: 1px solid rgba(100, 116, 139, 0.2); }
 
-  .agent-metrics {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-size: clamp(9px, 0.72vw, 11px);
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    overflow: hidden;
+  /* Muse weekly quota: compact bar + bold % (green <60 / amber 60-84 / red >=85) */
+  .quota-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(3px, 0.3vw, 5px);
   }
-  .metric-label { color: var(--muted); }
-  .metric-val {
-    color: var(--text);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-  .agent-bar {
-    height: 4px;
+  .quota-bar {
+    width: clamp(30px, 3.1vw, 58px);
+    height: clamp(4px, 0.45vh, 6px);
     border-radius: 999px;
-    background: rgba(148, 163, 184, 0.16);
+    background: rgba(148, 163, 184, 0.18);
     overflow: hidden;
   }
-  .agent-bar > i {
+  .quota-bar > i {
     display: block;
     height: 100%;
     border-radius: 999px;
-    background: #38bdf8;
+    background: currentColor;
     transition: width 0.5s ease;
   }
-  .agent-row.st-active .agent-bar > i { background: #4ade80; }
-  .agent-row.st-warn .agent-bar > i { background: var(--warn); }
+  .quota-pct {
+    font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Consolas", monospace;
+    font-size: clamp(11px, 0.92vw, 15px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  .quota-wrap.q-green { color: #4ade80; }
+  .quota-wrap.q-amber { color: #fbbf24; }
+  .quota-wrap.q-red { color: #f87171; }
+  .agent-row.is-muse { background: linear-gradient(90deg, rgba(88, 28, 135, 0.14), rgba(30, 41, 59, 0.72) 42%); }
 
   .dash-foot {
     border-top: 1px solid var(--border);
-    padding-top: 0.9vh;
+    padding-top: 0.7vh;
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    font-size: clamp(8px, 0.66vw, 10px);
+    font-size: clamp(7.5px, 0.6vw, 9.5px);
     letter-spacing: 0.06em;
     color: var(--muted);
+    white-space: nowrap;
   }
   .awaiting {
     flex: 1;
@@ -450,31 +515,13 @@
       <div class="dash-header">
         <div>
           <div class="dash-title">AI ASSISTANT CONTROL</div>
-          <div class="dash-sub" id="dashSub">6 AGENTS · LIVE STATUS</div>
+          <div class="dash-sub" id="dashSub">18 AGENTS · LIVE STATUS</div>
         </div>
         <div class="dash-meta" id="dashMeta">SYNC --:--</div>
       </div>
-
-      <div class="group-block grow">
-        <div class="group-head">
-          <span class="group-name">PICKLE</span>
-          <span class="group-line"></span>
-          <span class="group-pill">3</span>
-        </div>
-        <div class="agent-list" id="pickleList"></div>
-      </div>
-
-      <div class="group-block grow">
-        <div class="group-head">
-          <span class="group-name">MUSE</span>
-          <span class="group-line"></span>
-          <span class="group-pill muse">3</span>
-        </div>
-        <div class="agent-list" id="museList"></div>
-      </div>
-
+      <div class="groups" id="groups"></div>
       <div class="dash-foot">
-        <span id="dashFoot">IMC OUTBOX</span>
+        <span id="dashFoot">MUSE % WEEKLY</span>
         <span>ACTIVE &le; 30 MIN</span>
       </div>
     </div>
@@ -488,14 +535,42 @@
   const VIEW = (params.get('view') || '').toLowerCase();
   if (VIEW === 'cal') document.body.classList.add('view-cal');
 
-  const AGENTS = [
-    { id: 'may',    name: 'May',    group: 'PICKLE' },
-    { id: 'woni',   name: 'Woni',   group: 'PICKLE' },
-    { id: 'iu',     name: 'IU',     group: 'PICKLE' },
-    { id: 'minami', name: 'Minami', group: 'MUSE' },
-    { id: 'jena',   name: 'Jena',   group: 'MUSE' },
-    { id: 'liv',    name: 'Liv',    group: 'MUSE' },
+  const GROUPS = [
+    { key: 'core',    label: 'COMMAND / CORE',   ids: ['iu', 'woni', 'may', 'jarvis'] },
+    { key: 'dev',     label: 'DEV TEAM',         ids: ['jemi', 'liv', 'jena', 'seolhyun'], pill: 'muse' },
+    { key: 'writing', label: 'WRITING & REVIEW', ids: ['euntab', 'igong', 'wangtab', 'tabtwo', 'hotab', 'chiltab', 'asam', 'hoeun', 'minami'] },
+    { key: 'advisor', label: 'EXTERNAL ADVISOR', ids: ['nomi'] },
   ];
+
+  // 원팀 17인 + 사외이사 NOMI = 18
+  const AGENTS = [
+    { id: 'iu',       name: 'IU',       group: 'core',    role: 'GENERAL' },
+    { id: 'woni',     name: 'WONI',     group: 'core',    role: 'PART 1 LEAD' },
+    { id: 'may',      name: 'MAY',      group: 'core',    role: 'DEPUTY GENERAL' },
+    { id: 'jarvis',   name: 'JARVIS',   group: 'core',    role: 'SYS / INFRA LEAD' },
+    { id: 'jemi',     name: 'JEMI',     group: 'dev',     role: 'DEV LEAD' },
+    { id: 'liv',      name: 'LIV',      group: 'dev',     role: 'DEV / MUSE', muse: true },
+    { id: 'jena',     name: 'JENA',     group: 'dev',     role: 'DEV / MUSE', muse: true },
+    { id: 'seolhyun', name: 'SEOLHYUN', group: 'dev',     role: 'DEV / MUSE', muse: true },
+    { id: 'euntab',   name: 'EUNTAB',   group: 'writing', role: 'japari' },
+    { id: 'igong',    name: 'IGONG',    group: 'writing', role: 'thefishing' },
+    { id: 'wangtab',  name: 'WANGTAB',  group: 'writing', role: 'donkyeol' },
+    { id: 'tabtwo',   name: 'TABTWO',   group: 'writing', role: 'PART 2 LEAD / bomal' },
+    { id: 'hotab',    name: 'HOTAB',    group: 'writing', role: 'gearlog' },
+    { id: 'chiltab',  name: 'CHILTAB',  group: 'writing', role: 'fixhomenote' },
+    { id: 'asam',     name: 'ASAM',     group: 'writing', role: 'research' },
+    { id: 'hoeun',    name: 'HOEUN',    group: 'writing', role: 'verify' },
+    { id: 'minami',   name: 'MINAMI',   group: 'writing', role: 'REVIEW / MUSE', muse: true },
+    { id: 'nomi',     name: 'NOMI',     group: 'advisor', role: 'EXT. ADVISOR' },
+  ];
+  const AGENTS_BY_ID = {};
+  AGENTS.forEach(a => { AGENTS_BY_ID[a.id] = a; });
+  const AGENT_TOTAL = AGENTS.length; // 18
+
+  // quota_pct가 agents_status.json에 없을 때(구버전 크론 스냅샷)만 쓰는 시드 —
+  // Google Drive SecondBrain/system/muse-quota-live.json (mirrored_at 2026-12-23 14:35:01 KST)
+  const QUOTA_SEED = { liv: 44, jena: 37, seolhyun: 21, minami: 27 };
+  const QUOTA_SEED_AT = '2026-12-23 14:35 KST';
 
   // 활동 상태: ./agents_status.json 우선, 없거나 오래되면 data.enc 내부 agents_status로 보완
   let statusJson = null;   // { updatedAt, agents: {id: {...}} }
@@ -555,7 +630,7 @@
   // agents_status.json(배열/객체 혼용)와 data.enc의 agents_status를 같은 모양으로 정규화
   function normalizeStatus(root) {
     if (!root || typeof root !== 'object') return null;
-    const out = { updatedAt: root.updated_at || root.collected_at || root.updatedAt || null, agents: {} };
+    const out = { updatedAt: root.updated_at || root.collected_at || root.updatedAt || null, quotaAt: root.quota_updated_at || null, agents: {} };
     const src = root.agents;
     if (Array.isArray(src)) {
       src.forEach(a => {
@@ -584,7 +659,7 @@
   }
 
   function effectiveStatus(entry) {
-    if (!entry) return 'WARN';
+    if (!entry) return 'STANDBY';
     const raw = String(entry.status || '').toLowerCase();
     const lastMs = toMs(entry.last_active_kst || entry.last_active_at || entry.last_active);
     if (lastMs !== null) {
@@ -593,7 +668,8 @@
     }
     if (raw === 'active') return 'ACTIVE';
     if (raw === 'error' || raw === 'warn' || raw === 'timeout') return 'WARN';
-    return 'IDLE';
+    if (raw === 'idle') return 'IDLE';
+    return 'STANDBY';
   }
 
   function agentCount(entry) {
@@ -602,72 +678,173 @@
     return (typeof c === 'number' && isFinite(c)) ? c : null;
   }
 
-  function buildAgentRow(meta, entry, maxCount) {
+  // Muse 주간 사용률: agents_status.json의 quota_pct 우선, 없으면(구버전 스냅샷) 시드값
+  function quotaInfo(meta, entry) {
+    let pct = entry ? entry.quota_pct : null;
+    let live = typeof pct === 'number' && isFinite(pct);
+    if (!live && typeof pct === 'string' && pct.trim() !== '' && isFinite(Number(pct))) {
+      pct = Number(pct);
+      live = true;
+    }
+    if (!live) pct = QUOTA_SEED[meta.id];
+    if (typeof pct !== 'number' || !isFinite(pct)) return null;
+    return { pct: Math.max(0, Math.min(100, Math.round(pct))), live: live };
+  }
+  function quotaClass(pct) {
+    if (pct >= 85) return 'q-red';
+    if (pct >= 60) return 'q-amber';
+    return 'q-green';
+  }
+
+  function buildGroupShells() {
+    const wrap = document.getElementById('groups');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    GROUPS.forEach(g => {
+      const block = document.createElement('div');
+      block.className = 'group-block';
+      block.style.setProperty('--rows', String(g.ids.length));
+      const head = document.createElement('div');
+      head.className = 'group-head';
+      head.innerHTML =
+        '<span class="group-name">' + esc(g.label) + '</span>' +
+        '<span class="group-line"></span>' +
+        '<span class="group-pill' + (g.pill ? ' ' + g.pill : '') + '">' + g.ids.length + '</span>';
+      const list = document.createElement('div');
+      list.className = 'agent-list';
+      list.id = 'list-' + g.key;
+      block.appendChild(head);
+      block.appendChild(list);
+      wrap.appendChild(block);
+    });
+  }
+
+  function buildAgentRow(meta, entry) {
     const status = effectiveStatus(entry);
-    const cls = status === 'ACTIVE' ? 'st-active' : (status === 'WARN' ? 'st-warn' : 'st-idle');
-    const badge = status === 'ACTIVE' ? 'status-active' : (status === 'WARN' ? 'status-warn' : 'status-idle');
+    const stCls = status === 'ACTIVE' ? 'st-active'
+      : status === 'WARN' ? 'st-warn'
+      : status === 'IDLE' ? 'st-idle' : 'st-standby';
     const count = agentCount(entry);
     const lastRaw = entry ? (entry.last_active_kst || entry.last_active_at || entry.last_active) : null;
     const lastMs = toMs(lastRaw);
-    const pct = (count === null || !maxCount) ? 0 : Math.max(4, Math.min(100, Math.round(count / maxCount * 100)));
 
     const row = document.createElement('div');
-    row.className = 'agent-row ' + cls;
-    row.innerHTML =
-      '<div class="agent-top">' +
-        '<span class="agent-name">' + esc(meta.name) + '</span>' +
-        '<span class="status-badge ' + badge + '">' + status + '</span>' +
-      '</div>' +
-      '<div class="agent-metrics">' +
-        '<span><span class="metric-label">TODAY</span> <span class="metric-val">' + (count === null ? '-' : count) + '</span></span>' +
-        '<span><span class="metric-label">LAST</span> <span class="metric-val">' + esc(fmtShortTime(lastMs)) + '</span></span>' +
-      '</div>' +
-      '<div class="agent-bar"><i style="width:' + pct + '%"></i></div>';
+    row.className = 'agent-row ' + stCls + (meta.muse ? ' is-muse' : '');
+
+    const led = document.createElement('span');
+    led.className = 'agent-led';
+
+    const idn = document.createElement('span');
+    idn.className = 'agent-idn';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'agent-name';
+    nameEl.textContent = meta.name;
+    const roleEl = document.createElement('span');
+    roleEl.className = 'agent-role';
+    roleEl.textContent = meta.role;
+    idn.appendChild(nameEl);
+    idn.appendChild(roleEl);
+    if (lastMs !== null && !meta.muse) {
+      const lastEl = document.createElement('span');
+      lastEl.className = 'agent-last';
+      lastEl.textContent = fmtShortTime(lastMs);
+      idn.appendChild(lastEl);
+    }
+
+    const right = document.createElement('span');
+    right.className = 'agent-right';
+
+    if (meta.muse) {
+      const q = quotaInfo(meta, entry);
+      if (q) {
+        const qWrap = document.createElement('span');
+        qWrap.className = 'quota-wrap ' + quotaClass(q.pct);
+        const bar = document.createElement('span');
+        bar.className = 'quota-bar';
+        const fill = document.createElement('i');
+        fill.style.width = q.pct + '%';
+        bar.appendChild(fill);
+        const pctEl = document.createElement('b');
+        pctEl.className = 'quota-pct';
+        pctEl.textContent = q.pct + '%';
+        qWrap.appendChild(bar);
+        qWrap.appendChild(pctEl);
+        const reset = entry && entry.quota_reset_at ? ' | resets ' + entry.quota_reset_at : '';
+        qWrap.title = 'Weekly usage ' + q.pct + '%' + (q.live ? '' : ' (seed ' + QUOTA_SEED_AT + ')') + reset;
+        right.appendChild(qWrap);
+      } else {
+        const badge = document.createElement('span');
+        badge.className = 'status-badge status-standby';
+        badge.textContent = 'STANDBY';
+        right.appendChild(badge);
+      }
+    } else if (status === 'STANDBY') {
+      const badge = document.createElement('span');
+      badge.className = 'status-badge status-standby';
+      badge.textContent = 'STANDBY';
+      right.appendChild(badge);
+    } else {
+      const today = document.createElement('span');
+      today.className = 'stat-today';
+      today.innerHTML = 'TODAY <span class="metric-val">' + (count === null ? '&#8212;' : count) + '</span>';
+      const badge = document.createElement('span');
+      badge.className = 'status-badge ' +
+        (status === 'ACTIVE' ? 'status-active' : (status === 'WARN' ? 'status-warn' : 'status-idle'));
+      badge.textContent = status;
+      right.appendChild(today);
+      right.appendChild(badge);
+    }
+
+    row.appendChild(led);
+    row.appendChild(idn);
+    row.appendChild(right);
+
+    const tip = [meta.name, meta.role, status];
+    if (count !== null) tip.push('TODAY ' + count);
+    if (lastMs !== null) tip.push('LAST ' + fmtShortTime(lastMs));
+    row.title = tip.join(' | ');
     return row;
   }
 
   function renderDashboard() {
     if (VIEW === 'cal') return;
-    const pickleList = document.getElementById('pickleList');
-    const museList = document.getElementById('museList');
+    const groupsWrap = document.getElementById('groups');
     const metaEl = document.getElementById('dashMeta');
     const subEl = document.getElementById('dashSub');
     const footEl = document.getElementById('dashFoot');
-    if (!pickleList || !museList) return;
+    if (!groupsWrap) return;
+    if (!groupsWrap.childElementCount) buildGroupShells();
 
     const picked = pickStatusSource();
-    pickleList.innerHTML = '';
-    museList.innerHTML = '';
+    GROUPS.forEach(g => {
+      const box = document.getElementById('list-' + g.key);
+      if (box) box.innerHTML = '';
+    });
 
     if (!picked) {
       metaEl.innerHTML = 'SYNC --:--';
-      subEl.textContent = '6 AGENTS · LIVE STATUS';
-      footEl.textContent = 'IMC OUTBOX';
-      ['pickleList', 'museList'].forEach(id => {
-        const box = document.getElementById(id);
-        const ph = document.createElement('div');
-        ph.className = 'awaiting';
-        ph.textContent = 'AWAITING SYNC';
-        box.appendChild(ph);
+      subEl.textContent = AGENT_TOTAL + ' AGENTS · LIVE STATUS';
+      footEl.textContent = 'MUSE % · WEEKLY USED (SEED)';
+      GROUPS.forEach(g => {
+        const box = document.getElementById('list-' + g.key);
+        g.ids.forEach(id => box.appendChild(buildAgentRow(AGENTS_BY_ID[id], null)));
       });
       return;
     }
 
     const agents = picked.root.agents || {};
-    const counts = AGENTS.map(a => agentCount(agents[a.id])).filter(c => typeof c === 'number');
-    const maxCount = counts.length ? Math.max.apply(null, counts) : 0;
-
-    AGENTS.forEach(a => {
-      const row = buildAgentRow(a, agents[a.id], maxCount);
-      (a.group === 'PICKLE' ? pickleList : museList).appendChild(row);
+    GROUPS.forEach(g => {
+      const box = document.getElementById('list-' + g.key);
+      g.ids.forEach(id => box.appendChild(buildAgentRow(AGENTS_BY_ID[id], agents[id])));
     });
 
     const updMs = toMs(picked.root.updatedAt);
     metaEl.innerHTML = 'SYNC ' + esc(fmtShortTime(updMs)) +
       '<br><span class="dash-src">' + picked.tag + '</span> · ' + esc(fmtAge(updMs)) + ' AGO';
     const activeN = AGENTS.filter(a => effectiveStatus(agents[a.id]) === 'ACTIVE').length;
-    subEl.textContent = '6 AGENTS · ' + activeN + ' ACTIVE';
-    footEl.textContent = 'IMC OUTBOX · RESULT FILES';
+    subEl.textContent = AGENT_TOTAL + ' AGENTS · ' + activeN + ' ACTIVE';
+    const qMs = toMs(picked.root.quotaAt);
+    footEl.textContent = (qMs !== null ? 'QUOTA ' + fmtShortTime(qMs) + ' · ' : '') + 'MUSE % WEEKLY';
   }
 
   async function loadAgentsStatus() {

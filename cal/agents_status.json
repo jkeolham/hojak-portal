@@ -1,13 +1,17 @@
 {
-  "updated_at": "2026-12-23T14:20:48+09:00",
+  "updated_at": "2026-12-23T14:37:36+09:00",
+  "quota_updated_at": "2026-12-23T14:35:01+09:00",
+  "quota_source": "drive:SecondBrain/system/muse-quota-live.json",
   "agents": [
     {
-      "id": "may",
-      "name": "May",
+      "id": "iu",
+      "name": "IU",
       "group": "PICKLE",
-      "status": "IDLE",
-      "today_count": 6,
-      "last_active_kst": "2026-12-23T13:41:49+09:00"
+      "status": "ACTIVE",
+      "today_count": 30,
+      "last_active_kst": "2026-12-23T14:07:22+09:00",
+      "role": "GENERAL",
+      "team": "core"
     },
     {
       "id": "woni",
@@ -15,31 +19,39 @@
       "group": "PICKLE",
       "status": "IDLE",
       "today_count": 4,
-      "last_active_kst": "2026-12-23T11:44:23+09:00"
+      "last_active_kst": "2026-12-23T11:44:23+09:00",
+      "role": "PART 1 LEAD",
+      "team": "core"
     },
     {
-      "id": "iu",
-      "name": "IU",
+      "id": "may",
+      "name": "May",
       "group": "PICKLE",
-      "status": "ACTIVE",
-      "today_count": 30,
-      "last_active_kst": "2026-12-23T14:07:22+09:00"
+      "status": "IDLE",
+      "today_count": 6,
+      "last_active_kst": "2026-12-23T13:41:49+09:00",
+      "role": "DEPUTY GENERAL",
+      "team": "core"
     },
     {
-      "id": "minami",
-      "name": "Minami",
-      "group": "MUSE",
-      "status": "IDLE",
-      "today_count": 0,
-      "last_active_kst": "2026-12-22T08:19:56+09:00"
+      "id": "jarvis",
+      "name": "JARVIS",
+      "group": "TEAM",
+      "team": "core",
+      "role": "SYS / INFRA LEAD",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
     },
     {
-      "id": "jena",
-      "name": "Jena",
-      "group": "MUSE",
-      "status": "IDLE",
-      "today_count": 0,
-      "last_active_kst": "2026-12-22T06:54:45+09:00"
+      "id": "jemi",
+      "name": "JEMI",
+      "group": "TEAM",
+      "team": "dev",
+      "role": "DEV LEAD",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
     },
     {
       "id": "liv",
@@ -47,7 +59,137 @@
       "group": "MUSE",
       "status": "IDLE",
       "today_count": 2,
-      "last_active_kst": "2026-12-23T04:01:38+09:00"
+      "last_active_kst": "2026-12-23T04:01:38+09:00",
+      "role": "DEV / MUSE",
+      "team": "dev",
+      "quota_pct": 44,
+      "quota_reset_at": "2026-12-28 06:42 KST"
+    },
+    {
+      "id": "jena",
+      "name": "Jena",
+      "group": "MUSE",
+      "status": "IDLE",
+      "today_count": 0,
+      "last_active_kst": "2026-12-22T06:54:45+09:00",
+      "role": "DEV / MUSE",
+      "team": "dev",
+      "quota_pct": 37,
+      "quota_reset_at": "2026-12-28 06:51 KST"
+    },
+    {
+      "id": "seolhyun",
+      "name": "SEOLHYUN",
+      "group": "TEAM",
+      "team": "dev",
+      "role": "DEV / MUSE",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null,
+      "quota_pct": 21,
+      "quota_reset_at": "2026-12-27 15:20 KST"
+    },
+    {
+      "id": "euntab",
+      "name": "EUNTAB",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "japari",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "igong",
+      "name": "IGONG",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "thefishing",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "wangtab",
+      "name": "WANGTAB",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "donkyeol",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "tabtwo",
+      "name": "TABTWO",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "PART 2 LEAD / bomal",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "hotab",
+      "name": "HOTAB",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "gearlog",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "chiltab",
+      "name": "CHILTAB",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "fixhomenote",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "asam",
+      "name": "ASAM",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "research",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "hoeun",
+      "name": "HOEUN",
+      "group": "TEAM",
+      "team": "writing",
+      "role": "verify",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
+    },
+    {
+      "id": "minami",
+      "name": "Minami",
+      "group": "MUSE",
+      "status": "IDLE",
+      "today_count": 0,
+      "last_active_kst": "2026-12-22T08:19:56+09:00",
+      "role": "REVIEW / MUSE",
+      "team": "writing",
+      "quota_pct": 27,
+      "quota_reset_at": "2026-12-28 07:30 KST"
+    },
+    {
+      "id": "nomi",
+      "name": "NOMI",
+      "group": "TEAM",
+      "team": "advisor",
+      "role": "EXT. ADVISOR",
+      "status": "STANDBY",
+      "today_count": null,
+      "last_active_kst": null
     }
   ]
 }
