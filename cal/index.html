@@ -3,527 +3,449 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
 <title>JKHam AI &amp; Calendar Screensaver</title>
 <style>
   :root {
     --bg: #0b0f17;
-    --panel: rgba(20, 27, 41, 0.82);
-    --card: rgba(30, 41, 59, 0.72);
+    --panel-a: rgba(22, 31, 48, 0.90);
+    --panel-b: rgba(13, 19, 31, 0.88);
+    --card: rgba(30, 41, 59, 0.62);
     --border: rgba(148, 163, 184, 0.16);
+    --border-soft: rgba(148, 163, 184, 0.09);
     --text: #f1f5f9;
+    --text-2: #cbd5e1;
     --muted: #94a3b8;
-    --today-bg: rgba(96, 165, 250, 0.16);
-    --today-ring: #60a5fa;
-    --ok: #22c55e;
-    --idle: #64748b;
-    --err: #ef4444;
-    --warn: #f59e0b;
+    --dim: #64748b;
+    --blue: #60a5fa;
+    --sky: #38bdf8;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --violet: #a78bfa;
+    --gap: 1.05vw;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%;
-    background: radial-gradient(circle at 18% 20%, #151e30 0%, var(--bg) 65%);
+    background: radial-gradient(circle at 16% 14%, #17223a 0%, #0e1524 38%, var(--bg) 72%);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
     overflow: hidden;
     user-select: none;
+    -webkit-font-smoothing: antialiased;
   }
-  .denied {
-    width: 100vw; height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted); font-size: 20px;
-  }
-  /* 가로 3분할: 달력 1/2 · 일정·시계 1/4 · AI 관제 1/4 */
-  .stage {
-    width: 100vw; height: 100vh;
-    padding: 2.4vh 1.8vw;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 1.3vw;
-    transition: transform 2s ease;
-  }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2vh 1.3vw;
-    display: flex;
-    flex-direction: column;
-    backdrop-filter: blur(12px);
-    min-height: 0;
-    min-width: 0;
-  }
+  .disp { font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Malgun Gothic", sans-serif; }
+  .denied { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 20px; }
 
-  /* ===== 1/2: 달력 ===== */
-  .cal-panel { min-height: 0; }
+  /* ===== 50 / 50 스테이지 ===== */
+  .stage {
+    position: fixed; inset: 0;
+    padding: 1.25vh 0.95vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    transition: transform 2.5s ease;
+    will-change: transform;
+  }
+  .left-col { display: grid; grid-template-rows: 1.32fr 1fr; gap: var(--gap); min-width: 0; min-height: 0; }
+  .right-col { display: grid; grid-template-rows: 1fr 1fr; gap: var(--gap); min-width: 0; min-height: 0; }
+  .right-top { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); min-width: 0; min-height: 0; }
+
+  .panel {
+    position: relative;
+    background: linear-gradient(180deg, var(--panel-a) 0%, var(--panel-b) 100%);
+    border: 1px solid var(--border);
+    border-radius: clamp(12px, 0.95vw, 20px);
+    padding: clamp(9px, 1.0vw, 19px) clamp(10px, 1.05vw, 20px);
+    display: flex; flex-direction: column;
+    min-width: 0; min-height: 0;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+  .panel::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.4), transparent);
+  }
+  .liv-panel::after { background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), transparent); }
+  .minami-panel::after { background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.6), transparent); }
+  .quota-panel::after { background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.55), transparent); }
+
+  /* ===== 왼쪽 위: 월간 달력 ===== */
   .cal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 1.4vh;
-    gap: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: clamp(5px, 0.9vh, 12px); flex: 0 0 auto; min-width: 0;
   }
-  .month-title {
-    font-size: clamp(20px, 2.1vw, 32px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  .month-title { font-size: clamp(20px, 1.95vw, 36px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; white-space: nowrap; }
+  .cal-right { display: flex; align-items: center; gap: clamp(8px, 0.9vw, 18px); min-width: 0; }
+  .today-chip {
+    font-size: clamp(10px, 0.72vw, 13px); font-weight: 700; color: #bfdbfe;
+    background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(96, 165, 250, 0.35);
+    padding: 2px clamp(6px, 0.5vw, 10px); border-radius: 999px; white-space: nowrap;
   }
-  .legend {
-    display: flex;
-    gap: 10px;
-    font-size: clamp(11px, 0.85vw, 13px);
-    color: var(--muted);
-  }
+  .legend { display: flex; gap: clamp(7px, 0.7vw, 14px); font-size: clamp(10px, 0.7vw, 13px); color: var(--muted); white-space: nowrap; }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot { width: clamp(6px, 0.5vw, 9px); height: clamp(6px, 0.5vw, 9px); border-radius: 50%; display: inline-block; }
 
   .weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    text-align: center;
-    font-size: clamp(11px, 0.85vw, 14px);
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 0.8vh;
+    display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+    font-size: clamp(10px, 0.72vw, 13px); font-weight: 700; color: var(--muted);
+    margin-bottom: clamp(3px, 0.6vh, 8px); flex: 0 0 auto;
   }
   .weekdays div:first-child { color: #f87171; }
   .weekdays div:last-child { color: #60a5fa; }
 
   .days-grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(6, 1fr);
-    gap: 5px;
-    min-height: 0;
+    flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr);
+    gap: clamp(3px, 0.32vw, 6px); min-height: 0;
   }
   .day-cell {
-    border-radius: 10px;
-    padding: 6px 7px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid transparent;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    min-height: 0;
+    border-radius: clamp(6px, 0.55vw, 11px);
+    padding: clamp(3px, 0.42vw, 8px) clamp(4px, 0.42vw, 8px);
+    background: rgba(255, 255, 255, 0.022);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex; flex-direction: column;
+    overflow: hidden; min-height: 0; min-width: 0;
   }
-  .day-cell.other-month { opacity: 0.32; }
+  .day-cell.other-month { opacity: 0.3; }
   .day-cell.today {
-    background: var(--today-bg);
-    border-color: var(--today-ring);
+    background: rgba(96, 165, 250, 0.16); border-color: var(--blue);
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35), 0 0 18px rgba(96, 165, 250, 0.18);
   }
-  .day-num {
-    font-size: clamp(12px, 0.95vw, 16px);
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; flex: 0 0 auto; }
+  .day-num { font-size: clamp(11px, 0.84vw, 16px); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .day-more { font-size: clamp(8px, 0.58vw, 11px); color: var(--muted); font-weight: 700; }
   .day-cell.sun .day-num, .day-cell.holiday .day-num { color: #f87171; }
   .day-cell.sat .day-num { color: #60a5fa; }
-  .day-events {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    overflow: hidden;
-  }
+  .day-events { display: flex; flex-direction: column; gap: clamp(1px, 0.18vw, 3px); overflow: hidden; margin-top: clamp(1px, 0.25vw, 3px); min-height: 0; }
   .chip {
-    font-size: clamp(9px, 0.72vw, 12px);
-    line-height: 1.2;
-    padding: 1px 4px;
-    border-radius: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    background: rgba(255,255,255,0.06);
-    border-left: 3px solid #60a5fa;
+    font-size: clamp(8.5px, 0.6vw, 11.5px); line-height: 1.18;
+    padding: 1px clamp(3px, 0.25vw, 5px); border-radius: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(255, 255, 255, 0.06);
+    border-left: clamp(2px, 0.18vw, 3px) solid #60a5fa;
   }
+  .chip.chip-holiday { background: rgba(244, 63, 94, 0.12); color: #fecdd3; }
+  .chip.chip-family { background: rgba(249, 115, 22, 0.13); color: #fed7aa; }
 
-  /* ===== 1/4: 시계 + 다가오는 일정 ===== */
-  .side-panel { gap: 1.2vh; }
-  .clock-box {
-    padding-bottom: 1.6vh;
-    border-bottom: 1px solid var(--border);
+  /* ===== 왼쪽 아래: 시계 + 다가오는 일정 ===== */
+  .clock-panel { flex-direction: row; gap: clamp(10px, 1.15vw, 24px); }
+  .clock-block {
+    flex: 0 0 38%; min-width: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-right: clamp(10px, 1.05vw, 22px);
+    border-right: 1px solid var(--border);
   }
   .clock-time {
-    font-size: clamp(26px, 2.5vw, 44px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.05;
+    font-size: clamp(31px, 3.25vw, 64px); font-weight: 800; letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap;
   }
-  .clock-date {
-    margin-top: 6px;
-    font-size: clamp(12px, 0.9vw, 15px);
-    color: var(--muted);
+  .clock-date { margin-top: clamp(4px, 0.8vh, 10px); font-size: clamp(11px, 0.92vw, 17px); font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  .clock-sync { margin-top: clamp(3px, 0.5vh, 7px); display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; font-size: clamp(9px, 0.68vw, 12.5px); color: var(--muted); white-space: nowrap; min-width: 0; }
+  .clock-sync #syncMeta { overflow: hidden; text-overflow: ellipsis; }
+  .stale-badge {
+    display: inline-flex; align-items: center; flex: 0 0 auto;
+    font-size: clamp(8px, 0.6vw, 10.5px); font-weight: 800; letter-spacing: 0.04em;
+    color: #fbbf24; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 1px clamp(4px, 0.4vw, 7px); border-radius: 999px; white-space: nowrap;
   }
-  .agenda-wrap {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-  }
+  .stale-badge[hidden] { display: none; }
+
+  .agenda-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .agenda-title {
-    font-size: clamp(13px, 1vw, 17px);
-    font-weight: 700;
-    margin-bottom: 0.9vh;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    font-size: clamp(11px, 0.86vw, 15.5px); font-weight: 800; letter-spacing: -0.01em;
+    margin-bottom: clamp(4px, 0.8vh, 10px); flex: 0 0 auto;
   }
-  .sync-meta {
-    font-size: clamp(9px, 0.72vw, 11px);
-    color: var(--muted);
-    font-weight: 400;
-    white-space: nowrap;
-  }
-  .agenda-list {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65vh;
-    overflow: hidden;
-  }
+  .agenda-count { font-size: clamp(8.5px, 0.62vw, 11px); font-weight: 600; color: var(--muted); }
+  .agenda-list { flex: 1; display: flex; flex-direction: column; gap: clamp(3px, 0.6vh, 8px); overflow: hidden; min-height: 0; }
   .agenda-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 0.65vh 0.6vw;
-    border-radius: 10px;
+    flex: 1 1 0; min-height: 0;
+    display: flex; align-items: center; gap: clamp(6px, 0.6vw, 12px);
+    padding: 0 clamp(6px, 0.55vw, 11px);
+    border-radius: clamp(7px, 0.6vw, 11px);
     background: rgba(255, 255, 255, 0.035);
     border-left: 3px solid #60a5fa;
-    min-width: 0;
+    min-width: 0; overflow: hidden;
   }
   .agenda-date {
-    min-width: 40px;
-    font-size: clamp(10px, 0.8vw, 12px);
-    font-weight: 700;
-    color: #93c5fd;
-    white-space: nowrap;
+    flex: 0 0 auto; min-width: clamp(32px, 2.6vw, 50px);
+    font-size: clamp(10px, 0.76vw, 13.5px); font-weight: 800; color: #93c5fd; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
   .agenda-body { flex: 1; min-width: 0; }
-  .agenda-name {
-    font-size: clamp(12px, 0.9vw, 14px);
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .agenda-sub {
-    font-size: clamp(9px, 0.75vw, 11px);
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .empty {
-    color: var(--muted);
-    font-size: clamp(12px, 0.95vw, 15px);
-    padding: 1vh 0;
-  }
+  .agenda-name { font-size: clamp(11px, 0.84vw, 15px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+  .agenda-sub { font-size: clamp(8px, 0.6vw, 11px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+  .empty { color: var(--muted); font-size: clamp(11px, 0.85vw, 14px); padding: 1vh 0; }
 
-  /* ===== 1/4: AI ASSISTANT CONTROL (English only) ===== */
-  .agents-panel { gap: 0.8vh; }
-  .dash-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.8vh;
+  /* ===== 오른쪽 위: 현황판 공통 ===== */
+  .board-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    padding-bottom: clamp(5px, 0.8vh, 10px); border-bottom: 1px solid var(--border-soft); flex: 0 0 auto;
   }
-  .dash-title {
+  .board-kicker {
     font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(13px, 1.05vw, 18px);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    line-height: 1.15;
+    font-size: clamp(8px, 0.58vw, 11px); font-weight: 800; letter-spacing: 0.18em; line-height: 1.2;
   }
-  .dash-sub {
-    margin-top: 2px;
-    font-size: clamp(8px, 0.63vw, 10px);
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
+  .accent-blue { color: var(--sky); }
+  .accent-violet { color: var(--violet); }
+  .board-title {
+    font-size: clamp(15px, 1.36vw, 27px); font-weight: 800; letter-spacing: 0.045em; line-height: 1.12;
     white-space: nowrap;
   }
-  .dash-meta {
-    text-align: right;
-    font-size: clamp(8px, 0.64vw, 10px);
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.45;
-    white-space: nowrap;
-  }
-  .dash-meta .dash-src { color: #93c5fd; }
-
-  .groups {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7vh;
-    min-height: 0;
-  }
-  .group-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.32vh;
-    min-height: 0;
-    flex: var(--rows, 1) 1 0;
-  }
-  .group-head {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 0 0 auto;
-  }
-  .group-name {
+  .board-sub { margin-top: 2px; font-size: clamp(8.5px, 0.64vw, 12px); color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .board-meta {
     font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(8.5px, 0.68vw, 11px);
-    font-weight: 800;
-    letter-spacing: 0.15em;
-    color: #cbd5e1;
-    white-space: nowrap;
+    font-size: clamp(8px, 0.6vw, 11px); color: var(--muted); white-space: nowrap;
+    letter-spacing: 0.05em; text-align: right; line-height: 1.45; flex: 0 0 auto;
   }
-  .group-line { flex: 1; height: 1px; background: var(--border); }
-  .group-pill {
-    font-size: clamp(7.5px, 0.55vw, 9px);
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: rgba(96, 165, 250, 0.16);
-    color: #93c5fd;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.3;
-  }
-  .group-pill.muse {
-    background: rgba(168, 85, 247, 0.18);
-    color: #d8b4fe;
-  }
+  .board-meta .dash-src { color: #93c5fd; }
 
-  .agent-list {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3vh;
-    min-height: 0;
+  .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(4px, 0.5vw, 10px); margin: clamp(4px, 0.7vh, 10px) 0; flex: 0 0 auto; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border-soft);
+    border-radius: clamp(7px, 0.6vw, 12px);
+    padding: clamp(3px, 0.5vw, 8px) clamp(6px, 0.6vw, 12px);
+    display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow: hidden;
   }
-  .agent-row {
-    flex: 1 1 0;
-    min-height: 0;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 3px solid rgba(100, 116, 139, 0.7);
-    border-radius: 8px;
-    padding: 0 0.55vw 0 0.5vw;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: clamp(4px, 0.45vw, 8px);
+  .stat-label { font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Malgun Gothic", sans-serif; font-size: clamp(7.5px, 0.56vw, 10.5px); font-weight: 700; letter-spacing: 0.09em; color: var(--muted); white-space: nowrap; }
+  .stat-val { font-size: clamp(19px, 1.95vw, 39px); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat.neutral .stat-val { color: var(--text); }
+  .stat.done .stat-val, .stat.todaydone .stat-val { color: var(--green); }
+  .stat.open .stat-val, .stat.pending .stat-val { color: var(--amber); }
+  .stat.lasthour .stat-val { color: var(--sky); }
+
+  .board-items { flex: 1; display: flex; flex-direction: column; gap: clamp(4px, 0.7vh, 10px); min-height: 0; overflow: hidden; }
+  .board-item {
+    flex: 1 1 0; min-height: 0;
+    background: var(--card); border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: clamp(8px, 0.65vw, 13px);
+    padding: clamp(3px, 0.45vw, 9px) clamp(6px, 0.65vw, 13px);
+    display: flex; flex-direction: column; justify-content: center; gap: clamp(2px, 0.4vh, 6px);
     overflow: hidden;
   }
-  .agent-row.st-active { border-left-color: rgba(34, 197, 94, 0.85); }
-  .agent-row.st-idle { border-left-color: rgba(100, 116, 139, 0.7); }
-  .agent-row.st-warn { border-left-color: rgba(245, 158, 11, 0.85); }
-  .agent-row.st-standby { border-left-color: rgba(71, 85, 105, 0.55); background: rgba(30, 41, 59, 0.42); }
-
-  .agent-led {
-    width: clamp(6px, 0.45vw, 8px);
-    height: clamp(6px, 0.45vw, 8px);
-    border-radius: 50%;
-    background: var(--idle);
-    box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.08);
-    flex: 0 0 auto;
-  }
-  .agent-row.st-active .agent-led { background: #4ade80; box-shadow: 0 0 7px rgba(74, 222, 128, 0.75); }
-  .agent-row.st-warn .agent-led { background: #fbbf24; box-shadow: 0 0 7px rgba(251, 191, 36, 0.7); }
-  .agent-row.st-standby .agent-led { background: #475569; }
-
-  .agent-idn {
-    display: flex;
-    align-items: baseline;
-    gap: clamp(4px, 0.4vw, 7px);
-    min-width: 0;
-    white-space: nowrap;
-  }
-  .agent-name {
+  .board-item.pill-amber { border-left-color: var(--amber); }
+  .board-item.pill-green { border-left-color: var(--green); }
+  .board-item.pill-blue { border-left-color: var(--blue); }
+  .bi-top { display: flex; align-items: center; gap: clamp(4px, 0.45vw, 8px); min-width: 0; line-height: 1.25; }
+  .bi-id {
     font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(11px, 0.95vw, 16px);
-    font-weight: 700;
-    letter-spacing: 0.045em;
-    flex: 0 0 auto;
+    font-size: clamp(9px, 0.72vw, 13px); font-weight: 800; color: #93c5fd;
+    background: rgba(96, 165, 250, 0.14); border-radius: 6px; padding: 1px clamp(4px, 0.3vw, 6px); flex: 0 0 auto;
   }
-  .agent-role {
-    font-size: clamp(7.5px, 0.6vw, 10px);
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    text-transform: uppercase;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
-  }
-  .agent-last {
-    font-size: clamp(7.5px, 0.58vw, 9.5px);
-    font-variant-numeric: tabular-nums;
-    color: #64748b;
-    letter-spacing: 0.02em;
-    flex: 0 0 auto;
-  }
-  .agent-row.st-active .agent-last,
-  .agent-row.st-active .agent-role { color: #94a3b8; }
-  .agent-right {
-    display: flex;
-    align-items: center;
-    gap: clamp(4px, 0.45vw, 8px);
-    white-space: nowrap;
-    justify-content: flex-end;
-  }
-  .stat-today {
-    font-size: clamp(8px, 0.62vw, 10px);
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-today .metric-val {
-    color: var(--text);
-    font-weight: 700;
-    margin-left: 2px;
-  }
-  .status-badge {
-    font-size: clamp(7px, 0.54vw, 9px);
-    font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 999px;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    white-space: nowrap;
-  }
-  .status-active { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
-  .status-idle { background: rgba(100, 116, 139, 0.16); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.2); }
-  .status-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-  .status-standby { background: rgba(71, 85, 105, 0.16); color: #64748b; border: 1px solid rgba(100, 116, 139, 0.2); }
+  .bi-title { flex: 1 1 auto; min-width: 0; font-size: clamp(11px, 0.9vw, 17px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.005em; }
+  .pill { flex: 0 0 auto; font-size: clamp(7.5px, 0.6vw, 11px); font-weight: 800; padding: 1px clamp(4px, 0.4vw, 8px); border-radius: 999px; white-space: nowrap; letter-spacing: 0.02em; line-height: 1.4; }
+  .pill-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .pill-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+  .pill-blue { background: rgba(96, 165, 250, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+  .bi-meta { display: flex; align-items: baseline; gap: clamp(4px, 0.4vw, 7px); font-size: clamp(9px, 0.7vw, 12.5px); color: var(--muted); min-width: 0; line-height: 1.25; }
+  .bi-owners { flex: 0 0 auto; color: var(--text-2); font-weight: 600; white-space: nowrap; }
+  .bi-arrow { flex: 0 0 auto; color: var(--dim); }
+  .bi-step { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty-note { color: var(--muted); font-size: clamp(10px, 0.75vw, 13px); display: flex; align-items: center; justify-content: center; flex: 1; border: 1px dashed var(--border); border-radius: 10px; }
 
-  /* Muse weekly quota: compact bar + bold % (green <60 / amber 60-84 / red >=85) */
-  .quota-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: clamp(3px, 0.3vw, 5px);
+  /* ===== 미나미: 오늘 발행 미니 요약 ===== */
+  .publish-block { flex: 0 0 auto; margin-top: clamp(3px, 0.5vh, 8px); padding-top: clamp(3px, 0.45vh, 7px); border-top: 1px dashed var(--border); }
+  .publish-head { display: flex; align-items: baseline; gap: clamp(4px, 0.45vw, 8px); margin-bottom: clamp(3px, 0.5vh, 6px); }
+  .publish-title { font-size: clamp(9px, 0.7vw, 12.5px); font-weight: 800; color: var(--text-2); white-space: nowrap; }
+  .publish-date { font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(9px, 0.7vw, 12.5px); font-weight: 800; color: var(--violet); white-space: nowrap; }
+  .publish-hint { margin-left: auto; font-size: clamp(7px, 0.54vw, 10px); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .publish-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3px, 0.36vw, 7px); }
+  .pub-chip {
+    background: var(--card); border: 1px solid var(--border-soft);
+    border-left: 3px solid rgba(74, 222, 128, 0.6);
+    border-radius: clamp(5px, 0.45vw, 9px);
+    padding: clamp(2px, 0.26vw, 5px) clamp(4px, 0.4vw, 8px);
+    min-width: 0; display: flex; flex-direction: column; gap: 1px; overflow: hidden;
   }
-  .quota-bar {
-    width: clamp(30px, 3.1vw, 58px);
-    height: clamp(4px, 0.45vh, 6px);
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.18);
-    overflow: hidden;
-  }
-  .quota-bar > i {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: currentColor;
-    transition: width 0.5s ease;
-  }
-  .quota-pct {
-    font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Consolas", monospace;
-    font-size: clamp(11px, 0.92vw, 15px);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-    line-height: 1;
-  }
-  .quota-wrap.q-green { color: #4ade80; }
-  .quota-wrap.q-amber { color: #fbbf24; }
-  .quota-wrap.q-red { color: #f87171; }
-  .agent-row.is-muse { background: linear-gradient(90deg, rgba(88, 28, 135, 0.14), rgba(30, 41, 59, 0.72) 42%); }
+  .pub-chip.gap-amber { border-left-color: var(--amber); background: rgba(245, 158, 11, 0.08); }
+  .pub-chip.gap-red { border-left-color: var(--red); background: rgba(239, 68, 68, 0.08); }
+  .pub-top { display: flex; align-items: center; justify-content: space-between; gap: 3px; min-width: 0; }
+  .pub-name { font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(8px, 0.64vw, 12px); font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .gap-amber .pub-name { color: #fde68a; }
+  .gap-red .pub-name { color: #fecaca; }
+  .pub-gap { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(7px, 0.55vw, 10px); font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 1.5; }
+  .gap-amber .pub-gap { background: rgba(245, 158, 11, 0.24); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); }
+  .gap-red .pub-gap { background: rgba(239, 68, 68, 0.24); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+  .pub-dot { flex: 0 0 auto; width: clamp(4px, 0.32vw, 6px); height: clamp(4px, 0.32vw, 6px); border-radius: 50%; background: var(--green); opacity: 0.85; }
+  .pub-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 3px; min-width: 0; }
+  .pub-count { font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(8.5px, 0.7vw, 13px); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pub-count b { color: var(--text); font-weight: 800; }
+  .pub-count em { font-style: normal; color: var(--muted); font-weight: 700; }
+  .pub-week { font-size: clamp(7px, 0.54vw, 10px); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pub-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; }
 
-  .dash-foot {
-    border-top: 1px solid var(--border);
-    padding-top: 0.7vh;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: clamp(7.5px, 0.6vw, 9.5px);
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    white-space: nowrap;
+  /* ===== 오른쪽 아래: 뮤즈 주간 쿼터 ===== */
+  .quota-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    padding-bottom: clamp(5px, 0.8vh, 10px); border-bottom: 1px solid var(--border-soft);
+    flex: 0 0 auto; margin-bottom: clamp(7px, 1.1vh, 14px);
   }
-  .awaiting {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: clamp(11px, 0.85vw, 13px);
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-    padding: 1vh;
+  .quota-grid { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(6px, 0.75vw, 14px); min-height: 0; }
+  .quota-card {
+    container-type: inline-size;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(20, 29, 45, 0.72));
+    border: 1px solid var(--border-soft); border-top: 3px solid var(--green);
+    border-radius: clamp(9px, 0.8vw, 16px);
+    padding: clamp(7px, 0.85vw, 16px) clamp(8px, 0.95vw, 18px);
+    display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  }
+  .quota-card.q-amber { border-top-color: var(--amber); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.12); }
+  .quota-card.q-red { border-top-color: var(--red); box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.16); }
+  .qc-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 0; }
+  .qc-name { display: flex; align-items: baseline; gap: clamp(3px, 0.35vw, 6px); min-width: 0; white-space: nowrap; overflow: hidden; }
+  .qc-name b { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(12px, 0.98vw, 19px); font-weight: 800; letter-spacing: 0.05em; }
+  .qc-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: clamp(9px, 0.68vw, 13px); color: var(--muted); }
+  .qc-badge { flex: 0 0 auto; font-size: clamp(8px, 0.58vw, 11px); font-weight: 800; padding: 1px clamp(4px, 0.4vw, 8px); border-radius: 999px; white-space: nowrap; }
+  .q-red .qc-badge { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .q-amber .qc-badge { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .q-green .qc-badge { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+  .qc-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(5px, 0.8vh, 10px); min-height: 0; }
+  .qc-pct {
+    font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(30px, 3.6vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .qc-pct span { font-size: 0.42em; font-weight: 700; margin-left: 2px; color: var(--muted); }
+  .q-red .qc-pct { color: #f87171; }
+  .q-amber .qc-pct { color: #fbbf24; }
+  .q-green .qc-pct { color: #4ade80; }
+  @supports (container-type: inline-size) {
+    .qc-pct { font-size: clamp(28px, 36cqw, 86px); }
+  }
+  .qc-bar { height: clamp(5px, 0.55vh, 9px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
+  .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
+  .q-red .qc-bar i { background: linear-gradient(90deg, #f87171, #ef4444); }
+  .q-amber .qc-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+  .q-green .qc-bar i { background: linear-gradient(90deg, #4ade80, #22c55e); }
+  .qc-info { flex: 0 0 auto; padding-top: clamp(5px, 0.9vh, 12px); display: flex; flex-direction: column; gap: clamp(2px, 0.38vw, 6px); }
+  .qc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: clamp(9px, 0.7vw, 13px); white-space: nowrap; min-width: 0; }
+  .qc-row span { color: var(--muted); }
+  .qc-row b { font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .qc-foot {
+    flex: 0 0 auto; align-self: flex-start; margin-top: clamp(3px, 0.5vw, 8px);
+    font-size: clamp(8px, 0.6vw, 11px); font-weight: 800; color: #fbbf24;
+    background: rgba(245, 158, 11, 0.13); border: 1px dashed rgba(245, 158, 11, 0.45);
+    border-radius: 6px; padding: 1px clamp(4px, 0.35vw, 7px); white-space: nowrap;
+  }
+  .quota-empty { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; font-size: 12px; }
+
+  /* 720p 급 화면용 미세 압축 */
+  @media (max-height: 820px) {
+    .board-head { padding-bottom: 4px; }
+    .stats-row { margin: 4px 0; }
+    .stat { padding: 3px 7px; }
+    .board-item { padding: 3px 8px; gap: 1px; }
+    .bi-title { font-size: 11px; }
+    .bi-meta { font-size: 8.8px; }
+    .publish-block { margin-top: 3px; padding-top: 3px; }
+    .publish-head { margin-bottom: 2px; }
+    .pub-chip { padding: 1px 4px; }
+    .agenda-list { gap: 3px; }
+    .qc-name b { font-size: 11.5px; }
+    .qc-name span { font-size: 8.5px; }
+    .qc-badge { padding: 0 5px; }
   }
 
   /* ?view=cal 단독 보기 폴백 */
-  body.view-cal .stage {
-    padding: 3.2vh 3.5vw;
-    grid-template-columns: 1.55fr 1fr;
-    gap: 2.2vw;
-  }
-  body.view-cal .agents-panel { display: none; }
-  body.view-cal .clock-time { font-size: clamp(34px, 4vw, 62px); }
-
-  @media (max-aspect-ratio: 4/3) {
-    .stage { grid-template-columns: 1.6fr 1fr 1fr; gap: 1vw; }
-    .dash-title { letter-spacing: 0.03em; }
-  }
+  body.view-cal .stage { grid-template-columns: 1fr; }
+  body.view-cal .right-col { display: none; }
+  body.view-cal .left-col { grid-template-rows: 1.45fr 1fr; }
+  body.view-cal .clock-time { font-size: clamp(38px, 4vw, 78px); }
 </style>
 </head>
 <body>
   <div class="stage" id="stage" style="display:none;">
-    <!-- 1/2: 월간 달력 -->
-    <div class="panel cal-panel">
-      <div class="cal-header">
-        <div class="month-title" id="monthTitle">--</div>
-        <div class="legend">
-          <span><i class="dot" style="background:#60a5fa"></i>내 일정</span>
-          <span><i class="dot" style="background:#f97316"></i>가족</span>
-          <span><i class="dot" style="background:#f43f5e"></i>공휴일</span>
+    <!-- ===== 왼쪽 50%: 달력 + 시계/다가오는 일정 ===== -->
+    <div class="left-col">
+      <section class="panel cal-panel">
+        <div class="cal-header">
+          <div class="month-title disp" id="monthTitle">--</div>
+          <div class="cal-right">
+            <span class="today-chip" id="todayChip"></span>
+            <div class="legend">
+              <span><i class="dot" style="background:#60a5fa"></i>내 일정</span>
+              <span><i class="dot" style="background:#f97316"></i>가족</span>
+              <span><i class="dot" style="background:#f43f5e"></i>공휴일</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="weekdays">
-        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
-      </div>
-      <div class="days-grid" id="daysGrid"></div>
+        <div class="weekdays">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div class="days-grid" id="daysGrid"></div>
+      </section>
+
+      <section class="panel clock-panel">
+        <div class="clock-block">
+          <div class="clock-time disp" id="clockTime">--:--:--</div>
+          <div class="clock-date" id="clockDate">불러오는 중...</div>
+          <div class="clock-sync">
+            <span id="syncMeta">동기화 --</span>
+            <span id="staleBadge" class="stale-badge" hidden>STALE</span>
+          </div>
+        </div>
+        <div class="agenda-wrap">
+          <div class="agenda-title">
+            <span>다가오는 일정</span>
+            <span class="agenda-count" id="agendaCount"></span>
+          </div>
+          <div class="agenda-list" id="agendaList"></div>
+        </div>
+      </section>
     </div>
 
-    <!-- 1/4: 시계 + 다가오는 일정 -->
-    <div class="panel side-panel" id="sidePanel">
-      <div class="clock-box">
-        <div class="clock-time" id="clockTime">--:--</div>
-        <div class="clock-date" id="clockDate">불러오는 중...</div>
-      </div>
-      <div class="agenda-wrap">
-        <div class="agenda-title">
-          <span>다가오는 일정</span>
-          <span class="sync-meta" id="syncMeta">동기화 중...</span>
-        </div>
-        <div class="agenda-list" id="agendaList"></div>
-      </div>
-    </div>
+    <!-- ===== 오른쪽 50%: 현황판(25%) + 뮤즈 쿼터(25%) ===== -->
+    <div class="right-col">
+      <div class="right-top">
+        <section class="panel board-panel liv-panel">
+          <div class="board-head">
+            <div>
+              <div class="board-kicker accent-blue">DEV BOARD</div>
+              <div class="board-title disp">DEV · LIV</div>
+              <div class="board-sub">개발 현황판 · 열린 항목</div>
+            </div>
+            <div class="board-meta" id="livMeta">--</div>
+          </div>
+          <div class="stats-row" id="livStats"></div>
+          <div class="board-items" id="livItems"></div>
+        </section>
 
-    <!-- 1/4: AI ASSISTANT CONTROL (English) -->
-    <div class="panel agents-panel" id="agentsPanel">
-      <div class="dash-header">
-        <div>
-          <div class="dash-title">AI ASSISTANT CONTROL</div>
-          <div class="dash-sub" id="dashSub">18 AGENTS · LIVE STATUS</div>
+        <section class="panel board-panel minami-panel">
+          <div class="board-head">
+            <div>
+              <div class="board-kicker accent-violet">REVIEW BOARD</div>
+              <div class="board-title disp">REVIEW · MINAMI</div>
+              <div class="board-sub">검수 현황판 · 최근 점검</div>
+            </div>
+            <div class="board-meta" id="minamiMeta">--</div>
+          </div>
+          <div class="stats-row" id="minamiStats"></div>
+          <div class="board-items" id="minamiItems"></div>
+          <div class="publish-block">
+            <div class="publish-head">
+              <span class="publish-title">오늘 발행</span>
+              <span class="publish-date" id="pubDate"></span>
+              <span class="publish-hint">today / goal · 공백일</span>
+            </div>
+            <div class="publish-grid" id="publishGrid"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel quota-panel">
+        <div class="quota-head">
+          <div>
+            <div class="board-kicker accent-violet">MUSE · WEEKLY USAGE</div>
+            <div class="board-title disp">MUSE WEEKLY QUOTA</div>
+            <div class="board-sub">뮤즈 주간 쿼터 · 주간 사용률</div>
+          </div>
+          <div class="board-meta" id="quotaMeta">--</div>
         </div>
-        <div class="dash-meta" id="dashMeta">SYNC --:--</div>
-      </div>
-      <div class="groups" id="groups"></div>
-      <div class="dash-foot">
-        <span id="dashFoot">MUSE % WEEKLY</span>
-        <span>ACTIVE &le; 30 MIN</span>
-      </div>
+        <div class="quota-grid" id="quotaGrid"></div>
+      </section>
     </div>
   </div>
   <div class="denied" id="denied" style="display:none;">Access Denied</div>
@@ -535,52 +457,69 @@
   const VIEW = (params.get('view') || '').toLowerCase();
   if (VIEW === 'cal') document.body.classList.add('view-cal');
 
-  const GROUPS = [
-    { key: 'core',    label: 'COMMAND / CORE',   ids: ['iu', 'woni', 'may', 'jarvis'] },
-    { key: 'dev',     label: 'DEV TEAM',         ids: ['jemi', 'liv', 'jena', 'seolhyun'], pill: 'muse' },
-    { key: 'writing', label: 'WRITING & REVIEW', ids: ['euntab', 'igong', 'wangtab', 'tabtwo', 'hotab', 'chiltab', 'asam', 'hoeun', 'minami'] },
-    { key: 'advisor', label: 'EXTERNAL ADVISOR', ids: ['nomi'] },
-  ];
+  const STALE_MIN = 60;                 // data.enc 동기화가 이보다 오래되면 STALE 배지
+  const AGENDA_MAX = 6;                 // 다가오는 일정 최대 표시 수
+  const MAX_CHIPS = 2;                  // 하루 셀에 보여 줄 일정 칩 최대 수
+  const DATA_REFRESH_MS = 10 * 60 * 1000;
+  const RERENDER_MS = 60 * 1000;
+  const SHIFT_MS = 3 * 60 * 1000;
 
-  // 원팀 17인 + 사외이사 NOMI = 18
-  const AGENTS = [
-    { id: 'iu',       name: 'IU',       group: 'core',    role: 'GENERAL' },
-    { id: 'woni',     name: 'WONI',     group: 'core',    role: 'PART 1 LEAD' },
-    { id: 'may',      name: 'MAY',      group: 'core',    role: 'DEPUTY GENERAL' },
-    { id: 'jarvis',   name: 'JARVIS',   group: 'core',    role: 'SYS / INFRA LEAD' },
-    { id: 'jemi',     name: 'JEMI',     group: 'dev',     role: 'DEV LEAD' },
-    { id: 'liv',      name: 'LIV',      group: 'dev',     role: 'DEV / MUSE', muse: true },
-    { id: 'jena',     name: 'JENA',     group: 'dev',     role: 'DEV / MUSE', muse: true },
-    { id: 'seolhyun', name: 'SEOLHYUN', group: 'dev',     role: 'DEV / MUSE', muse: true },
-    { id: 'euntab',   name: 'EUNTAB',   group: 'writing', role: 'japari' },
-    { id: 'igong',    name: 'IGONG',    group: 'writing', role: 'thefishing' },
-    { id: 'wangtab',  name: 'WANGTAB',  group: 'writing', role: 'donkyeol' },
-    { id: 'tabtwo',   name: 'TABTWO',   group: 'writing', role: 'PART 2 LEAD / bomal' },
-    { id: 'hotab',    name: 'HOTAB',    group: 'writing', role: 'gearlog' },
-    { id: 'chiltab',  name: 'CHILTAB',  group: 'writing', role: 'fixhomenote' },
-    { id: 'asam',     name: 'ASAM',     group: 'writing', role: 'research' },
-    { id: 'hoeun',    name: 'HOEUN',    group: 'writing', role: 'verify' },
-    { id: 'minami',   name: 'MINAMI',   group: 'writing', role: 'REVIEW / MUSE', muse: true },
-    { id: 'nomi',     name: 'NOMI',     group: 'advisor', role: 'EXT. ADVISOR' },
-  ];
-  const AGENTS_BY_ID = {};
-  AGENTS.forEach(a => { AGENTS_BY_ID[a.id] = a; });
-  const AGENT_TOTAL = AGENTS.length; // 18
+  // 피클 팀원은 뮤즈 주간 쿼터에서 절대 표시하지 않는다(방어적 제외 목록)
+  const PICKLE_TEAM_IDS = new Set([
+    'iu', 'woni', 'may', 'jarvis', 'jemi',
+    'euntab', 'igong', 'wangtab', 'tabtwo', 'hotab', 'chiltab', 'asam', 'hoeun',
+    'nomi'
+  ]);
 
-  // quota_pct가 agents_status.json에 없을 때(구버전 크론 스냅샷)만 쓰는 시드 —
-  // Google Drive SecondBrain/system/muse-quota-live.json (mirrored_at 2026-12-23 14:35:01 KST)
-  const QUOTA_SEED = { liv: 44, jena: 37, seolhyun: 21, minami: 27 };
-  const QUOTA_SEED_AT = '2026-12-23 14:35 KST';
+  // status_dashboard.json fetch 실패 시에만 쓰는 시드 (실측 2026-12-28 08:29 KST)
+  const SEED_DASHBOARD = {
+    schema: 'screensaver-dashboard/v1',
+    updated_at: '2026-12-28T08:29:00+09:00',
+    liv_board: {
+      updated_at: '2026-12-28T05:40:00+09:00',
+      total: 16, done: 13, open: 3,
+      items: [
+        { id: 5,  title: 'muse-cc 룩앤필·화면모드 입력', owners: '유진/윤아', status: '검수 대기', next_step: '실기기 전송/초안 유지 확인' },
+        { id: 7,  title: 'muse-cc 사이드 채팅 (v0.5.47)', owners: '유리/윤아', status: '검수 대기', next_step: '실기기 diag 버전 확인' },
+        { id: 16, title: 'AudioWeb STT 웹앱 개선', owners: '유리/윤아', status: '검수 대기', next_step: '실기기 오디오 확인 대기' }
+      ]
+    },
+    minami_board: {
+      updated_at: '2026-12-28T08:25:00+09:00',
+      pending: 15, today_completed: 2, last_hour: 1,
+      items: [
+        { title: 'donkyeol 조건부 2건 수정 반영', status: 'ready', note: '노란우산·전세대출 → ready' },
+        { title: '클리앙 12/27 오전 댓글 건', status: '종결', note: '무대응 종결' },
+        { title: '4개 블로그 우선 발행 점검', status: '요청 중', note: 'thefishing·fixhomenote·gearlog·bomal' }
+      ],
+      publish_date: '2026-12-28',
+      today_publish: [
+        { blog: 'japari',      today: 0, goal: '3', last_date: '12/27', gap_days: 0, week_count: 20 },
+        { blog: 'donkyeol',    today: 0, goal: '1', last_date: '12/27', gap_days: 0, week_count: 9 },
+        { blog: 'thefishing',  today: 0, goal: '1', last_date: '12/24', gap_days: 3, week_count: 8 },
+        { blog: 'fixhomenote', today: 0, goal: '1', last_date: '12/24', gap_days: 3, week_count: 4 },
+        { blog: 'gearlog',     today: 0, goal: '1', last_date: '12/23', gap_days: 4, week_count: 4 },
+        { blog: 'bomal',       today: 0, goal: '1', last_date: '12/23', gap_days: 4, week_count: 2 }
+      ]
+    },
+    muse_quota: {
+      updated_at: '2026-12-28T08:25:01+09:00',
+      members: [
+        { id: 'liv',      name: 'LIV',      name_ko: '리브',   weekly_used_percent: 100, reset_at: '2026-12-28 06:42 KST', pending: 57, updated_at: '2026-12-28 05:27 KST' },
+        { id: 'jena',     name: 'JENA',     name_ko: '제나',   weekly_used_percent: 96,  reset_at: '2026-12-28 06:51 KST', pending: 13, updated_at: '2026-12-28 05:28 KST' },
+        { id: 'minami',   name: 'MINAMI',   name_ko: '미나미', weekly_used_percent: 86,  reset_at: '2026-12-28 07:30 KST', pending: 15, updated_at: '2026-12-28 05:28 KST' },
+        { id: 'seolhyun', name: 'SEOLHYUN', name_ko: '설현',   weekly_used_percent: 8,   reset_at: '2027-01-03 15:24 KST', pending: 3,  updated_at: '2026-12-28 05:26 KST' }
+      ]
+    }
+  };
 
-  // 활동 상태: ./agents_status.json 우선, 없거나 오래되면 data.enc 내부 agents_status로 보완
-  let statusJson = null;   // { updatedAt, agents: {id: {...}} }
-  let statusEnc = null;    // { updatedAt, agents: {id: {...}} }
+  let calData = null;        // data.enc 복호화 결과
+  let dashboard = null;      // 정규화된 현황 데이터
+  let dashSource = 'SEED';   // 'JSON' | 'SEED'
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
   function b64ToBytes(b64) {
     const bin = atob(b64);
@@ -588,29 +527,57 @@
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return arr;
   }
+
+  // "YYYY-MM-DD HH:MM KST" / ISO(+09:00) / "MM/DD HH:MM" / epoch → ms
   function toMs(v) {
     if (v === null || v === undefined || v === '') return null;
-    const d = new Date(v);
-    return isNaN(d.getTime()) ? null : d.getTime();
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    const s = String(v).trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/.test(s)) {
+      const t = Date.parse(s);
+      return isNaN(t) ? null : t;
+    }
+    const m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    if (m) {
+      const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+      return isNaN(d.getTime()) ? null : d.getTime();
+    }
+    const m2 = s.match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/);
+    if (m2) {
+      const now = new Date();
+      let d = new Date(now.getFullYear(), +m2[1] - 1, +m2[2], +m2[3], +m2[4], 0);
+      if (d.getTime() > now.getTime() + 2 * 86400000) d = new Date(now.getFullYear() - 1, +m2[1] - 1, +m2[2], +m2[3], +m2[4], 0);
+      return d.getTime();
+    }
+    const t = Date.parse(s);
+    return isNaN(t) ? null : t;
   }
-  function fmtShortTime(v) {
-    const ms = toMs(v);
-    if (ms === null) return '-';
+  function fmtDateTime(ms) {
     const d = new Date(ms);
-    const now = new Date();
-    const sameDay = d.getFullYear() === now.getFullYear() &&
-      d.getMonth() === now.getMonth() &&
-      d.getDate() === now.getDate();
-    return sameDay
-      ? pad(d.getHours()) + ':' + pad(d.getMinutes())
-      : (d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
-  function fmtAge(ms) {
-    if (ms === null) return '-';
-    const mins = Math.max(0, Math.round((Date.now() - ms) / 60000));
-    if (mins < 1) return 'NOW';
-    if (mins < 60) return mins + 'M';
-    return Math.floor(mins / 60) + 'H';
+  function fmtMonthDayTime(ms) {
+    const d = new Date(ms);
+    return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function fmtMD(ymd) {
+    const p = String(ymd || '').split('-');
+    if (p.length < 3) return String(ymd || '');
+    return (+p[1]) + '/' + (+p[2]);
+  }
+  function ageText(min) {
+    if (min >= 1440) return Math.floor(min / 1440) + '일 지연';
+    if (min >= 60) return Math.floor(min / 60) + '시간 지연';
+    return Math.max(1, Math.round(min)) + '분 지연';
+  }
+  function dateKey(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function nextDayStr(ymd) {
+    const p = String(ymd).split('-').map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2]);
+    dt.setDate(dt.getDate() + 1);
+    return dateKey(dt);
   }
 
   function updateClock() {
@@ -618,272 +585,428 @@
     document.getElementById('clockTime').textContent =
       pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
     document.getElementById('clockDate').textContent =
-      now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WEEKDAYS[now.getDay()] + ')';
+      now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WEEKDAYS[now.getDay()] + '요일';
   }
 
-  function dateKey(d) {
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  }
+  /* ================= 현황 데이터 (status_dashboard.json) ================= */
 
-  /* ---------- AI ASSISTANT CONTROL ---------- */
+  function normalizeDashboard(raw) {
+    if (!raw || typeof raw !== 'object') return null;
 
-  // agents_status.json(배열/객체 혼용)와 data.enc의 agents_status를 같은 모양으로 정규화
-  function normalizeStatus(root) {
-    if (!root || typeof root !== 'object') return null;
-    const out = { updatedAt: root.updated_at || root.collected_at || root.updatedAt || null, quotaAt: root.quota_updated_at || null, agents: {} };
-    const src = root.agents;
-    if (Array.isArray(src)) {
-      src.forEach(a => {
-        if (!a || !a.id) return;
-        out.agents[String(a.id).toLowerCase()] = a;
+    // 자비스가 muse-quota-live.json 원본 포맷을 그대로 내려놓은 경우
+    if (raw.schema === 'muse-quota-live/v1' || (raw.quota && !raw.muse_quota && !raw.liv_board && !raw.minami_board)) {
+      const quota = raw.quota || {};
+      const byMember = (raw.tasks && raw.tasks.by_member) || {};
+      const members = [];
+      Object.entries(quota).forEach(([id, q]) => {
+        if (!q || typeof q !== 'object') return;
+        members.push({
+          id,
+          name: q.name || String(id).toUpperCase(),
+          name_ko: q.name_ko || '',
+          weekly_used_percent: q.weekly_used_percent,
+          reset_at: q.reset_at || null,
+          pending: (byMember[id] && typeof byMember[id].pending === 'number') ? byMember[id].pending : (typeof q.pending === 'number' ? q.pending : null),
+          updated_at: q.updated_at || null
+        });
       });
-    } else if (src && typeof src === 'object') {
-      Object.keys(src).forEach(k => {
-        const a = src[k];
-        if (!a || typeof a !== 'object') return;
-        out.agents[k.toLowerCase()] = a;
-      });
+      return {
+        schema: 'muse-quota-live/v1',
+        updated_at: raw.mirrored_at || null,
+        liv_board: null,
+        minami_board: null,
+        muse_quota: { updated_at: raw.mirrored_at || null, members }
+      };
     }
-    return out;
+
+    // screensaver-dashboard/v1
+    return {
+      schema: raw.schema || 'screensaver-dashboard/v1',
+      updated_at: raw.updated_at || null,
+      liv_board: (raw.liv_board && typeof raw.liv_board === 'object') ? raw.liv_board : null,
+      minami_board: (raw.minami_board && typeof raw.minami_board === 'object') ? raw.minami_board : null,
+      muse_quota: (raw.muse_quota && typeof raw.muse_quota === 'object') ? raw.muse_quota : null
+    };
   }
 
-  function pickStatusSource() {
-    const j = statusJson, e = statusEnc;
-    if (!j && !e) return null;
-    if (!j) return { root: e, tag: 'ENC' };
-    if (!e) return { root: j, tag: 'JSON' };
-    const jm = toMs(j.updatedAt), em = toMs(e.updatedAt);
-    if (jm === null) return { root: e, tag: 'ENC' };
-    if (em === null) return { root: j, tag: 'JSON' };
-    return jm >= em ? { root: j, tag: 'JSON' } : { root: e, tag: 'ENC' };
+  function withSeed(norm) {
+    const seed = JSON.parse(JSON.stringify(SEED_DASHBOARD));
+    if (!norm) return seed;
+    return {
+      schema: norm.schema || seed.schema,
+      updated_at: norm.updated_at || seed.updated_at,
+      liv_board: norm.liv_board || seed.liv_board,
+      minami_board: norm.minami_board || seed.minami_board,
+      muse_quota: norm.muse_quota || seed.muse_quota
+    };
   }
 
-  function effectiveStatus(entry) {
-    if (!entry) return 'STANDBY';
-    const raw = String(entry.status || '').toLowerCase();
-    const lastMs = toMs(entry.last_active_kst || entry.last_active_at || entry.last_active);
-    if (lastMs !== null) {
-      const mins = (Date.now() - lastMs) / 60000;
-      return mins <= 30 ? 'ACTIVE' : 'IDLE';
+  async function loadDashboard() {
+    let loaded = null;
+    try {
+      const res = await fetch('./status_dashboard.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) loaded = normalizeDashboard(await res.json());
+    } catch (e) { loaded = null; }
+
+    // 본문에 muse_quota가 없을 때만 원본 muse-quota-live.json 폴백 시도
+    if (loaded && !loaded.muse_quota) {
+      try {
+        const r2 = await fetch('./muse-quota-live.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r2.ok) {
+          const raw2 = normalizeDashboard(await r2.json());
+          if (raw2 && raw2.muse_quota) loaded.muse_quota = raw2.muse_quota;
+        }
+      } catch (e) {}
     }
-    if (raw === 'active') return 'ACTIVE';
-    if (raw === 'error' || raw === 'warn' || raw === 'timeout') return 'WARN';
-    if (raw === 'idle') return 'IDLE';
-    return 'STANDBY';
+
+    dashboard = withSeed(loaded);
+    dashSource = loaded ? 'JSON' : 'SEED';
+    renderBoards();
   }
 
-  function agentCount(entry) {
-    if (!entry) return null;
-    const c = entry.today_count;
-    return (typeof c === 'number' && isFinite(c)) ? c : null;
+  function renderBoards() {
+    renderLivBoard();
+    renderMinamiBoard();
+    renderQuota();
   }
 
-  // Muse 주간 사용률: agents_status.json의 quota_pct 우선, 없으면(구버전 스냅샷) 시드값
-  function quotaInfo(meta, entry) {
-    let pct = entry ? entry.quota_pct : null;
-    let live = typeof pct === 'number' && isFinite(pct);
-    if (!live && typeof pct === 'string' && pct.trim() !== '' && isFinite(Number(pct))) {
-      pct = Number(pct);
-      live = true;
-    }
-    if (!live) pct = QUOTA_SEED[meta.id];
-    if (typeof pct !== 'number' || !isFinite(pct)) return null;
-    return { pct: Math.max(0, Math.min(100, Math.round(pct))), live: live };
+  function makeStat(label, value, cls) {
+    const el = document.createElement('div');
+    el.className = 'stat ' + (cls || 'neutral');
+    const l = document.createElement('div'); l.className = 'stat-label'; l.textContent = label;
+    const v = document.createElement('div'); v.className = 'stat-val disp';
+    v.textContent = (value === null || value === undefined || value === '') ? '—' : String(value);
+    el.appendChild(l); el.appendChild(v);
+    return el;
   }
-  function quotaClass(pct) {
-    if (pct >= 85) return 'q-red';
-    if (pct >= 60) return 'q-amber';
-    return 'q-green';
+  function pillClass(status) {
+    const s = String(status || '').toLowerCase();
+    if (/대기|요청|진행|wait|pending|review/.test(s)) return 'pill-amber';
+    if (/완료|종결|ready|done|pass|complete|종료/.test(s)) return 'pill-green';
+    return 'pill-blue';
+  }
+  function emptyNote(text) {
+    const el = document.createElement('div');
+    el.className = 'empty-note';
+    el.textContent = text;
+    return el;
   }
 
-  function buildGroupShells() {
-    const wrap = document.getElementById('groups');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    GROUPS.forEach(g => {
-      const block = document.createElement('div');
-      block.className = 'group-block';
-      block.style.setProperty('--rows', String(g.ids.length));
-      const head = document.createElement('div');
-      head.className = 'group-head';
-      head.innerHTML =
-        '<span class="group-name">' + esc(g.label) + '</span>' +
-        '<span class="group-line"></span>' +
-        '<span class="group-pill' + (g.pill ? ' ' + g.pill : '') + '">' + g.ids.length + '</span>';
-      const list = document.createElement('div');
-      list.className = 'agent-list';
-      list.id = 'list-' + g.key;
-      block.appendChild(head);
-      block.appendChild(list);
-      wrap.appendChild(block);
+  function renderLivBoard() {
+    const b = (dashboard && dashboard.liv_board) || {};
+    const metaEl = document.getElementById('livMeta');
+    const updMs = toMs(b.updated_at);
+    metaEl.textContent = 'UPDATED ' + (updMs !== null ? fmtMonthDayTime(updMs) : '--');
+
+    const stats = document.getElementById('livStats');
+    stats.innerHTML = '';
+    stats.appendChild(makeStat('TOTAL', b.total, 'neutral'));
+    stats.appendChild(makeStat('DONE', b.done, 'done'));
+    stats.appendChild(makeStat('OPEN', b.open, 'open'));
+
+    const box = document.getElementById('livItems');
+    box.innerHTML = '';
+    const items = Array.isArray(b.items) ? b.items : [];
+    if (!items.length) { box.appendChild(emptyNote('열린 항목 없음')); return; }
+
+    items.slice(0, 4).forEach(it => {
+      const card = document.createElement('div');
+      card.className = 'board-item ' + pillClass(it.status);
+
+      const top = document.createElement('div'); top.className = 'bi-top';
+      const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + (it.id ?? '-');
+      const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
+      const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
+      top.appendChild(id); top.appendChild(title); top.appendChild(pill);
+
+      const meta = document.createElement('div'); meta.className = 'bi-meta';
+      const owners = document.createElement('span'); owners.className = 'bi-owners'; owners.textContent = it.owners || '';
+      const arrow = document.createElement('span'); arrow.className = 'bi-arrow'; arrow.textContent = '→';
+      const step = document.createElement('span'); step.className = 'bi-step'; step.textContent = it.next_step || '';
+      meta.appendChild(owners); meta.appendChild(arrow); meta.appendChild(step);
+
+      card.appendChild(top); card.appendChild(meta);
+      card.title = [it.title, it.owners, it.status, it.next_step].filter(Boolean).join(' | ');
+      box.appendChild(card);
     });
   }
 
-  function buildAgentRow(meta, entry) {
-    const status = effectiveStatus(entry);
-    const stCls = status === 'ACTIVE' ? 'st-active'
-      : status === 'WARN' ? 'st-warn'
-      : status === 'IDLE' ? 'st-idle' : 'st-standby';
-    const count = agentCount(entry);
-    const lastRaw = entry ? (entry.last_active_kst || entry.last_active_at || entry.last_active) : null;
-    const lastMs = toMs(lastRaw);
+  function renderMinamiBoard() {
+    const b = (dashboard && dashboard.minami_board) || {};
+    const metaEl = document.getElementById('minamiMeta');
+    const updMs = toMs(b.updated_at);
+    metaEl.textContent = 'UPDATED ' + (updMs !== null ? fmtMonthDayTime(updMs) : '--');
 
-    const row = document.createElement('div');
-    row.className = 'agent-row ' + stCls + (meta.muse ? ' is-muse' : '');
+    const stats = document.getElementById('minamiStats');
+    stats.innerHTML = '';
+    stats.appendChild(makeStat('대기', b.pending, 'pending'));
+    stats.appendChild(makeStat('오늘 완료', b.today_completed, 'todaydone'));
+    stats.appendChild(makeStat('최근 1시간', b.last_hour, 'lasthour'));
 
-    const led = document.createElement('span');
-    led.className = 'agent-led';
-
-    const idn = document.createElement('span');
-    idn.className = 'agent-idn';
-    const nameEl = document.createElement('span');
-    nameEl.className = 'agent-name';
-    nameEl.textContent = meta.name;
-    const roleEl = document.createElement('span');
-    roleEl.className = 'agent-role';
-    roleEl.textContent = meta.role;
-    idn.appendChild(nameEl);
-    idn.appendChild(roleEl);
-    if (lastMs !== null && !meta.muse) {
-      const lastEl = document.createElement('span');
-      lastEl.className = 'agent-last';
-      lastEl.textContent = fmtShortTime(lastMs);
-      idn.appendChild(lastEl);
-    }
-
-    const right = document.createElement('span');
-    right.className = 'agent-right';
-
-    if (meta.muse) {
-      const q = quotaInfo(meta, entry);
-      if (q) {
-        const qWrap = document.createElement('span');
-        qWrap.className = 'quota-wrap ' + quotaClass(q.pct);
-        const bar = document.createElement('span');
-        bar.className = 'quota-bar';
-        const fill = document.createElement('i');
-        fill.style.width = q.pct + '%';
-        bar.appendChild(fill);
-        const pctEl = document.createElement('b');
-        pctEl.className = 'quota-pct';
-        pctEl.textContent = q.pct + '%';
-        qWrap.appendChild(bar);
-        qWrap.appendChild(pctEl);
-        const reset = entry && entry.quota_reset_at ? ' | resets ' + entry.quota_reset_at : '';
-        qWrap.title = 'Weekly usage ' + q.pct + '%' + (q.live ? '' : ' (seed ' + QUOTA_SEED_AT + ')') + reset;
-        right.appendChild(qWrap);
-      } else {
-        const badge = document.createElement('span');
-        badge.className = 'status-badge status-standby';
-        badge.textContent = 'STANDBY';
-        right.appendChild(badge);
-      }
-    } else if (status === 'STANDBY') {
-      const badge = document.createElement('span');
-      badge.className = 'status-badge status-standby';
-      badge.textContent = 'STANDBY';
-      right.appendChild(badge);
+    const box = document.getElementById('minamiItems');
+    box.innerHTML = '';
+    const items = Array.isArray(b.items) ? b.items : [];
+    if (!items.length) {
+      box.appendChild(emptyNote('최근 검수 항목 없음'));
     } else {
-      const today = document.createElement('span');
-      today.className = 'stat-today';
-      today.innerHTML = 'TODAY <span class="metric-val">' + (count === null ? '&#8212;' : count) + '</span>';
-      const badge = document.createElement('span');
-      badge.className = 'status-badge ' +
-        (status === 'ACTIVE' ? 'status-active' : (status === 'WARN' ? 'status-warn' : 'status-idle'));
-      badge.textContent = status;
-      right.appendChild(today);
-      right.appendChild(badge);
+      items.slice(0, 3).forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'board-item ' + pillClass(it.status);
+
+        const top = document.createElement('div'); top.className = 'bi-top';
+        const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
+        const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
+        top.appendChild(title); top.appendChild(pill);
+
+        const meta = document.createElement('div'); meta.className = 'bi-meta';
+        const note = document.createElement('span'); note.className = 'bi-step'; note.textContent = it.note || '';
+        meta.appendChild(note);
+
+        card.appendChild(top); card.appendChild(meta);
+        card.title = [it.title, it.status, it.note].filter(Boolean).join(' | ');
+        box.appendChild(card);
+      });
     }
 
-    row.appendChild(led);
-    row.appendChild(idn);
-    row.appendChild(right);
+    renderPublish(b);
+  }
 
-    const tip = [meta.name, meta.role, status];
-    if (count !== null) tip.push('TODAY ' + count);
-    if (lastMs !== null) tip.push('LAST ' + fmtShortTime(lastMs));
-    row.title = tip.join(' | ');
+  function renderPublish(minami) {
+    const grid = document.getElementById('publishGrid');
+    grid.innerHTML = '';
+    const src = minami.today_publish || minami.publish_summary || [];
+    let entries = [];
+    if (Array.isArray(src)) entries = src.map(x => [(x && (x.blog || x.id || x.name)) || '', x || {}]);
+    else if (src && typeof src === 'object') entries = Object.entries(src);
+
+    const dateEl = document.getElementById('pubDate');
+    let dateTxt = '';
+    if (minami.publish_date) {
+      const pm = String(minami.publish_date).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      dateTxt = pm ? (+pm[2]) + '/' + (+pm[3]) : String(minami.publish_date);
+    } else {
+      const um = toMs(minami.updated_at);
+      if (um !== null) { const d = new Date(um); dateTxt = (d.getMonth() + 1) + '/' + d.getDate(); }
+    }
+    dateEl.textContent = dateTxt;
+
+    if (!entries.length) { grid.innerHTML = '<div class="pub-empty">오늘 발행 데이터 없음</div>'; return; }
+
+    entries.forEach(([blog, p]) => {
+      const gap = isFinite(Number(p.gap_days)) ? Number(p.gap_days) : 0;
+      const chip = document.createElement('div');
+      chip.className = 'pub-chip ' + (gap >= 4 ? 'gap-red' : gap >= 3 ? 'gap-amber' : 'gap-ok');
+
+      const top = document.createElement('div'); top.className = 'pub-top';
+      const name = document.createElement('span'); name.className = 'pub-name'; name.textContent = blog || '—';
+      top.appendChild(name);
+      if (gap >= 3) {
+        const g = document.createElement('span'); g.className = 'pub-gap'; g.textContent = gap + 'd';
+        top.appendChild(g);
+      } else {
+        const dot = document.createElement('i'); dot.className = 'pub-dot';
+        top.appendChild(dot);
+      }
+
+      const bottom = document.createElement('div'); bottom.className = 'pub-bottom';
+      const todayN = (p.today === 0 || p.today) ? p.today : 0;
+      const count = document.createElement('span'); count.className = 'pub-count';
+      count.innerHTML = '<b>' + esc(String(todayN)) + '</b><em>/' + esc(String(p.goal ?? '-')) + '</em>';
+      const week = document.createElement('span'); week.className = 'pub-week';
+      const bits = [];
+      if (p.last_date) bits.push(String(p.last_date));
+      if (p.week_count === 0 || p.week_count) bits.push('주 ' + p.week_count);
+      week.textContent = bits.join(' · ');
+      bottom.appendChild(count); bottom.appendChild(week);
+
+      chip.appendChild(top); chip.appendChild(bottom);
+      chip.title = blog + ' · 오늘 ' + todayN + '/' + (p.goal ?? '-') + ' · 최근 ' + (p.last_date || '-') + ' · 공백 ' + gap + '일 · 최근 7일 ' + (p.week_count ?? '-') + '건';
+      grid.appendChild(chip);
+    });
+  }
+
+  function isPickleMember(id, m) {
+    const k = String(id || '').toLowerCase();
+    if (PICKLE_TEAM_IDS.has(k)) return true;
+    const grp = String((m && (m.group || m.kind || '')) || '').toLowerCase();
+    if (grp === 'pickle' || grp === 'team' || grp === 'core' || grp === 'advisor') return true;
+    const team = String((m && m.team) || '').toLowerCase();
+    if (team === 'core' || team === 'writing' || team === 'advisor' || team === 'pickle') return true;
+    if (m && (m.is_pickle === true || m.pickle === true)) return true;
+    return false;
+  }
+
+  function qcRow(label, val) {
+    const row = document.createElement('div'); row.className = 'qc-row';
+    const l = document.createElement('span'); l.textContent = label;
+    const v = document.createElement('b'); v.textContent = val;
+    row.appendChild(l); row.appendChild(v);
     return row;
   }
 
-  function renderDashboard() {
-    if (VIEW === 'cal') return;
-    const groupsWrap = document.getElementById('groups');
-    const metaEl = document.getElementById('dashMeta');
-    const subEl = document.getElementById('dashSub');
-    const footEl = document.getElementById('dashFoot');
-    if (!groupsWrap) return;
-    if (!groupsWrap.childElementCount) buildGroupShells();
+  function renderQuota() {
+    const q = (dashboard && dashboard.muse_quota) || {};
+    const grid = document.getElementById('quotaGrid');
+    grid.innerHTML = '';
 
-    const picked = pickStatusSource();
-    GROUPS.forEach(g => {
-      const box = document.getElementById('list-' + g.key);
-      if (box) box.innerHTML = '';
+    // members: 배열 또는 { id: {...} } 객체 → Object.entries() 동적 렌더링(멤버 증가 시 자동 카드 추가)
+    const map = {};
+    const src = q.members || q.quota || {};
+    if (Array.isArray(src)) {
+      src.forEach(m => { if (m && typeof m === 'object') map[String(m.id || m.name || '').toLowerCase()] = m; });
+    } else if (src && typeof src === 'object') {
+      Object.keys(src).forEach(k => { const m = src[k]; if (m && typeof m === 'object') map[String(m.id || k).toLowerCase()] = m; });
+    }
+
+    const entries = Object.entries(map).filter(([id, m]) => id && !isPickleMember(id, m));
+
+    const mirrorMs = toMs(q.updated_at || q.quota_updated_at);
+    let latestMemberMs = null;
+    entries.forEach(([, m]) => {
+      const t = toMs(m.updated_at);
+      if (t !== null && (latestMemberMs === null || t > latestMemberMs)) latestMemberMs = t;
     });
+    const metaEl = document.getElementById('quotaMeta');
+    metaEl.innerHTML = '';
+    const l1 = document.createElement('div'); l1.textContent = 'SYNC ' + (mirrorMs !== null ? fmtMonthDayTime(mirrorMs) : '--');
+    const l2 = document.createElement('div'); l2.className = 'dash-src'; l2.textContent = 'QUOTA ' + (latestMemberMs !== null ? fmtMonthDayTime(latestMemberMs) : '--');
+    metaEl.appendChild(l1); metaEl.appendChild(l2);
+    metaEl.title = 'SYNC ' + (q.updated_at || '-') + ' · 업데이트 출처: ' + dashSource;
 
-    if (!picked) {
-      metaEl.innerHTML = 'SYNC --:--';
-      subEl.textContent = AGENT_TOTAL + ' AGENTS · LIVE STATUS';
-      footEl.textContent = 'MUSE % · WEEKLY USED (SEED)';
-      GROUPS.forEach(g => {
-        const box = document.getElementById('list-' + g.key);
-        g.ids.forEach(id => box.appendChild(buildAgentRow(AGENTS_BY_ID[id], null)));
-      });
+    if (!entries.length) {
+      const e = document.createElement('div'); e.className = 'quota-empty'; e.textContent = 'MUSE QUOTA —';
+      grid.appendChild(e);
       return;
     }
 
-    const agents = picked.root.agents || {};
-    GROUPS.forEach(g => {
-      const box = document.getElementById('list-' + g.key);
-      g.ids.forEach(id => box.appendChild(buildAgentRow(AGENTS_BY_ID[id], agents[id])));
+    const nowMs = Date.now();
+    entries.forEach(([id, m]) => {
+      let pct = Number(m.weekly_used_percent ?? m.quota_pct ?? m.percent ?? 0);
+      if (!isFinite(pct)) pct = 0;
+      pct = Math.max(0, Math.min(100, Math.round(pct)));
+      const level = pct >= 95 ? 'red' : pct >= 85 ? 'amber' : 'green';
+      const badgeText = level === 'red' ? '위험' : level === 'amber' ? '주의' : '정상';
+
+      const resetMs = toMs(m.reset_at);
+      const updMs = toMs(m.updated_at);
+      const preReset = resetMs !== null && resetMs <= nowMs && (updMs === null || updMs < resetMs);
+
+      const card = document.createElement('div');
+      card.className = 'quota-card q-' + level;
+
+      const head = document.createElement('div'); head.className = 'qc-head';
+      const nameWrap = document.createElement('div'); nameWrap.className = 'qc-name';
+      const nb = document.createElement('b'); nb.textContent = m.name || String(id).toUpperCase();
+      nameWrap.appendChild(nb);
+      if (m.name_ko) { const ko = document.createElement('span'); ko.textContent = m.name_ko; nameWrap.appendChild(ko); }
+      const badge = document.createElement('span'); badge.className = 'qc-badge'; badge.textContent = badgeText;
+      head.appendChild(nameWrap); head.appendChild(badge);
+
+      const mid = document.createElement('div'); mid.className = 'qc-mid';
+      const pctEl = document.createElement('div'); pctEl.className = 'qc-pct';
+      pctEl.innerHTML = esc(String(pct)) + '<span>%</span>';
+      const bar = document.createElement('div'); bar.className = 'qc-bar';
+      const fill = document.createElement('i'); fill.style.width = pct + '%';
+      bar.appendChild(fill);
+      mid.appendChild(pctEl); mid.appendChild(bar);
+
+      const info = document.createElement('div'); info.className = 'qc-info';
+      info.appendChild(qcRow('리셋', resetMs !== null ? fmtMonthDayTime(resetMs) : (m.reset_at || '--')));
+      info.appendChild(qcRow('대기', (m.pending === null || m.pending === undefined) ? '—' : String(m.pending)));
+      info.appendChild(qcRow('갱신', updMs !== null ? fmtMonthDayTime(updMs) : (m.updated_at || '--')));
+
+      card.appendChild(head); card.appendChild(mid); card.appendChild(info);
+      if (preReset) {
+        const foot = document.createElement('div'); foot.className = 'qc-foot'; foot.textContent = '리셋 전 캡처';
+        card.appendChild(foot);
+      }
+      card.title = (m.name || id) + ' · 주간 ' + pct + '% · 리셋 ' + (m.reset_at || '-') + ' · 갱신 ' + (m.updated_at || '-') + (preReset ? ' · 리셋 시각 경과(리셋 전 캡처)' : '');
+      grid.appendChild(card);
     });
-
-    const updMs = toMs(picked.root.updatedAt);
-    metaEl.innerHTML = 'SYNC ' + esc(fmtShortTime(updMs)) +
-      '<br><span class="dash-src">' + picked.tag + '</span> · ' + esc(fmtAge(updMs)) + ' AGO';
-    const activeN = AGENTS.filter(a => effectiveStatus(agents[a.id]) === 'ACTIVE').length;
-    subEl.textContent = AGENT_TOTAL + ' AGENTS · ' + activeN + ' ACTIVE';
-    const qMs = toMs(picked.root.quotaAt);
-    footEl.textContent = (qMs !== null ? 'QUOTA ' + fmtShortTime(qMs) + ' · ' : '') + 'MUSE % WEEKLY';
   }
 
-  async function loadAgentsStatus() {
-    try {
-      const res = await fetch('./agents_status.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('fetch failed');
-      statusJson = normalizeStatus(await res.json());
-    } catch (e) {
-      statusJson = null;
-    }
-    renderDashboard();
+  /* ================= 달력 · 다가오는 일정 ================= */
+
+  function normEvent(ev) {
+    const start = ev.startDate;
+    let end = ev.endDate || ev.startDate;
+    if (end < start) end = start; // 데이터의 종료일 역전 구간 보정
+    return Object.assign({}, ev, { startDate: start, endDate: end });
   }
 
-  /* ---------- 달력 · 일정 ---------- */
+  function buildUpcoming(events, todayStr) {
+    const groups = new Map();
+    events.forEach(ev => {
+      if (ev.endDate < todayStr) return;
+      const key = ev.title + '\u0001' + (ev.label || '') + '\u0001' + (ev.color || '');
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(ev);
+    });
+    const out = [];
+    groups.forEach(arr => {
+      arr.sort((a, b) => (a.startDate < b.startDate ? -1 : a.startDate > b.startDate ? 1 : String(a.startTime || '').localeCompare(String(b.startTime || ''))));
+      let cur = null;
+      arr.forEach(ev => {
+        if (cur && nextDayStr(cur.endDate) >= ev.startDate) {
+          if (ev.endDate > cur.endDate) cur.endDate = ev.endDate;
+          if (!cur.startTime && ev.startTime) cur.startTime = ev.startTime;
+        } else {
+          cur = { title: ev.title, label: ev.label, color: ev.color, startDate: ev.startDate, endDate: ev.endDate, startTime: ev.startTime || '', location: ev.location || '' };
+          out.push(cur);
+        }
+      });
+    });
+    out.sort((a, b) => (a.startDate < b.startDate ? -1 : a.startDate > b.startDate ? 1 : String(a.startTime || '').localeCompare(String(b.startTime || ''))));
+    return out;
+  }
 
-  function renderCalendar(data) {
+  function renderSchedule(data) {
+    if (!data) return;
     const now = new Date();
     const curYear = now.getFullYear();
     const curMonth = now.getMonth() + 1;
     const todayStr = dateKey(now);
 
-    document.getElementById('monthTitle').textContent = curYear + '년 ' + curMonth + '월';
-    document.getElementById('syncMeta').textContent = '동기화 ' + data.updatedAt;
+    const events = (data.events || []).map(normEvent).sort((a, b) => {
+      if (a.startDate !== b.startDate) return a.startDate < b.startDate ? -1 : 1;
+      return String(a.startTime || '').localeCompare(String(b.startTime || ''));
+    });
 
+    document.getElementById('monthTitle').textContent = curYear + '년 ' + curMonth + '월';
+    document.getElementById('todayChip').textContent = '오늘 ' + curMonth + '/' + now.getDate() + ' (' + WEEKDAYS[now.getDay()] + ')';
+
+    // --- 동기화 시각 + STALE 배지 ---
+    const syncRaw = data.updatedAt;
+    const syncMs = toMs(syncRaw);
+    const syncEl = document.getElementById('syncMeta');
+    const staleEl = document.getElementById('staleBadge');
+    if (syncMs !== null) {
+      syncEl.textContent = '동기화 ' + fmtDateTime(syncMs);
+      const ageMin = (Date.now() - syncMs) / 60000;
+      if (ageMin > STALE_MIN) { staleEl.hidden = false; staleEl.textContent = 'STALE · ' + ageText(ageMin); }
+      else { staleEl.hidden = true; }
+      syncEl.title = 'data.enc updatedAt: ' + String(syncRaw);
+    } else {
+      syncEl.textContent = '동기화 ' + (syncRaw || '—');
+      staleEl.hidden = true;
+    }
+
+    // --- 월간 달력 ---
     const eventsByDay = {};
-    (data.events || []).forEach(ev => {
+    events.forEach(ev => {
       let cur = new Date(ev.startDate + 'T00:00:00');
       const end = new Date(ev.endDate + 'T00:00:00');
-      while (cur <= end) {
+      let guard = 0;
+      while (cur <= end && guard < 400) {
         const k = dateKey(cur);
-        if (!eventsByDay[k]) eventsByDay[k] = [];
-        eventsByDay[k].push(ev);
+        (eventsByDay[k] = eventsByDay[k] || []).push(ev);
         cur.setDate(cur.getDate() + 1);
+        guard++;
       }
     });
 
     const grid = document.getElementById('daysGrid');
     grid.innerHTML = '';
-
     const firstDay = new Date(curYear, curMonth - 1, 1);
     const start = new Date(firstDay);
     start.setDate(start.getDate() - start.getDay());
@@ -904,73 +1027,67 @@
         (dow === 6 ? ' sat' : '') +
         (hasHoliday ? ' holiday' : '');
 
-      const num = document.createElement('div');
-      num.className = 'day-num';
-      num.textContent = d.getDate();
-      cell.appendChild(num);
+      const head = document.createElement('div'); head.className = 'day-head';
+      const num = document.createElement('span'); num.className = 'day-num'; num.textContent = d.getDate();
+      head.appendChild(num);
+      if (dayEvs.length > MAX_CHIPS) {
+        const more = document.createElement('span'); more.className = 'day-more'; more.textContent = '+' + (dayEvs.length - MAX_CHIPS);
+        head.appendChild(more);
+      }
+      cell.appendChild(head);
 
-      const box = document.createElement('div');
-      box.className = 'day-events';
-      dayEvs.slice(0, 3).forEach(ev => {
+      const box = document.createElement('div'); box.className = 'day-events';
+      dayEvs.slice(0, MAX_CHIPS).forEach(ev => {
         const chip = document.createElement('div');
-        chip.className = 'chip';
-        chip.style.borderLeftColor = ev.color;
-        chip.textContent = (ev.startTime ? ev.startTime + ' ' : '') + ev.title;
+        chip.className = 'chip' + (ev.type === 'holiday' ? ' chip-holiday' : ev.type === 'family' ? ' chip-family' : '');
+        chip.style.borderLeftColor = ev.color || '#60a5fa';
+        chip.textContent = (ev.startTime ? ev.startTime + ' ' : '') + (ev.title || '');
+        chip.title = (ev.title || '') + (ev.startTime ? ' · ' + ev.startTime : '') + (ev.location ? ' · ' + ev.location : '');
         box.appendChild(chip);
       });
-      if (dayEvs.length > 3) {
-        const more = document.createElement('div');
-        more.style.fontSize = '10px';
-        more.style.color = '#94a3b8';
-        more.textContent = '+' + (dayEvs.length - 3) + '개 더';
-        box.appendChild(more);
-      }
       cell.appendChild(box);
       grid.appendChild(cell);
     }
 
-    const todayDate = new Date(todayStr + 'T00:00:00');
-    const maxItems = VIEW === 'cal' ? 10 : 12;
-    const upcoming = (data.events || []).filter(ev => ev.endDate >= todayStr).slice(0, maxItems);
+    // --- 다가오는 일정 ---
+    const upcoming = buildUpcoming(events, todayStr);
     const agenda = document.getElementById('agendaList');
+    const countEl = document.getElementById('agendaCount');
     agenda.innerHTML = '';
+    const shown = upcoming.slice(0, AGENDA_MAX);
+    countEl.textContent = upcoming.length > AGENDA_MAX ? shown.length + '/' + upcoming.length + '건' : upcoming.length + '건';
 
-    if (upcoming.length === 0) {
-      agenda.innerHTML = '<div class="empty">다가오는 일정이 없어요.</div>';
+    if (!shown.length) {
+      const e = document.createElement('div'); e.className = 'empty'; e.textContent = '다가오는 일정이 없어요.';
+      agenda.appendChild(e);
       return;
     }
 
-    upcoming.forEach(ev => {
-      const sDate = new Date(ev.startDate + 'T00:00:00');
+    const todayDate = new Date(todayStr + 'T00:00:00');
+    shown.forEach(u => {
+      const sDate = new Date(u.startDate + 'T00:00:00');
       const diff = Math.round((sDate - todayDate) / 86400000);
-      let badge = ev.startDate.slice(5).replace('-', '/');
-      if (diff <= 0) badge = '오늘';
+      let badge;
+      if (diff < 0) badge = '진행';
+      else if (diff === 0) badge = '오늘';
       else if (diff === 1) badge = '내일';
       else if (diff <= 7) badge = 'D-' + diff;
+      else badge = (sDate.getMonth() + 1) + '/' + sDate.getDate();
 
       const item = document.createElement('div');
       item.className = 'agenda-item';
-      item.style.borderLeftColor = ev.color;
+      item.style.borderLeftColor = u.color || '#60a5fa';
 
-      const dateEl = document.createElement('div');
-      dateEl.className = 'agenda-date';
-      dateEl.textContent = badge;
+      const dateEl = document.createElement('div'); dateEl.className = 'agenda-date'; dateEl.textContent = badge;
 
-      const body = document.createElement('div');
-      body.className = 'agenda-body';
-
-      const name = document.createElement('div');
-      name.className = 'agenda-name';
-      name.textContent = ev.title;
-
-      const sub = document.createElement('div');
-      sub.className = 'agenda-sub';
-      sub.textContent = ev.label + (ev.allDay ? ' · 종일' : (' · ' + ev.startTime)) + (ev.location ? ' · ' + ev.location : '');
-
-      body.appendChild(name);
-      body.appendChild(sub);
-      item.appendChild(dateEl);
-      item.appendChild(body);
+      const body = document.createElement('div'); body.className = 'agenda-body';
+      const name = document.createElement('div'); name.className = 'agenda-name'; name.textContent = u.title || '';
+      const sub = document.createElement('div'); sub.className = 'agenda-sub';
+      const range = fmtMD(u.startDate) + (u.startDate !== u.endDate ? '~' + fmtMD(u.endDate) : '') + (u.startTime ? ' ' + u.startTime : '');
+      sub.textContent = range + ' · ' + (u.label || '일정') + (u.location ? ' · ' + u.location : '');
+      body.appendChild(name); body.appendChild(sub);
+      item.appendChild(dateEl); item.appendChild(body);
+      item.title = (u.title || '') + ' | ' + sub.textContent;
       agenda.appendChild(item);
     });
   }
@@ -978,14 +1095,10 @@
   function render(data) {
     document.getElementById('denied').style.display = 'none';
     document.getElementById('stage').style.display = 'grid';
-
-    statusEnc = normalizeStatus(data.agents_status);
-    renderDashboard();
-
-    renderCalendar(data);
+    renderSchedule(data);
   }
 
-  /* ---------- 복호화 · 폴링 ---------- */
+  /* ================= 복호화 · 폴링 (PBKDF2 + AES-CBC, 기존 로직 보존) ================= */
 
   async function decryptData(encObj, passphrase) {
     const salt = b64ToBytes(encObj.salt);
@@ -1019,6 +1132,7 @@
       if (!res.ok) throw new Error('fetch failed');
       const encObj = await res.json();
       const data = await decryptData(encObj, KEY);
+      calData = data;
       render(data);
     } catch (e) {
       document.getElementById('stage').style.display = 'none';
@@ -1029,16 +1143,20 @@
   function shiftStage() {
     const x = Math.floor(Math.random() * 12) - 6;
     const y = Math.floor(Math.random() * 10) - 5;
-    document.getElementById('stage').style.transform = `translate(${x}px, ${y}px)`;
+    document.getElementById('stage').style.transform = 'translate(' + x + 'px, ' + y + 'px)';
   }
 
   updateClock();
   setInterval(updateClock, 1000);
-  loadAgentsStatus();
+  loadDashboard();
   loadData();
-  setInterval(() => { loadAgentsStatus(); loadData(); }, 10 * 60 * 1000);
-  setInterval(renderDashboard, 60 * 1000);
-  setInterval(shiftStage, 3 * 60 * 1000);
+  setInterval(() => { loadDashboard(); loadData(); }, DATA_REFRESH_MS);
+  setInterval(() => {
+    if (dashboard) renderBoards();
+    if (calData) renderSchedule(calData);
+  }, RERENDER_MS);
+  setInterval(shiftStage, SHIFT_MS);
+  window.addEventListener('resize', () => { if (calData) renderSchedule(calData); });
 </script>
 </body>
 </html>

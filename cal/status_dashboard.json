@@ -1,0 +1,106 @@
+{
+  "schema": "screensaver-dashboard/v1",
+  "updated_at": "2026-12-28T08:29:00+09:00",
+  "liv_board": {
+    "updated_at": "2026-12-28T05:40:00+09:00",
+    "total": 16,
+    "done": 13,
+    "open": 3,
+    "items": [
+      {
+        "id": 5,
+        "title": "muse-cc 룩앤필·화면모드 입력",
+        "owners": "유진/윤아",
+        "status": "검수 대기",
+        "next_step": "실기기 전송/초안 유지 확인"
+      },
+      {
+        "id": 7,
+        "title": "muse-cc 사이드 채팅 (v0.5.47)",
+        "owners": "유리/윤아",
+        "status": "검수 대기",
+        "next_step": "실기기 diag 버전 확인"
+      },
+      {
+        "id": 16,
+        "title": "AudioWeb STT 웹앱 개선",
+        "owners": "유리/윤아",
+        "status": "검수 대기",
+        "next_step": "실기기 오디오 확인 대기"
+      }
+    ]
+  },
+  "minami_board": {
+    "updated_at": "2026-12-28T08:25:00+09:00",
+    "pending": 15,
+    "today_completed": 2,
+    "last_hour": 1,
+    "items": [
+      {
+        "title": "donkyeol 조건부 2건 수정 반영",
+        "status": "ready",
+        "note": "노란우산·전세대출 → ready"
+      },
+      {
+        "title": "클리앙 12/27 오전 댓글 건",
+        "status": "종결",
+        "note": "무대응 종결"
+      },
+      {
+        "title": "4개 블로그 우선 발행 점검",
+        "status": "요청 중",
+        "note": "thefishing·fixhomenote·gearlog·bomal"
+      }
+    ],
+    "publish_date": "2026-12-28",
+    "today_publish": [
+      { "blog": "japari", "today": 0, "goal": "3", "last_date": "12/27", "gap_days": 0, "week_count": 20 },
+      { "blog": "donkyeol", "today": 0, "goal": "1", "last_date": "12/27", "gap_days": 0, "week_count": 9 },
+      { "blog": "thefishing", "today": 0, "goal": "1", "last_date": "12/24", "gap_days": 3, "week_count": 8 },
+      { "blog": "fixhomenote", "today": 0, "goal": "1", "last_date": "12/24", "gap_days": 3, "week_count": 4 },
+      { "blog": "gearlog", "today": 0, "goal": "1", "last_date": "12/23", "gap_days": 4, "week_count": 4 },
+      { "blog": "bomal", "today": 0, "goal": "1", "last_date": "12/23", "gap_days": 4, "week_count": 2 }
+    ]
+  },
+  "muse_quota": {
+    "updated_at": "2026-12-28T08:25:01+09:00",
+    "members": [
+      {
+        "id": "liv",
+        "name": "LIV",
+        "name_ko": "리브",
+        "weekly_used_percent": 100,
+        "reset_at": "2026-12-28 06:42 KST",
+        "pending": 57,
+        "updated_at": "2026-12-28 05:27 KST"
+      },
+      {
+        "id": "jena",
+        "name": "JENA",
+        "name_ko": "제나",
+        "weekly_used_percent": 96,
+        "reset_at": "2026-12-28 06:51 KST",
+        "pending": 13,
+        "updated_at": "2026-12-28 05:28 KST"
+      },
+      {
+        "id": "minami",
+        "name": "MINAMI",
+        "name_ko": "미나미",
+        "weekly_used_percent": 86,
+        "reset_at": "2026-12-28 07:30 KST",
+        "pending": 15,
+        "updated_at": "2026-12-28 05:28 KST"
+      },
+      {
+        "id": "seolhyun",
+        "name": "SEOLHYUN",
+        "name_ko": "설현",
+        "weekly_used_percent": 8,
+        "reset_at": "2027-01-03 15:24 KST",
+        "pending": 3,
+        "updated_at": "2026-12-28 05:26 KST"
+      }
+    ]
+  }
+}
