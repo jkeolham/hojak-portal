@@ -229,6 +229,16 @@
   .board-item.pill-amber { border-left-color: var(--amber); }
   .board-item.pill-green { border-left-color: var(--green); }
   .board-item.pill-blue { border-left-color: var(--blue); }
+  .board-item.pill-red { border-left-color: var(--red); }
+  .board-item.pill-slate { border-left-color: #64748b; }
+  /* 미나미 검수 항목: 한 줄 컴팩트 행 */
+  .board-item.mi { flex-direction: row; align-items: center; gap: clamp(4px, 0.4vw, 8px); padding: 0 clamp(6px, 0.6vw, 12px); }
+  .board-item.mi .mi-top { flex: 0 1 auto; min-width: 0; }
+  .board-item.mi .bi-title { flex: 0 1 auto; font-size: clamp(10px, 0.8vw, 15px); }
+  .mi-note { flex: 1 1 0; min-width: 0; font-size: clamp(8.5px, 0.66vw, 11.5px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .queue-note { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; margin: -2px 0 clamp(4px, 0.6vh, 7px); font-size: clamp(8px, 0.6vw, 11px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .queue-note[hidden] { display: none; }
+  .qn-dot { flex: 0 0 auto; width: clamp(4px, 0.34vw, 6px); height: clamp(4px, 0.34vw, 6px); border-radius: 50%; background: var(--green); }
   .bi-top { display: flex; align-items: center; gap: clamp(4px, 0.45vw, 8px); min-width: 0; line-height: 1.25; }
   .bi-id {
     font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
@@ -240,6 +250,8 @@
   .pill-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
   .pill-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
   .pill-blue { background: rgba(96, 165, 250, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+  .pill-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .pill-slate { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
   .bi-meta { display: flex; align-items: baseline; gap: clamp(4px, 0.4vw, 7px); font-size: clamp(9px, 0.7vw, 12.5px); color: var(--muted); min-width: 0; line-height: 1.25; }
   .bi-owners { flex: 0 0 auto; color: var(--text-2); font-weight: 600; white-space: nowrap; }
   .bi-arrow { flex: 0 0 auto; color: var(--dim); }
@@ -334,19 +346,30 @@
 
   /* 720p 급 화면용 미세 압축 */
   @media (max-height: 820px) {
-    .board-head { padding-bottom: 4px; }
-    .stats-row { margin: 4px 0; }
-    .stat { padding: 3px 7px; }
+    .board-head { padding-bottom: 3px; }
+    .board-head .board-kicker { display: none; }
+    .stats-row { margin: 2px 0; }
+    .stat { padding: 2px 6px; }
+    .board-items { gap: 2px; }
     .board-item { padding: 3px 8px; gap: 1px; }
     .bi-title { font-size: 11px; }
     .bi-meta { font-size: 8.8px; }
     .publish-block { margin-top: 3px; padding-top: 3px; }
-    .publish-head { margin-bottom: 2px; }
-    .pub-chip { padding: 1px 4px; }
+    .publish-head { margin-bottom: 1px; }
+    .publish-grid { gap: 2px; }
+    .pub-chip { padding: 0 4px; }
     .agenda-list { gap: 3px; }
     .qc-name b { font-size: 11.5px; }
     .qc-name span { font-size: 8.5px; }
     .qc-badge { padding: 0 5px; }
+    /* 720p: 미나미 6건은 2줄 초소형 행 */
+    .board-item.mi { flex-wrap: wrap; align-content: center; row-gap: 0; column-gap: 4px; padding: 1px 6px; }
+    .board-item.mi .mi-top { flex: 1 1 100%; }
+    .board-item.mi .bi-title { flex: 1 1 auto; font-size: 9.8px; line-height: 1.1; }
+    .board-item.mi .bi-id { font-size: 8px; padding: 0 3px; }
+    .board-item.mi .pill { font-size: 7px; padding: 0 4px; }
+    .mi-note { flex: 1 1 100%; font-size: 7.8px; line-height: 1.1; }
+    .queue-note { margin: 0 0 2px; font-size: 8px; }
   }
 
   /* ?view=cal 단독 보기 폴백 */
@@ -423,6 +446,7 @@
             <div class="board-meta" id="minamiMeta">--</div>
           </div>
           <div class="stats-row" id="minamiStats"></div>
+          <div class="queue-note" id="minamiQueueNote" hidden></div>
           <div class="board-items" id="minamiItems"></div>
           <div class="publish-block">
             <div class="publish-head">
@@ -485,12 +509,16 @@
       ]
     },
     minami_board: {
-      updated_at: '2026-12-28T08:25:00+09:00',
+      updated_at: '2026-12-28T08:35:00+09:00',
       pending: 15, today_completed: 2, last_hour: 1,
+      queue_note: 'thefishing·fixhomenote·gearlog·bomal 검수 대기 0 · 차단·반려 0',
       items: [
-        { title: 'donkyeol 조건부 2건 수정 반영', status: 'ready', note: '노란우산·전세대출 → ready' },
-        { title: '클리앙 12/27 오전 댓글 건', status: '종결', note: '무대응 종결' },
-        { title: '4개 블로그 우선 발행 점검', status: '요청 중', note: 'thefishing·fixhomenote·gearlog·bomal' }
+        { id: '1',   title: 'japari 홈랩 모니터링',              status: '반려',       note: '마지막 권유형 문장 교체 대기' },
+        { id: '3',   title: 'japari 겨울 건시래기 된장국',      status: '조건부 통과', note: '출처·린터 재확인 대기' },
+        { id: '8/9', title: 'japari 리버스 프록시·황태콩나물국', status: '조건부 통과', note: '수정 요청' },
+        { id: '2/5', title: 'donkyeol 노란우산·전세대출',       status: '재확인',     note: '유진 재확인·12/29 이후 발행' },
+        { id: '13',  title: '클리앙 오전 1분 브리핑',            status: '조건부 통과', note: '가운뎃점·인용 반영 대기' },
+        { id: '4/7', title: 'japari 82번·배치 1·2 후속',       status: '보류',       note: '후속 지시 대기' }
       ],
       publish_date: '2026-12-28',
       today_publish: [
@@ -681,8 +709,10 @@
   }
   function pillClass(status) {
     const s = String(status || '').toLowerCase();
-    if (/대기|요청|진행|wait|pending|review/.test(s)) return 'pill-amber';
-    if (/완료|종결|ready|done|pass|complete|종료/.test(s)) return 'pill-green';
+    if (/반려|차단|fail|reject|오류|error/.test(s)) return 'pill-red';
+    if (/보류|hold/.test(s)) return 'pill-slate';
+    if (/대기|요청|진행|재확인|wait|pending|review/.test(s)) return 'pill-amber';
+    if (/완료|종결|ready|done|pass|통과|종료/.test(s)) return 'pill-green';
     return 'pill-blue';
   }
   function emptyNote(text) {
@@ -745,25 +775,41 @@
 
     const box = document.getElementById('minamiItems');
     box.innerHTML = '';
+
+    const qn = document.getElementById('minamiQueueNote');
+    if (qn) {
+      if (b.queue_note) {
+        qn.hidden = false;
+        qn.innerHTML = '';
+        const dot = document.createElement('i'); dot.className = 'qn-dot';
+        const txt = document.createElement('span'); txt.textContent = b.queue_note;
+        qn.appendChild(dot); qn.appendChild(txt);
+      } else {
+        qn.hidden = true;
+      }
+    }
+
     const items = Array.isArray(b.items) ? b.items : [];
     if (!items.length) {
       box.appendChild(emptyNote('최근 검수 항목 없음'));
     } else {
-      items.slice(0, 3).forEach(it => {
+      items.slice(0, 6).forEach(it => {
         const card = document.createElement('div');
-        card.className = 'board-item ' + pillClass(it.status);
+        card.className = 'board-item mi ' + pillClass(it.status);
 
-        const top = document.createElement('div'); top.className = 'bi-top';
+        const top = document.createElement('div'); top.className = 'mi-top bi-top';
+        if (it.id !== undefined && it.id !== null && it.id !== '') {
+          const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + it.id;
+          top.appendChild(id);
+        }
         const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
         const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
         top.appendChild(title); top.appendChild(pill);
 
-        const meta = document.createElement('div'); meta.className = 'bi-meta';
-        const note = document.createElement('span'); note.className = 'bi-step'; note.textContent = it.note || '';
-        meta.appendChild(note);
+        const note = document.createElement('div'); note.className = 'mi-note'; note.textContent = it.note || '';
 
-        card.appendChild(top); card.appendChild(meta);
-        card.title = [it.title, it.status, it.note].filter(Boolean).join(' | ');
+        card.appendChild(top); card.appendChild(note);
+        card.title = [it.id ? '#' + it.id : '', it.title, it.status, it.note].filter(Boolean).join(' | ');
         box.appendChild(card);
       });
     }

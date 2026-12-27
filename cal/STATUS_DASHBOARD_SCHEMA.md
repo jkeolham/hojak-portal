@@ -43,10 +43,11 @@
 
 ```json
 {
-  "updated_at": "2026-12-28T08:25:00+09:00",
+  "updated_at": "2026-12-28T08:35:00+09:00",
   "pending": 15, "today_completed": 2, "last_hour": 1,
+  "queue_note": "thefishing·fixhomenote·gearlog·bomal 검수 대기 0 · 차단·반려 0",
   "items": [
-    { "title": "donkyeol 조건부 2건 수정 반영", "status": "ready", "note": "노란우산·전세대출 → ready" }
+    { "id": "1", "title": "japari 홈랩 모니터링", "status": "반려", "note": "마지막 권유형 문장 교체 대기" }
   ],
   "publish_date": "2026-12-28",
   "today_publish": [
@@ -55,7 +56,10 @@
 }
 ```
 
-- `items`: 최근 검수 현황 3건 내외 (`title`, `status`, `note`).
+- `items`: 검수 현황 열린 항목(최대 6건 표시). `id`(선택, 예 `"8/9"`), `title`, `status`, `note`.
+  - `status` 색상: `반려/차단` → 빨강, `보류` → 회색, `대기/요청/재확인/진행` → 주황,
+    `통과/조건부 통과/완료/종결/ready` → 초록, 그 외 → 파랑.
+- `queue_note` (선택): 통계 아래 한 줄 메모(예: 4개 블로그 검수 대기 0건).
 - `publish_date` (선택): 오늘 발행 기준일 `YYYY-MM-DD` (없으면 `updated_at`의 날짜 사용).
 - `today_publish`: 6개 블로그 오늘 발행 미니 요약 (2×3 그리드).
   - `blog`(키), `today`(오늘 발행 수, number), `goal`(하루 목표, 문자열 예 `"3"`·`"1"`),

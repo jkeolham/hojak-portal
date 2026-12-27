@@ -31,26 +31,18 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-28T08:25:00+09:00",
+    "updated_at": "2026-12-28T08:35:00+09:00",
     "pending": 15,
     "today_completed": 2,
     "last_hour": 1,
+    "queue_note": "thefishing·fixhomenote·gearlog·bomal 검수 대기 0 · 차단·반려 0",
     "items": [
-      {
-        "title": "donkyeol 조건부 2건 수정 반영",
-        "status": "ready",
-        "note": "노란우산·전세대출 → ready"
-      },
-      {
-        "title": "클리앙 12/27 오전 댓글 건",
-        "status": "종결",
-        "note": "무대응 종결"
-      },
-      {
-        "title": "4개 블로그 우선 발행 점검",
-        "status": "요청 중",
-        "note": "thefishing·fixhomenote·gearlog·bomal"
-      }
+      { "id": "1",     "title": "japari 홈랩 모니터링",              "status": "반려",       "note": "마지막 권유형 문장 교체 대기" },
+      { "id": "3",     "title": "japari 겨울 건시래기 된장국",      "status": "조건부 통과", "note": "출처·린터 재확인 대기" },
+      { "id": "8/9",   "title": "japari 리버스 프록시·황태콩나물국", "status": "조건부 통과", "note": "수정 요청" },
+      { "id": "2/5",   "title": "donkyeol 노란우산·전세대출",       "status": "재확인",     "note": "유진 재확인·12/29 이후 발행" },
+      { "id": "13",    "title": "클리앙 오전 1분 브리핑",            "status": "조건부 통과", "note": "가운뎃점·인용 반영 대기" },
+      { "id": "4/7",   "title": "japari 82번·배치 1·2 후속",       "status": "보류",       "note": "후속 지시 대기" }
     ],
     "publish_date": "2026-12-28",
     "today_publish": [
