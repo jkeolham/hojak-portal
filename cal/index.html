@@ -500,9 +500,9 @@
           <div class="board-items minami-items" id="minamiItems"></div>
           <div class="publish-block">
             <div class="publish-head">
-              <span class="publish-title">오늘 발행</span>
+              <span class="publish-title">TODAY PUBLISH</span>
               <span class="publish-date" id="pubDate"></span>
-              <span class="publish-hint">today / goal · 공백일</span>
+              <span class="publish-hint">today / goal · gap</span>
             </div>
             <div class="publish-grid" id="publishGrid"></div>
           </div>
@@ -961,7 +961,7 @@
     }
     dateEl.textContent = dateTxt;
 
-    if (!entries.length) { grid.innerHTML = '<div class="pub-empty">오늘 발행 데이터 없음</div>'; return; }
+    if (!entries.length) { grid.innerHTML = '<div class="pub-empty">No publish data</div>'; return; }
 
     entries.forEach(([blog, p]) => {
       const gap = isFinite(Number(p.gap_days)) ? Number(p.gap_days) : 0;
