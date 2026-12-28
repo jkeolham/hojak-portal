@@ -811,6 +811,7 @@
     stats.appendChild(makeStat('TOTAL', b.total, 'neutral'));
     stats.appendChild(makeStat('DONE', b.done, 'done'));
     stats.appendChild(makeStat('OPEN', b.open, 'open'));
+    stats.appendChild(makeStat('OVERDUE', b.overdue, 'open'));
 
     const box = document.getElementById('livItems');
     box.innerHTML = '';
@@ -820,7 +821,7 @@
     const doneIds = Array.isArray(b.done_ids) ? b.done_ids : [];
 
     if (!items.length) {
-      box.appendChild(emptyNote('열린 항목 없음'));
+      box.appendChild(emptyNote((Number(b.open)>0 ? '열린 '+b.open+'건 · 지연 '+(b.overdue||0)+'건' : '열린 항목 없음')));
     } else {
       items.slice(0, 4).forEach(it => {
         const card = document.createElement('div');
