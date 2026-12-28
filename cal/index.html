@@ -231,12 +231,36 @@
   .board-item.pill-blue { border-left-color: var(--blue); }
   .board-item.pill-red { border-left-color: var(--red); }
   .board-item.pill-slate { border-left-color: #64748b; }
-  /* 미나미 검수 항목: 한 줄 컴팩트 행 */
-  .board-item.mi { flex-direction: row; align-items: center; gap: clamp(4px, 0.4vw, 8px); padding: 0 clamp(6px, 0.6vw, 12px); }
-  .board-item.mi .mi-top { flex: 0 1 auto; min-width: 0; }
-  .board-item.mi .bi-title { flex: 0 1 auto; font-size: clamp(10px, 0.8vw, 15px); }
-  .mi-note { flex: 1 1 0; min-width: 0; font-size: clamp(8.5px, 0.66vw, 11.5px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .queue-note { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; margin: -2px 0 clamp(4px, 0.6vh, 7px); font-size: clamp(8px, 0.6vw, 11px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 리브 열린 항목: 한 줄 컴팩트 행 (축약 제목 + 2글자 상태, 설명 없음) */
+  .board-item.liv { flex-direction: row; align-items: center; gap: clamp(4px, 0.45vw, 8px); padding: 0 clamp(6px, 0.6vw, 12px); }
+  .board-item.liv .bi-title { font-size: clamp(11px, 0.86vw, 16px); font-weight: 700; }
+  .done-strip { flex: 0 0 auto; display: flex; align-items: center; gap: clamp(2px, 0.22vw, 4px); margin-top: clamp(4px, 0.6vh, 8px); padding-top: clamp(4px, 0.6vh, 8px); border-top: 1px dashed var(--border); white-space: nowrap; overflow: hidden; min-width: 0; }
+  .done-strip[hidden] { display: none; }
+  .ds-label { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Malgun Gothic", sans-serif; font-size: clamp(7px, 0.54vw, 10px); font-weight: 800; letter-spacing: 0.08em; color: var(--muted); margin-right: 2px; }
+  .ds-chip { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Malgun Gothic", sans-serif; font-size: clamp(7px, 0.54vw, 10px); font-weight: 700; color: #86efac; background: rgba(34, 197, 94, 0.10); border: 1px solid rgba(34, 197, 94, 0.22); border-radius: 4px; padding: 0 clamp(2px, 0.18vw, 4px); line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .ds-tail { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Malgun Gothic", sans-serif; font-size: clamp(7px, 0.54vw, 10px); font-weight: 800; color: var(--green); margin-left: 2px; }
+  /* 미나미 검수 항목: B/C 코드 + status 3열 컴팩트 타일 (제목·내용 비노출) */
+  .board-items.minami-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(3px, 0.4vw, 7px); }
+  .mi-tile { min-width: 0; min-height: 0; overflow: hidden; background: var(--card); border: 1px solid var(--border-soft); border-left: 3px solid var(--blue); border-radius: clamp(6px, 0.5vw, 10px); padding: 0 clamp(5px, 0.5vw, 10px); display: flex; align-items: center; justify-content: space-between; gap: clamp(3px, 0.35vw, 6px); }
+  .mi-tile.st-warn { border-left-color: var(--red); }
+  .mi-tile.st-ongoing { border-left-color: var(--blue); }
+  .mi-tile.st-done { border-left-color: var(--green); }
+  .mi-code { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Malgun Gothic", sans-serif; font-size: clamp(10px, 0.82vw, 15px); font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .mi-code .mi-kind { color: #93c5fd; }
+  .mi-code.kind-c .mi-kind { color: #c4b5fd; }
+  .mi-code .mi-num { color: var(--text); }
+  .mi-pill { flex: 0 0 auto; font-size: clamp(7px, 0.56vw, 10.5px); font-weight: 800; padding: 0 clamp(3px, 0.3vw, 6px); border-radius: 999px; white-space: nowrap; line-height: 1.5; letter-spacing: 0.01em; }
+  .mi-pill.pill-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+  .mi-pill.pill-blue { background: rgba(96, 165, 250, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+  .mi-pill.pill-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .minami-subrow { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; margin: -2px 0 clamp(4px, 0.6vh, 7px); min-width: 0; overflow: hidden; }
+  .status-legend { flex: 0 0 auto; display: flex; align-items: center; gap: clamp(5px, 0.55vw, 10px); font-size: clamp(7.5px, 0.58vw, 10.5px); font-weight: 700; white-space: nowrap; }
+  .sl-item { display: inline-flex; align-items: center; gap: 3px; }
+  .sl-dot { width: clamp(4px, 0.36vw, 6px); height: clamp(4px, 0.36vw, 6px); border-radius: 50%; background: currentColor; }
+  .sl-done { color: #4ade80; }
+  .sl-ongoing { color: #93c5fd; }
+  .sl-warn { color: #fca5a5; }
+  .queue-note { flex: 0 1 auto; margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: clamp(7.5px, 0.58vw, 10.5px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .queue-note[hidden] { display: none; }
   .qn-dot { flex: 0 0 auto; width: clamp(4px, 0.34vw, 6px); height: clamp(4px, 0.34vw, 6px); border-radius: 50%; background: var(--green); }
   .bi-top { display: flex; align-items: center; gap: clamp(4px, 0.45vw, 8px); min-width: 0; line-height: 1.25; }
@@ -289,58 +313,67 @@
   .pub-week { font-size: clamp(7px, 0.54vw, 10px); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pub-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; }
 
-  /* ===== 오른쪽 아래: 뮤즈 주간 쿼터 ===== */
+  /* ===== 오른쪽 아래: 뮤즈 주간 쿼터 (11명 · 6열×2행 컴팩트 그리드) ===== */
   .quota-head {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    padding-bottom: clamp(5px, 0.8vh, 10px); border-bottom: 1px solid var(--border-soft);
-    flex: 0 0 auto; margin-bottom: clamp(7px, 1.1vh, 14px);
+    padding-bottom: clamp(4px, 0.7vh, 9px); border-bottom: 1px solid var(--border-soft);
+    flex: 0 0 auto; margin-bottom: clamp(5px, 0.8vh, 10px);
   }
-  .quota-grid { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(6px, 0.75vw, 14px); min-height: 0; }
+  .quota-grid {
+    flex: 1; display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(4px, 0.5vw, 9px);
+    min-height: 0;
+  }
   .quota-card {
-    container-type: inline-size;
     background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(20, 29, 45, 0.72));
     border: 1px solid var(--border-soft); border-top: 3px solid var(--green);
-    border-radius: clamp(9px, 0.8vw, 16px);
-    padding: clamp(7px, 0.85vw, 16px) clamp(8px, 0.95vw, 18px);
-    display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+    border-radius: clamp(7px, 0.6vw, 13px);
+    padding: clamp(4px, 0.5vw, 9px) clamp(5px, 0.55vw, 10px);
+    display: flex; flex-direction: column; gap: clamp(2px, 0.35vh, 5px);
+    min-width: 0; min-height: 0; overflow: hidden;
   }
   .quota-card.q-amber { border-top-color: var(--amber); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.12); }
   .quota-card.q-red { border-top-color: var(--red); box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.16); }
-  .qc-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 0; }
-  .qc-name { display: flex; align-items: baseline; gap: clamp(3px, 0.35vw, 6px); min-width: 0; white-space: nowrap; overflow: hidden; }
-  .qc-name b { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(12px, 0.98vw, 19px); font-weight: 800; letter-spacing: 0.05em; }
-  .qc-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: clamp(9px, 0.68vw, 13px); color: var(--muted); }
-  .qc-badge { flex: 0 0 auto; font-size: clamp(8px, 0.58vw, 11px); font-weight: 800; padding: 1px clamp(4px, 0.4vw, 8px); border-radius: 999px; white-space: nowrap; }
-  .q-red .qc-badge { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
-  .q-amber .qc-badge { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
-  .q-green .qc-badge { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
-  .qc-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(5px, 0.8vh, 10px); min-height: 0; }
+  .quota-card.q-null { border-top-color: #475569; background: linear-gradient(180deg, rgba(30, 41, 59, 0.34), rgba(20, 29, 45, 0.34)); }
+  .qc-head { display: flex; align-items: baseline; gap: clamp(2px, 0.3vw, 5px); flex: 0 0 auto; min-width: 0; white-space: nowrap; }
+  .qc-name { display: flex; align-items: baseline; gap: clamp(2px, 0.3vw, 5px); min-width: 0; white-space: nowrap; }
+  .qc-name b { flex: 0 0 auto; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(9px, 0.72vw, 14px); font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }
+  .qc-name span { flex: 0 0 auto; font-size: clamp(7.5px, 0.56vw, 11px); color: var(--muted); line-height: 1.1; }
+  .qc-mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(2px, 0.45vh, 5px); min-height: 0; }
+  .qc-mid-row { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; min-width: 0; white-space: nowrap; }
   .qc-pct {
     font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(30px, 3.6vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+    font-size: clamp(17px, 1.55vw, 30px); font-weight: 800; line-height: 1; letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .qc-pct span { font-size: 0.42em; font-weight: 700; margin-left: 2px; color: var(--muted); }
+  .qc-pct span { font-size: 0.46em; font-weight: 700; margin-left: 1px; color: var(--muted); }
   .q-red .qc-pct { color: #f87171; }
   .q-amber .qc-pct { color: #fbbf24; }
   .q-green .qc-pct { color: #4ade80; }
-  @supports (container-type: inline-size) {
-    .qc-pct { font-size: clamp(28px, 36cqw, 86px); }
-  }
-  .qc-bar { height: clamp(5px, 0.55vh, 9px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
+  .q-null .qc-pct { color: #64748b; }
+  .qc-badge { flex: 0 0 auto; font-size: clamp(7px, 0.55vw, 10px); font-weight: 800; padding: 0 clamp(3px, 0.3vw, 6px); border-radius: 999px; white-space: nowrap; line-height: 1.5; }
+  .q-red .qc-badge { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .q-amber .qc-badge { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .q-green .qc-badge { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+  .q-null .qc-badge { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
+  .qc-bar { height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
   .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
   .q-red .qc-bar i { background: linear-gradient(90deg, #f87171, #ef4444); }
   .q-amber .qc-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .q-green .qc-bar i { background: linear-gradient(90deg, #4ade80, #22c55e); }
-  .qc-info { flex: 0 0 auto; padding-top: clamp(5px, 0.9vh, 12px); display: flex; flex-direction: column; gap: clamp(2px, 0.38vw, 6px); }
-  .qc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: clamp(9px, 0.7vw, 13px); white-space: nowrap; min-width: 0; }
-  .qc-row span { color: var(--muted); }
-  .qc-row b { font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .q-null .qc-bar i { background: transparent; }
+  .qc-info { flex: 0 0 auto; display: flex; flex-direction: column; gap: clamp(1px, 0.2vh, 3px); min-width: 0; }
+  .qc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 3px; font-size: clamp(7.5px, 0.58vw, 11px); white-space: nowrap; min-width: 0; line-height: 1.25; }
+  .qc-row span { flex: 0 0 auto; color: var(--muted); }
+  .qc-row b { font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+  .q-null .qc-row b { color: #64748b; }
   .qc-foot {
-    flex: 0 0 auto; align-self: flex-start; margin-top: clamp(3px, 0.5vw, 8px);
-    font-size: clamp(8px, 0.6vw, 11px); font-weight: 800; color: #fbbf24;
+    flex: 0 0 auto; align-self: flex-start;
+    font-size: clamp(6.5px, 0.5vw, 9px); font-weight: 800; color: #fbbf24;
     background: rgba(245, 158, 11, 0.13); border: 1px dashed rgba(245, 158, 11, 0.45);
-    border-radius: 6px; padding: 1px clamp(4px, 0.35vw, 7px); white-space: nowrap;
+    border-radius: 5px; padding: 0 clamp(3px, 0.25vw, 5px); white-space: nowrap; line-height: 1.4;
   }
   .quota-empty { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; font-size: 12px; }
 
@@ -359,17 +392,30 @@
     .publish-grid { gap: 2px; }
     .pub-chip { padding: 0 4px; }
     .agenda-list { gap: 3px; }
-    .qc-name b { font-size: 11.5px; }
-    .qc-name span { font-size: 8.5px; }
-    .qc-badge { padding: 0 5px; }
-    /* 720p: 미나미 6건은 2줄 초소형 행 */
-    .board-item.mi { flex-wrap: wrap; align-content: center; row-gap: 0; column-gap: 4px; padding: 1px 6px; }
-    .board-item.mi .mi-top { flex: 1 1 100%; }
-    .board-item.mi .bi-title { flex: 1 1 auto; font-size: 9.8px; line-height: 1.1; }
-    .board-item.mi .bi-id { font-size: 8px; padding: 0 3px; }
-    .board-item.mi .pill { font-size: 7px; padding: 0 4px; }
-    .mi-note { flex: 1 1 100%; font-size: 7.8px; line-height: 1.1; }
-    .queue-note { margin: 0 0 2px; font-size: 8px; }
+    .qc-name b { font-size: 9px; }
+    .qc-name span { font-size: 7.5px; }
+    .qc-pct { font-size: 17px; }
+    .qc-badge { font-size: 6.8px; padding: 0 4px; }
+    .qc-bar { height: 4px; }
+    .qc-info { gap: 0; }
+    .qc-row { font-size: 7.2px; line-height: 1.18; }
+    .qc-foot { font-size: 6.2px; }
+    .quota-grid { gap: 4px; }
+    .quota-head { margin-bottom: 5px; }
+    .quota-card { padding: 4px 5px; gap: 2px; }
+    /* 720p: 미나미 9건은 3열 초소형 타일 */
+    .board-items.minami-items { gap: 2px; }
+    .mi-tile { padding: 0 4px; gap: 3px; }
+    .mi-code { font-size: 9px; }
+    .mi-pill { font-size: 6.5px; padding: 0 4px; }
+    .minami-subrow { margin: 0 0 2px; }
+    .status-legend { font-size: 7.5px; gap: 5px; }
+    .queue-note { font-size: 7.5px; }
+    .board-item.liv { padding: 0 6px; gap: 4px; }
+    .board-item.liv .bi-title { font-size: 10px; }
+    .done-strip { margin-top: 3px; padding-top: 3px; gap: 1px; }
+    .ds-label, .ds-chip, .ds-tail { font-size: 6.8px; }
+    .ds-chip { padding: 0 2px; }
   }
 
   /* ?view=cal 단독 보기 폴백 */
@@ -433,7 +479,8 @@
             <div class="board-meta" id="livMeta">--</div>
           </div>
           <div class="stats-row" id="livStats"></div>
-          <div class="board-items" id="livItems"></div>
+          <div class="board-items liv-items" id="livItems"></div>
+          <div class="done-strip" id="livDone" hidden></div>
         </section>
 
         <section class="panel board-panel minami-panel">
@@ -446,8 +493,11 @@
             <div class="board-meta" id="minamiMeta">--</div>
           </div>
           <div class="stats-row" id="minamiStats"></div>
-          <div class="queue-note" id="minamiQueueNote" hidden></div>
-          <div class="board-items" id="minamiItems"></div>
+          <div class="minami-subrow">
+            <div class="status-legend" id="minamiLegend"></div>
+            <div class="queue-note" id="minamiQueueNote" hidden></div>
+          </div>
+          <div class="board-items minami-items" id="minamiItems"></div>
           <div class="publish-block">
             <div class="publish-head">
               <span class="publish-title">오늘 발행</span>
@@ -464,7 +514,7 @@
           <div>
             <div class="board-kicker accent-violet">MUSE · WEEKLY USAGE</div>
             <div class="board-title disp">MUSE WEEKLY QUOTA</div>
-            <div class="board-sub">뮤즈 주간 쿼터 · 주간 사용률</div>
+            <div class="board-sub">뮤즈 11명 · 주간 사용률</div>
           </div>
           <div class="board-meta" id="quotaMeta">--</div>
         </div>
@@ -495,30 +545,51 @@
     'nomi'
   ]);
 
-  // status_dashboard.json fetch 실패 시에만 쓰는 시드 (실측 2026-12-28 08:29 KST)
+  // 뮤즈 멤버 11인 고정 표시 순서(6열×2행 그리드, 피클 팀원 제외)
+  const MUSE_ORDER = ['liv', 'jena', 'minami', 'seolhyun', 'yuri', 'yujin', 'yoona', 'hyori', 'sujeong', 'choa', 'taeyeon'];
+  const MUSE_DEFAULTS = {
+    liv:      { name: 'LIV',      name_ko: '리브' },
+    jena:     { name: 'JENA',     name_ko: '제나' },
+    minami:   { name: 'MINAMI',   name_ko: '미나미' },
+    seolhyun: { name: 'SEOLHYUN', name_ko: '설현' },
+    yuri:     { name: 'YURI',     name_ko: '유리' },
+    yujin:    { name: 'YUJIN',    name_ko: '유진' },
+    yoona:    { name: 'YOONA',    name_ko: '윤아' },
+    hyori:    { name: 'HYORI',    name_ko: '효리' },
+    sujeong:  { name: 'SUJEONG',  name_ko: '수정' },
+    choa:     { name: 'CHOA',     name_ko: '초아' },
+    taeyeon:  { name: 'TAEYEON',  name_ko: '태연' }
+  };
+
+  // status_dashboard.json fetch 실패 시에만 쓰는 시드 (실측 2026-12-28 09:00 KST)
   const SEED_DASHBOARD = {
     schema: 'screensaver-dashboard/v1',
-    updated_at: '2026-12-28T08:29:00+09:00',
+    updated_at: '2026-12-28T09:00:00+09:00',
     liv_board: {
-      updated_at: '2026-12-28T05:40:00+09:00',
+      updated_at: '2026-12-28T08:40:00+09:00',
       total: 16, done: 13, open: 3,
+      done_ids: [1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15],
       items: [
-        { id: 5,  title: 'muse-cc 룩앤필·화면모드 입력', owners: '유진/윤아', status: '검수 대기', next_step: '실기기 전송/초안 유지 확인' },
-        { id: 7,  title: 'muse-cc 사이드 채팅 (v0.5.47)', owners: '유리/윤아', status: '검수 대기', next_step: '실기기 diag 버전 확인' },
-        { id: 16, title: 'AudioWeb STT 웹앱 개선', owners: '유리/윤아', status: '검수 대기', next_step: '실기기 오디오 확인 대기' }
+        { id: 5,  title: 'cc 룩앤필',    status: '검수' },
+        { id: 7,  title: 'cc 채팅 v.47', status: '검수' },
+        { id: 16, title: 'AudioWeb',    status: '확인' }
       ]
     },
     minami_board: {
       updated_at: '2026-12-28T08:35:00+09:00',
       pending: 15, today_completed: 2, last_hour: 1,
-      queue_note: 'thefishing·fixhomenote·gearlog·bomal 검수 대기 0 · 차단·반려 0',
+      done_count: 2,
+      queue_note: '4곳 대기 0',
       items: [
-        { id: '1',   title: 'japari 홈랩 모니터링',              status: '반려',       note: '마지막 권유형 문장 교체 대기' },
-        { id: '3',   title: 'japari 겨울 건시래기 된장국',      status: '조건부 통과', note: '출처·린터 재확인 대기' },
-        { id: '8/9', title: 'japari 리버스 프록시·황태콩나물국', status: '조건부 통과', note: '수정 요청' },
-        { id: '2/5', title: 'donkyeol 노란우산·전세대출',       status: '재확인',     note: '유진 재확인·12/29 이후 발행' },
-        { id: '13',  title: '클리앙 오전 1분 브리핑',            status: '조건부 통과', note: '가운뎃점·인용 반영 대기' },
-        { id: '4/7', title: 'japari 82번·배치 1·2 후속',       status: '보류',       note: '후속 지시 대기' }
+        { kind: 'B', id: 1,  status: 'warn' },
+        { kind: 'B', id: 2,  status: 'on-going' },
+        { kind: 'B', id: 3,  status: 'on-going' },
+        { kind: 'B', id: 4,  status: 'warn' },
+        { kind: 'B', id: 5,  status: 'on-going' },
+        { kind: 'B', id: 7,  status: 'warn' },
+        { kind: 'B', id: 8,  status: 'on-going' },
+        { kind: 'B', id: 9,  status: 'on-going' },
+        { kind: 'C', id: 13, status: 'on-going' }
       ],
       publish_date: '2026-12-28',
       today_publish: [
@@ -533,10 +604,17 @@
     muse_quota: {
       updated_at: '2026-12-28T08:25:01+09:00',
       members: [
-        { id: 'liv',      name: 'LIV',      name_ko: '리브',   weekly_used_percent: 100, reset_at: '2026-12-28 06:42 KST', pending: 57, updated_at: '2026-12-28 05:27 KST' },
-        { id: 'jena',     name: 'JENA',     name_ko: '제나',   weekly_used_percent: 96,  reset_at: '2026-12-28 06:51 KST', pending: 13, updated_at: '2026-12-28 05:28 KST' },
-        { id: 'minami',   name: 'MINAMI',   name_ko: '미나미', weekly_used_percent: 86,  reset_at: '2026-12-28 07:30 KST', pending: 15, updated_at: '2026-12-28 05:28 KST' },
-        { id: 'seolhyun', name: 'SEOLHYUN', name_ko: '설현',   weekly_used_percent: 8,   reset_at: '2027-01-03 15:24 KST', pending: 3,  updated_at: '2026-12-28 05:26 KST' }
+        { id: 'liv',      name: 'LIV',      name_ko: '리브',   weekly_used_percent: 100,  reset_at: '2026-12-28 06:42 KST', pending: 57, updated_at: '2026-12-28 05:27 KST' },
+        { id: 'jena',     name: 'JENA',     name_ko: '제나',   weekly_used_percent: 96,   reset_at: '2026-12-28 06:51 KST', pending: 13, updated_at: '2026-12-28 05:28 KST' },
+        { id: 'minami',   name: 'MINAMI',   name_ko: '미나미', weekly_used_percent: 86,   reset_at: '2026-12-28 07:30 KST', pending: 15, updated_at: '2026-12-28 05:28 KST' },
+        { id: 'seolhyun', name: 'SEOLHYUN', name_ko: '설현',   weekly_used_percent: 8,    reset_at: '2027-01-03 15:24 KST', pending: 3,  updated_at: '2026-12-28 05:26 KST' },
+        { id: 'yuri',     name: 'YURI',     name_ko: '유리',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
+        { id: 'yujin',    name: 'YUJIN',    name_ko: '유진',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
+        { id: 'yoona',    name: 'YOONA',    name_ko: '윤아',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
+        { id: 'hyori',    name: 'HYORI',    name_ko: '효리',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
+        { id: 'sujeong',  name: 'SUJEONG',  name_ko: '수정',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
+        { id: 'choa',     name: 'CHOA',     name_ko: '초아',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
+        { id: 'taeyeon',  name: 'TAEYEON',  name_ko: '태연',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null }
       ]
     }
   };
@@ -711,7 +789,7 @@
     const s = String(status || '').toLowerCase();
     if (/반려|차단|fail|reject|오류|error/.test(s)) return 'pill-red';
     if (/보류|hold/.test(s)) return 'pill-slate';
-    if (/대기|요청|진행|재확인|wait|pending|review/.test(s)) return 'pill-amber';
+    if (/대기|요청|진행|검수|확인|재확인|wait|pending|review|open/.test(s)) return 'pill-amber';
     if (/완료|종결|ready|done|pass|통과|종료/.test(s)) return 'pill-green';
     return 'pill-blue';
   }
@@ -737,28 +815,53 @@
     const box = document.getElementById('livItems');
     box.innerHTML = '';
     const items = Array.isArray(b.items) ? b.items : [];
-    if (!items.length) { box.appendChild(emptyNote('열린 항목 없음')); return; }
+    const doneBox = document.getElementById('livDone');
+    doneBox.innerHTML = '';
+    const doneIds = Array.isArray(b.done_ids) ? b.done_ids : [];
 
-    items.slice(0, 4).forEach(it => {
-      const card = document.createElement('div');
-      card.className = 'board-item ' + pillClass(it.status);
+    if (!items.length) {
+      box.appendChild(emptyNote('열린 항목 없음'));
+    } else {
+      items.slice(0, 4).forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'board-item liv ' + pillClass(it.status);
 
-      const top = document.createElement('div'); top.className = 'bi-top';
-      const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + (it.id ?? '-');
-      const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
-      const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
-      top.appendChild(id); top.appendChild(title); top.appendChild(pill);
+        const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + (it.id ?? '-');
+        const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
+        const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
 
-      const meta = document.createElement('div'); meta.className = 'bi-meta';
-      const owners = document.createElement('span'); owners.className = 'bi-owners'; owners.textContent = it.owners || '';
-      const arrow = document.createElement('span'); arrow.className = 'bi-arrow'; arrow.textContent = '→';
-      const step = document.createElement('span'); step.className = 'bi-step'; step.textContent = it.next_step || '';
-      meta.appendChild(owners); meta.appendChild(arrow); meta.appendChild(step);
+        card.appendChild(id); card.appendChild(title); card.appendChild(pill);
+        card.title = '#' + (it.id ?? '-') + ' · ' + (it.title || '') + ' · ' + (it.status || '');
+        box.appendChild(card);
+      });
+    }
 
-      card.appendChild(top); card.appendChild(meta);
-      card.title = [it.title, it.owners, it.status, it.next_step].filter(Boolean).join(' | ');
-      box.appendChild(card);
-    });
+    // 완료 13건: 번호만 한 줄로 아주 작게 축약 (제목·설명 없음)
+    if (doneIds.length) {
+      doneBox.hidden = false;
+      const lbl = document.createElement('span'); lbl.className = 'ds-label'; lbl.textContent = 'DONE';
+      doneBox.appendChild(lbl);
+      doneIds.forEach(n => {
+        const chip = document.createElement('span'); chip.className = 'ds-chip'; chip.textContent = '#' + n;
+        doneBox.appendChild(chip);
+      });
+      const tail = document.createElement('span'); tail.className = 'ds-tail'; tail.textContent = 'done';
+      doneBox.appendChild(tail);
+    } else {
+      doneBox.hidden = true;
+    }
+  }
+
+  const MINAMI_STATUS = {
+    'done':     { cls: 'pill-green', tile: 'st-done',    label: 'done' },
+    'on-going': { cls: 'pill-blue',  tile: 'st-ongoing', label: 'on-going' },
+    'warn':     { cls: 'pill-red',   tile: 'st-warn',    label: 'warn' }
+  };
+  function minamiStatusKey(status) {
+    const k = String(status || '').toLowerCase().trim().replace(/[\s_]+/g, '-');
+    if (k === 'done' || k === 'complete' || k === 'completed') return 'done';
+    if (k === 'warn' || k === 'warning' || k === 'reject' || k === 'rejected' || k === 'hold' || k === '보류' || k === '반려') return 'warn';
+    return 'on-going';
   }
 
   function renderMinamiBoard() {
@@ -773,8 +876,28 @@
     stats.appendChild(makeStat('오늘 완료', b.today_completed, 'todaydone'));
     stats.appendChild(makeStat('최근 1시간', b.last_hour, 'lasthour'));
 
-    const box = document.getElementById('minamiItems');
-    box.innerHTML = '';
+    const items = Array.isArray(b.items) ? b.items : [];
+
+    // 상태 범례: done / on-going / warn 3종 고정 지원
+    const legend = document.getElementById('minamiLegend');
+    if (legend) {
+      legend.innerHTML = '';
+      const counts = { 'done': 0, 'on-going': 0, 'warn': 0 };
+      items.forEach(it => { counts[minamiStatusKey(it.status)] += 1; });
+      const doneSummary = Number(b.done_count);
+      if (isFinite(doneSummary) && doneSummary > counts.done) counts.done = doneSummary;
+      [
+        ['done', 'sl-done'],
+        ['on-going', 'sl-ongoing'],
+        ['warn', 'sl-warn']
+      ].forEach(([key, cls]) => {
+        const sp = document.createElement('span'); sp.className = 'sl-item ' + cls;
+        const dot = document.createElement('i'); dot.className = 'sl-dot';
+        const txt = document.createElement('span'); txt.textContent = key + ' ' + counts[key];
+        sp.appendChild(dot); sp.appendChild(txt);
+        legend.appendChild(sp);
+      });
+    }
 
     const qn = document.getElementById('minamiQueueNote');
     if (qn) {
@@ -789,28 +912,30 @@
       }
     }
 
-    const items = Array.isArray(b.items) ? b.items : [];
+    const box = document.getElementById('minamiItems');
+    box.innerHTML = '';
     if (!items.length) {
       box.appendChild(emptyNote('최근 검수 항목 없음'));
     } else {
-      items.slice(0, 6).forEach(it => {
-        const card = document.createElement('div');
-        card.className = 'board-item mi ' + pillClass(it.status);
+      items.slice(0, 12).forEach(it => {
+        const key = minamiStatusKey(it.status);
+        const sm = MINAMI_STATUS[key];
+        const kind = String(it.kind || '').toUpperCase() === 'C' ? 'C' : 'B';
 
-        const top = document.createElement('div'); top.className = 'mi-top bi-top';
-        if (it.id !== undefined && it.id !== null && it.id !== '') {
-          const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + it.id;
-          top.appendChild(id);
-        }
-        const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
-        const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
-        top.appendChild(title); top.appendChild(pill);
+        const tile = document.createElement('div');
+        tile.className = 'mi-tile ' + sm.tile;
 
-        const note = document.createElement('div'); note.className = 'mi-note'; note.textContent = it.note || '';
+        const code = document.createElement('span');
+        code.className = 'mi-code kind-' + kind.toLowerCase();
+        const kEl = document.createElement('span'); kEl.className = 'mi-kind'; kEl.textContent = kind;
+        const nEl = document.createElement('span'); nEl.className = 'mi-num'; nEl.textContent = ' #' + (it.id ?? '-');
+        code.appendChild(kEl); code.appendChild(nEl);
 
-        card.appendChild(top); card.appendChild(note);
-        card.title = [it.id ? '#' + it.id : '', it.title, it.status, it.note].filter(Boolean).join(' | ');
-        box.appendChild(card);
+        const pill = document.createElement('span'); pill.className = 'mi-pill ' + sm.cls; pill.textContent = sm.label;
+
+        tile.appendChild(code); tile.appendChild(pill);
+        tile.title = kind + ' #' + (it.id ?? '-') + ' · ' + sm.label;
+        box.appendChild(tile);
       });
     }
 
@@ -895,7 +1020,7 @@
     const grid = document.getElementById('quotaGrid');
     grid.innerHTML = '';
 
-    // members: 배열 또는 { id: {...} } 객체 → Object.entries() 동적 렌더링(멤버 증가 시 자동 카드 추가)
+    // members: 배열 또는 { id: {...} } 객체 → 동적 수집 후 뮤즈 11인 고정 순서로 정렬
     const map = {};
     const src = q.members || q.quota || {};
     if (Array.isArray(src)) {
@@ -904,11 +1029,30 @@
       Object.keys(src).forEach(k => { const m = src[k]; if (m && typeof m === 'object') map[String(m.id || k).toLowerCase()] = m; });
     }
 
-    const entries = Object.entries(map).filter(([id, m]) => id && !isPickleMember(id, m));
+    // 11인 고정 순서 + JSON에 없거나 null이면 미수집 플레이스홀더. 피클 팀원은 방어적 제외.
+    const ordered = [];
+    const seen = new Set();
+    MUSE_ORDER.forEach(id => {
+      if (isPickleMember(id, map[id])) return;
+      const base = MUSE_DEFAULTS[id] || { name: String(id).toUpperCase(), name_ko: '' };
+      let m;
+      if (map[id]) {
+        m = Object.assign({}, base, map[id]);
+        if (!m.name) m.name = base.name;
+        if (!m.name_ko) m.name_ko = base.name_ko;
+      } else {
+        m = { id, name: base.name, name_ko: base.name_ko, weekly_used_percent: null, reset_at: null, pending: null, updated_at: null };
+      }
+      ordered.push([id, m]);
+      seen.add(id);
+    });
+    Object.entries(map).forEach(([id, m]) => {
+      if (!seen.has(id) && !isPickleMember(id, m)) ordered.push([id, m]);
+    });
 
     const mirrorMs = toMs(q.updated_at || q.quota_updated_at);
     let latestMemberMs = null;
-    entries.forEach(([, m]) => {
+    ordered.forEach(([, m]) => {
       const t = toMs(m.updated_at);
       if (t !== null && (latestMemberMs === null || t > latestMemberMs)) latestMemberMs = t;
     });
@@ -919,23 +1063,28 @@
     metaEl.appendChild(l1); metaEl.appendChild(l2);
     metaEl.title = 'SYNC ' + (q.updated_at || '-') + ' · 업데이트 출처: ' + dashSource;
 
-    if (!entries.length) {
+    if (!ordered.length) {
       const e = document.createElement('div'); e.className = 'quota-empty'; e.textContent = 'MUSE QUOTA —';
       grid.appendChild(e);
       return;
     }
 
     const nowMs = Date.now();
-    entries.forEach(([id, m]) => {
-      let pct = Number(m.weekly_used_percent ?? m.quota_pct ?? m.percent ?? 0);
-      if (!isFinite(pct)) pct = 0;
-      pct = Math.max(0, Math.min(100, Math.round(pct)));
-      const level = pct >= 95 ? 'red' : pct >= 85 ? 'amber' : 'green';
-      const badgeText = level === 'red' ? '위험' : level === 'amber' ? '주의' : '정상';
+    ordered.forEach(([id, m]) => {
+      // weekly_used_percent: 숫자면 %·색상 바·배지, null/빈값/읽기실패면 회색 미수집(—%)
+      let rawPct = m.weekly_used_percent;
+      if (rawPct === undefined || rawPct === '') {
+        rawPct = (m.quota_pct !== undefined && m.quota_pct !== null && m.quota_pct !== '') ? m.quota_pct : m.percent;
+      }
+      const numPct = (rawPct === null || rawPct === undefined || rawPct === '' || m.read_ok === false) ? NaN : Number(rawPct);
+      const missing = !isFinite(numPct);
+      const pct = missing ? 0 : Math.max(0, Math.min(100, Math.round(numPct)));
+      const level = missing ? 'null' : (pct >= 95 ? 'red' : pct >= 85 ? 'amber' : 'green');
+      const badgeText = missing ? '미수집' : (level === 'red' ? '위험' : level === 'amber' ? '주의' : '정상');
 
       const resetMs = toMs(m.reset_at);
       const updMs = toMs(m.updated_at);
-      const preReset = resetMs !== null && resetMs <= nowMs && (updMs === null || updMs < resetMs);
+      const preReset = !missing && resetMs !== null && resetMs <= nowMs && (updMs === null || updMs < resetMs);
 
       const card = document.createElement('div');
       card.className = 'quota-card q-' + level;
@@ -945,28 +1094,30 @@
       const nb = document.createElement('b'); nb.textContent = m.name || String(id).toUpperCase();
       nameWrap.appendChild(nb);
       if (m.name_ko) { const ko = document.createElement('span'); ko.textContent = m.name_ko; nameWrap.appendChild(ko); }
-      const badge = document.createElement('span'); badge.className = 'qc-badge'; badge.textContent = badgeText;
-      head.appendChild(nameWrap); head.appendChild(badge);
+      head.appendChild(nameWrap);
 
       const mid = document.createElement('div'); mid.className = 'qc-mid';
+      const midRow = document.createElement('div'); midRow.className = 'qc-mid-row';
       const pctEl = document.createElement('div'); pctEl.className = 'qc-pct';
-      pctEl.innerHTML = esc(String(pct)) + '<span>%</span>';
+      pctEl.innerHTML = (missing ? '—' : esc(String(pct))) + '<span>%</span>';
+      const badge = document.createElement('span'); badge.className = 'qc-badge'; badge.textContent = badgeText;
+      midRow.appendChild(pctEl); midRow.appendChild(badge);
       const bar = document.createElement('div'); bar.className = 'qc-bar';
-      const fill = document.createElement('i'); fill.style.width = pct + '%';
+      const fill = document.createElement('i'); fill.style.width = (missing ? 0 : pct) + '%';
       bar.appendChild(fill);
-      mid.appendChild(pctEl); mid.appendChild(bar);
+      mid.appendChild(midRow); mid.appendChild(bar);
 
       const info = document.createElement('div'); info.className = 'qc-info';
-      info.appendChild(qcRow('리셋', resetMs !== null ? fmtMonthDayTime(resetMs) : (m.reset_at || '--')));
+      info.appendChild(qcRow('리셋', resetMs !== null ? fmtMonthDayTime(resetMs) : (m.reset_at || '—')));
       info.appendChild(qcRow('대기', (m.pending === null || m.pending === undefined) ? '—' : String(m.pending)));
-      info.appendChild(qcRow('갱신', updMs !== null ? fmtMonthDayTime(updMs) : (m.updated_at || '--')));
+      info.appendChild(qcRow('갱신', updMs !== null ? fmtMonthDayTime(updMs) : (m.updated_at || '—')));
 
       card.appendChild(head); card.appendChild(mid); card.appendChild(info);
       if (preReset) {
         const foot = document.createElement('div'); foot.className = 'qc-foot'; foot.textContent = '리셋 전 캡처';
         card.appendChild(foot);
       }
-      card.title = (m.name || id) + ' · 주간 ' + pct + '% · 리셋 ' + (m.reset_at || '-') + ' · 갱신 ' + (m.updated_at || '-') + (preReset ? ' · 리셋 시각 경과(리셋 전 캡처)' : '');
+      card.title = (m.name || id) + ' · 주간 ' + (missing ? '미수집' : pct + '%') + ' · 리셋 ' + (m.reset_at || '-') + ' · 갱신 ' + (m.updated_at || '-') + (preReset ? ' · 리셋 시각 경과(리셋 전 캡처)' : '');
       grid.appendChild(card);
     });
   }

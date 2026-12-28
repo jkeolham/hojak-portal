@@ -1,33 +1,16 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-28T08:29:00+09:00",
+  "updated_at": "2026-12-28T09:00:00+09:00",
   "liv_board": {
-    "updated_at": "2026-12-28T05:40:00+09:00",
+    "updated_at": "2026-12-28T08:40:00+09:00",
     "total": 16,
     "done": 13,
     "open": 3,
+    "done_ids": [1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15],
     "items": [
-      {
-        "id": 5,
-        "title": "muse-cc 룩앤필·화면모드 입력",
-        "owners": "유진/윤아",
-        "status": "검수 대기",
-        "next_step": "실기기 전송/초안 유지 확인"
-      },
-      {
-        "id": 7,
-        "title": "muse-cc 사이드 채팅 (v0.5.47)",
-        "owners": "유리/윤아",
-        "status": "검수 대기",
-        "next_step": "실기기 diag 버전 확인"
-      },
-      {
-        "id": 16,
-        "title": "AudioWeb STT 웹앱 개선",
-        "owners": "유리/윤아",
-        "status": "검수 대기",
-        "next_step": "실기기 오디오 확인 대기"
-      }
+      { "id": 5,  "title": "cc 룩앤필",    "status": "검수" },
+      { "id": 7,  "title": "cc 채팅 v.47", "status": "검수" },
+      { "id": 16, "title": "AudioWeb",    "status": "확인" }
     ]
   },
   "minami_board": {
@@ -35,14 +18,18 @@
     "pending": 15,
     "today_completed": 2,
     "last_hour": 1,
-    "queue_note": "thefishing·fixhomenote·gearlog·bomal 검수 대기 0 · 차단·반려 0",
+    "done_count": 2,
+    "queue_note": "4곳 대기 0",
     "items": [
-      { "id": "1",     "title": "japari 홈랩 모니터링",              "status": "반려",       "note": "마지막 권유형 문장 교체 대기" },
-      { "id": "3",     "title": "japari 겨울 건시래기 된장국",      "status": "조건부 통과", "note": "출처·린터 재확인 대기" },
-      { "id": "8/9",   "title": "japari 리버스 프록시·황태콩나물국", "status": "조건부 통과", "note": "수정 요청" },
-      { "id": "2/5",   "title": "donkyeol 노란우산·전세대출",       "status": "재확인",     "note": "유진 재확인·12/29 이후 발행" },
-      { "id": "13",    "title": "클리앙 오전 1분 브리핑",            "status": "조건부 통과", "note": "가운뎃점·인용 반영 대기" },
-      { "id": "4/7",   "title": "japari 82번·배치 1·2 후속",       "status": "보류",       "note": "후속 지시 대기" }
+      { "kind": "B", "id": 1,  "status": "warn" },
+      { "kind": "B", "id": 2,  "status": "on-going" },
+      { "kind": "B", "id": 3,  "status": "on-going" },
+      { "kind": "B", "id": 4,  "status": "warn" },
+      { "kind": "B", "id": 5,  "status": "on-going" },
+      { "kind": "B", "id": 7,  "status": "warn" },
+      { "kind": "B", "id": 8,  "status": "on-going" },
+      { "kind": "B", "id": 9,  "status": "on-going" },
+      { "kind": "C", "id": 13, "status": "on-going" }
     ],
     "publish_date": "2026-12-28",
     "today_publish": [
@@ -92,6 +79,69 @@
         "reset_at": "2027-01-03 15:24 KST",
         "pending": 3,
         "updated_at": "2026-12-28 05:26 KST"
+      },
+      {
+        "id": "yuri",
+        "name": "YURI",
+        "name_ko": "유리",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
+      },
+      {
+        "id": "yujin",
+        "name": "YUJIN",
+        "name_ko": "유진",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
+      },
+      {
+        "id": "yoona",
+        "name": "YOONA",
+        "name_ko": "윤아",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
+      },
+      {
+        "id": "hyori",
+        "name": "HYORI",
+        "name_ko": "효리",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
+      },
+      {
+        "id": "sujeong",
+        "name": "SUJEONG",
+        "name_ko": "수정",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
+      },
+      {
+        "id": "choa",
+        "name": "CHOA",
+        "name_ko": "초아",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
+      },
+      {
+        "id": "taeyeon",
+        "name": "TAEYEON",
+        "name_ko": "태연",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null
       }
     ]
   }
