@@ -2,97 +2,18 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-28T15:05:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-28T08:40:00+09:00",
-    "total": 16,
-    "done": 13,
-    "open": 3,
-    "done_ids": [
-      1,
-      2,
-      3,
-      4,
-      6,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15
-    ],
-    "items": [
-      {
-        "id": 5,
-        "title": "cc 룩앤필",
-        "status": "검수"
-      },
-      {
-        "id": 7,
-        "title": "cc 채팅 v.47",
-        "status": "검수"
-      },
-      {
-        "id": 16,
-        "title": "AudioWeb",
-        "status": "확인"
-      }
-    ]
+    "updated_at": null,
+    "total": 0,
+    "done": 0,
+    "open": 0,
+    "overdue": 0
   },
   "minami_board": {
-    "updated_at": "2026-12-28T08:35:00+09:00",
-    "pending": 15,
-    "today_completed": 2,
-    "last_hour": 1,
-    "done_count": 2,
-    "queue_note": "4곳 대기 0",
-    "items": [
-      {
-        "kind": "B",
-        "id": 1,
-        "status": "warn"
-      },
-      {
-        "kind": "B",
-        "id": 2,
-        "status": "on-going"
-      },
-      {
-        "kind": "B",
-        "id": 3,
-        "status": "on-going"
-      },
-      {
-        "kind": "B",
-        "id": 4,
-        "status": "warn"
-      },
-      {
-        "kind": "B",
-        "id": 5,
-        "status": "on-going"
-      },
-      {
-        "kind": "B",
-        "id": 7,
-        "status": "warn"
-      },
-      {
-        "kind": "B",
-        "id": 8,
-        "status": "on-going"
-      },
-      {
-        "kind": "B",
-        "id": 9,
-        "status": "on-going"
-      },
-      {
-        "kind": "C",
-        "id": 13,
-        "status": "on-going"
-      }
-    ],
+    "updated_at": null,
+    "total": 0,
+    "done": 0,
+    "open": 0,
+    "overdue": 0,
     "publish_date": "2026-12-28",
     "today_publish": [
       {
