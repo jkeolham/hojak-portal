@@ -829,7 +829,7 @@
 
         const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + (it.id ?? '-');
         const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
-        const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = it.status || '—';
+        const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = (it.overdue ? '지연·' : '') + (it.need || it.status || '—');
 
         card.appendChild(id); card.appendChild(title); card.appendChild(pill);
         card.title = '#' + (it.id ?? '-') + ' · ' + (it.title || '') + ' · ' + (it.status || '');
