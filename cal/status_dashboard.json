@@ -10,17 +10,17 @@
     "items": [
       {
         "id": 21,
-        "title": "현황판 연동 imc-trace",
+        "title": "현황",
         "status": "in_progress"
       },
       {
         "id": 23,
-        "title": "커플 속궁합 웹앱",
+        "title": "커플",
         "status": "review_waiting"
       },
       {
         "id": 24,
-        "title": "오목 인기 게임",
+        "title": "오목",
         "status": "review_waiting"
       }
     ]
@@ -34,32 +34,32 @@
     "items": [
       {
         "id": 1,
-        "title": "japari 홈랩 모니터링",
+        "title": "ja",
         "status": "수정 요청"
       },
       {
         "id": 3,
-        "title": "japari 겨울 건시래기",
+        "title": "ja",
         "status": "재검수"
       },
       {
         "id": 4,
-        "title": "japari 82번 위키",
+        "title": "ja",
         "status": "보류"
       },
       {
         "id": 7,
-        "title": "블로그 검수 배치",
+        "title": "블로",
         "status": "보류"
       },
       {
         "id": 8,
-        "title": "japari 리버스 프록시",
+        "title": "ja",
         "status": "수정 요청"
       },
       {
         "id": 9,
-        "title": "japari 겨울 황태콩나물국",
+        "title": "ja",
         "status": "수정 요청"
       }
     ],
