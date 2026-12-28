@@ -1,16 +1,42 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-28T09:00:00+09:00",
+  "updated_at": "2026-12-28T11:00:01+09:00",
   "liv_board": {
     "updated_at": "2026-12-28T08:40:00+09:00",
     "total": 16,
     "done": 13,
     "open": 3,
-    "done_ids": [1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15],
+    "done_ids": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
     "items": [
-      { "id": 5,  "title": "cc 룩앤필",    "status": "검수" },
-      { "id": 7,  "title": "cc 채팅 v.47", "status": "검수" },
-      { "id": 16, "title": "AudioWeb",    "status": "확인" }
+      {
+        "id": 5,
+        "title": "cc 룩앤필",
+        "status": "검수"
+      },
+      {
+        "id": 7,
+        "title": "cc 채팅 v.47",
+        "status": "검수"
+      },
+      {
+        "id": 16,
+        "title": "AudioWeb",
+        "status": "확인"
+      }
     ]
   },
   "minami_board": {
@@ -21,28 +47,106 @@
     "done_count": 2,
     "queue_note": "4곳 대기 0",
     "items": [
-      { "kind": "B", "id": 1,  "status": "warn" },
-      { "kind": "B", "id": 2,  "status": "on-going" },
-      { "kind": "B", "id": 3,  "status": "on-going" },
-      { "kind": "B", "id": 4,  "status": "warn" },
-      { "kind": "B", "id": 5,  "status": "on-going" },
-      { "kind": "B", "id": 7,  "status": "warn" },
-      { "kind": "B", "id": 8,  "status": "on-going" },
-      { "kind": "B", "id": 9,  "status": "on-going" },
-      { "kind": "C", "id": 13, "status": "on-going" }
+      {
+        "kind": "B",
+        "id": 1,
+        "status": "warn"
+      },
+      {
+        "kind": "B",
+        "id": 2,
+        "status": "on-going"
+      },
+      {
+        "kind": "B",
+        "id": 3,
+        "status": "on-going"
+      },
+      {
+        "kind": "B",
+        "id": 4,
+        "status": "warn"
+      },
+      {
+        "kind": "B",
+        "id": 5,
+        "status": "on-going"
+      },
+      {
+        "kind": "B",
+        "id": 7,
+        "status": "warn"
+      },
+      {
+        "kind": "B",
+        "id": 8,
+        "status": "on-going"
+      },
+      {
+        "kind": "B",
+        "id": 9,
+        "status": "on-going"
+      },
+      {
+        "kind": "C",
+        "id": 13,
+        "status": "on-going"
+      }
     ],
     "publish_date": "2026-12-28",
     "today_publish": [
-      { "blog": "japari", "today": 0, "goal": "3", "last_date": "12/27", "gap_days": 0, "week_count": 20 },
-      { "blog": "donkyeol", "today": 0, "goal": "1", "last_date": "12/27", "gap_days": 0, "week_count": 9 },
-      { "blog": "thefishing", "today": 0, "goal": "1", "last_date": "12/24", "gap_days": 3, "week_count": 8 },
-      { "blog": "fixhomenote", "today": 0, "goal": "1", "last_date": "12/24", "gap_days": 3, "week_count": 4 },
-      { "blog": "gearlog", "today": 0, "goal": "1", "last_date": "12/23", "gap_days": 4, "week_count": 4 },
-      { "blog": "bomal", "today": 0, "goal": "1", "last_date": "12/23", "gap_days": 4, "week_count": 2 }
+      {
+        "blog": "japari",
+        "today": 0,
+        "goal": "3",
+        "last_date": "12/27",
+        "gap_days": 0,
+        "week_count": 20
+      },
+      {
+        "blog": "donkyeol",
+        "today": 0,
+        "goal": "1",
+        "last_date": "12/27",
+        "gap_days": 0,
+        "week_count": 9
+      },
+      {
+        "blog": "thefishing",
+        "today": 0,
+        "goal": "1",
+        "last_date": "12/24",
+        "gap_days": 3,
+        "week_count": 8
+      },
+      {
+        "blog": "fixhomenote",
+        "today": 0,
+        "goal": "1",
+        "last_date": "12/24",
+        "gap_days": 3,
+        "week_count": 4
+      },
+      {
+        "blog": "gearlog",
+        "today": 0,
+        "goal": "1",
+        "last_date": "12/23",
+        "gap_days": 4,
+        "week_count": 4
+      },
+      {
+        "blog": "bomal",
+        "today": 0,
+        "goal": "1",
+        "last_date": "12/23",
+        "gap_days": 4,
+        "week_count": 2
+      }
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-28T08:25:01+09:00",
+    "updated_at": "2026-12-28T11:00:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -50,8 +154,9 @@
         "name_ko": "리브",
         "weekly_used_percent": 100,
         "reset_at": "2026-12-28 06:42 KST",
-        "pending": 57,
-        "updated_at": "2026-12-28 05:27 KST"
+        "pending": 54,
+        "updated_at": "2026-12-28 05:27 KST",
+        "read_ok": true
       },
       {
         "id": "jena",
@@ -59,8 +164,9 @@
         "name_ko": "제나",
         "weekly_used_percent": 96,
         "reset_at": "2026-12-28 06:51 KST",
-        "pending": 13,
-        "updated_at": "2026-12-28 05:28 KST"
+        "pending": 12,
+        "updated_at": "2026-12-28 05:28 KST",
+        "read_ok": true
       },
       {
         "id": "minami",
@@ -68,8 +174,9 @@
         "name_ko": "미나미",
         "weekly_used_percent": 86,
         "reset_at": "2026-12-28 07:30 KST",
-        "pending": 15,
-        "updated_at": "2026-12-28 05:28 KST"
+        "pending": 14,
+        "updated_at": "2026-12-28 05:28 KST",
+        "read_ok": true
       },
       {
         "id": "seolhyun",
@@ -78,70 +185,78 @@
         "weekly_used_percent": 8,
         "reset_at": "2027-01-03 15:24 KST",
         "pending": 3,
-        "updated_at": "2026-12-28 05:26 KST"
+        "updated_at": "2026-12-28 05:26 KST",
+        "read_ok": true
       },
       {
         "id": "yuri",
         "name": "YURI",
         "name_ko": "유리",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 17,
+        "reset_at": "2026-12-31 19:12 KST",
+        "pending": 0,
+        "updated_at": "2026-12-28 05:26 KST",
+        "read_ok": true
       },
       {
         "id": "yujin",
         "name": "YUJIN",
         "name_ko": "유진",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 2,
+        "reset_at": "2026-12-31 21:04 KST",
+        "pending": 15,
+        "updated_at": "2026-12-26 12:56 KST",
+        "read_ok": true
       },
       {
         "id": "yoona",
         "name": "YOONA",
         "name_ko": "윤아",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 25,
+        "reset_at": "2026-12-31 18:42 KST",
+        "pending": 1,
+        "updated_at": "2026-12-28 06:55 KST",
+        "read_ok": true
       },
       {
         "id": "hyori",
         "name": "HYORI",
         "name_ko": "효리",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 15,
+        "reset_at": "2026-12-31 19:00 KST",
+        "pending": 0,
+        "updated_at": "2026-12-28 05:25 KST",
+        "read_ok": true
       },
       {
         "id": "sujeong",
         "name": "SUJEONG",
         "name_ko": "수정",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 19,
+        "reset_at": "2026-12-31 18:53 KST",
+        "pending": 0,
+        "updated_at": "2026-12-28 05:25 KST",
+        "read_ok": true
       },
       {
         "id": "choa",
         "name": "CHOA",
         "name_ko": "초아",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 17,
+        "reset_at": "2026-12-31 21:58 KST",
+        "pending": 0,
+        "updated_at": "2026-12-28 05:25 KST",
+        "read_ok": true
       },
       {
         "id": "taeyeon",
         "name": "TAEYEON",
         "name_ko": "태연",
-        "weekly_used_percent": null,
-        "reset_at": null,
-        "pending": null,
-        "updated_at": null
+        "weekly_used_percent": 12,
+        "reset_at": "2026-12-31 18:49 KST",
+        "pending": 0,
+        "updated_at": "2026-12-28 05:29 KST",
+        "read_ok": true
       }
     ]
   }
