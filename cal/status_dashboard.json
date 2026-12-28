@@ -10,17 +10,17 @@
     "items": [
       {
         "id": 21,
-        "title": "imc",
+        "title": "",
         "status": "in_progress"
       },
       {
         "id": 23,
-        "title": "커플",
+        "title": "",
         "status": "review_waiting"
       },
       {
         "id": 24,
-        "title": "오목",
+        "title": "",
         "status": "review_waiting"
       }
     ]
@@ -34,32 +34,32 @@
     "items": [
       {
         "id": 1,
-        "title": "ja",
+        "title": "",
         "status": "수정 요청"
       },
       {
         "id": 3,
-        "title": "ja",
+        "title": "",
         "status": "재검수"
       },
       {
         "id": 4,
-        "title": "ja",
+        "title": "",
         "status": "보류"
       },
       {
         "id": 7,
-        "title": "블로",
+        "title": "",
         "status": "보류"
       },
       {
         "id": 8,
-        "title": "ja",
+        "title": "",
         "status": "수정 요청"
       },
       {
         "id": 9,
-        "title": "ja",
+        "title": "",
         "status": "수정 요청"
       }
     ],
