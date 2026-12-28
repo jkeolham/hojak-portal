@@ -10,17 +10,17 @@
     "items": [
       {
         "id": 21,
-        "title": "현황판 연동 imc-tra",
+        "title": "현황판 연동 imc-trace",
         "status": "in_progress"
       },
       {
         "id": 23,
-        "title": "커플 속궁합 웹앱 상세 구",
+        "title": "커플 속궁합 웹앱",
         "status": "review_waiting"
       },
       {
         "id": 24,
-        "title": "오목 인기 게임 리서치",
+        "title": "오목 인기 게임",
         "status": "review_waiting"
       }
     ]
@@ -44,12 +44,12 @@
       },
       {
         "id": 4,
-        "title": "japari 82번 위키 ",
+        "title": "japari 82번 위키",
         "status": "보류"
       },
       {
         "id": 7,
-        "title": "블로그 검수 배치 1",
+        "title": "블로그 검수 배치",
         "status": "보류"
       },
       {
@@ -59,7 +59,7 @@
       },
       {
         "id": 9,
-        "title": "japari 겨울 황태콩나",
+        "title": "japari 겨울 황태콩나물국",
         "status": "수정 요청"
       }
     ],
