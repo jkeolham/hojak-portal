@@ -358,8 +358,8 @@
   .q-amber .qc-badge { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
   .q-green .qc-badge { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
   .q-null .qc-badge { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
-  .qc-bar { height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
-  .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
+  .qc-bar { position:relative; height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
+  .qc-pace { position:absolute; top:0; bottom:0; left:0; background:rgba(255,255,255,.28); border-right:2px solid #fff; } .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
   .q-red .qc-bar i { background: linear-gradient(90deg, #f87171, #ef4444); }
   .q-amber .qc-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .q-green .qc-bar i { background: linear-gradient(90deg, #4ade80, #22c55e); }
@@ -396,7 +396,7 @@
     .qc-name span { font-size: 7.5px; }
     .qc-pct { font-size: 17px; }
     .qc-badge { font-size: 6.8px; padding: 0 4px; }
-    .qc-bar { height: 4px; }
+    .qc-bar { position:relative; height: 4px; }
     .qc-info { gap: 0; }
     .qc-row { font-size: 7.2px; line-height: 1.18; }
     .qc-foot { font-size: 6.2px; }
@@ -1106,6 +1106,7 @@
       const bar = document.createElement('div'); bar.className = 'qc-bar';
       const fill = document.createElement('i'); fill.style.width = (missing ? 0 : pct) + '%';
       bar.appendChild(fill);
+      if (resetMs !== null) { const pace = Math.max(0, Math.min(100, (1 - (resetMs - nowMs) / (7*24*3600*1000)) * 100)); const pm = document.createElement('span'); pm.className = 'qc-pace'; pm.style.width = pace + '%'; pm.title = '기간 경과 ' + Math.round(pace) + '%'; bar.appendChild(pm); }
       mid.appendChild(midRow); mid.appendChild(bar);
 
       const info = document.createElement('div'); info.className = 'qc-info';
