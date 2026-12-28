@@ -1,6 +1,6 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-29T05:05:02+09:00",
+  "updated_at": "2026-12-29T05:35:01+09:00",
   "liv_board": {
     "updated_at": "2026-12-28T22:20:45+09:00",
     "total": 26,
@@ -134,56 +134,56 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-29T05:05:02+09:00",
+    "updated_at": "2026-12-29T05:35:01+09:00",
     "members": [
       {
         "id": "liv",
         "name": "LIV",
         "name_ko": "리브",
-        "weekly_used_percent": 22,
+        "weekly_used_percent": 29,
         "reset_at": "2027-01-04 06:42 KST",
         "pending": 50,
-        "updated_at": "2026-12-28 20:56 KST",
+        "updated_at": "2026-12-29 05:27 KST",
         "read_ok": true
       },
       {
         "id": "jena",
         "name": "JENA",
         "name_ko": "제나",
-        "weekly_used_percent": 5,
+        "weekly_used_percent": 9,
         "reset_at": "2027-01-04 06:51 KST",
         "pending": 9,
-        "updated_at": "2026-12-28 20:58 KST",
+        "updated_at": "2026-12-29 05:27 KST",
         "read_ok": true
       },
       {
         "id": "minami",
         "name": "MINAMI",
         "name_ko": "미나미",
-        "weekly_used_percent": 6,
+        "weekly_used_percent": 9,
         "reset_at": "2027-01-04 07:30 KST",
         "pending": 14,
-        "updated_at": "2026-12-28 20:59 KST",
+        "updated_at": "2026-12-29 05:28 KST",
         "read_ok": true
       },
       {
         "id": "seolhyun",
         "name": "SEOLHYUN",
         "name_ko": "설현",
-        "weekly_used_percent": 18,
+        "weekly_used_percent": 23,
         "reset_at": "2027-01-03 15:24 KST",
         "pending": 3,
-        "updated_at": "2026-12-28 20:58 KST",
+        "updated_at": "2026-12-29 05:26 KST",
         "read_ok": true
       },
       {
         "id": "yuri",
         "name": "YURI",
         "name_ko": "유리",
-        "weekly_used_percent": 20,
+        "weekly_used_percent": 21,
         "reset_at": "2026-12-31 19:12 KST",
         "pending": 0,
-        "updated_at": "2026-12-28 20:58 KST",
+        "updated_at": "2026-12-29 05:26 KST",
         "read_ok": true
       },
       {
@@ -200,50 +200,50 @@
         "id": "yoona",
         "name": "YOONA",
         "name_ko": "윤아",
-        "weekly_used_percent": 28,
+        "weekly_used_percent": 29,
         "reset_at": "2026-12-31 18:42 KST",
         "pending": 1,
-        "updated_at": "2026-12-28 20:56 KST",
+        "updated_at": "2026-12-29 05:30 KST",
         "read_ok": true
       },
       {
         "id": "hyori",
         "name": "HYORI",
         "name_ko": "효리",
-        "weekly_used_percent": 18,
+        "weekly_used_percent": 19,
         "reset_at": "2026-12-31 19:00 KST",
         "pending": 0,
-        "updated_at": "2026-12-28 20:56 KST",
+        "updated_at": "2026-12-29 05:26 KST",
         "read_ok": true
       },
       {
         "id": "sujeong",
         "name": "SUJEONG",
         "name_ko": "수정",
-        "weekly_used_percent": 21,
+        "weekly_used_percent": 23,
         "reset_at": "2026-12-31 18:53 KST",
         "pending": 0,
-        "updated_at": "2026-12-28 20:56 KST",
+        "updated_at": "2026-12-29 05:25 KST",
         "read_ok": true
       },
       {
         "id": "choa",
         "name": "CHOA",
         "name_ko": "초아",
-        "weekly_used_percent": 19,
+        "weekly_used_percent": 21,
         "reset_at": "2026-12-31 21:58 KST",
         "pending": 0,
-        "updated_at": "2026-12-28 20:57 KST",
+        "updated_at": "2026-12-29 05:25 KST",
         "read_ok": true
       },
       {
         "id": "taeyeon",
         "name": "TAEYEON",
         "name_ko": "태연",
-        "weekly_used_percent": 13,
+        "weekly_used_percent": 14,
         "reset_at": "2026-12-31 18:49 KST",
         "pending": 0,
-        "updated_at": "2026-12-28 20:57 KST",
+        "updated_at": "2026-12-29 05:29 KST",
         "read_ok": true
       }
     ]
