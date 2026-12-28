@@ -1,19 +1,19 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-28T15:20:02+09:00",
+  "updated_at": "2026-12-28T15:35:01+09:00",
   "liv_board": {
     "updated_at": "2026-12-28T15:09:33+09:00",
     "total": 24,
     "done": 21,
     "open": 3,
-    "overdue": 2
+    "overdue": 3
   },
   "minami_board": {
     "updated_at": "2026-12-28T15:09:33+09:00",
     "total": 18,
     "done": 8,
     "open": 10,
-    "overdue": 5,
+    "overdue": 6,
     "publish_date": "2026-12-28",
     "today_publish": [
       {
@@ -67,7 +67,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-28T15:20:02+09:00",
+    "updated_at": "2026-12-28T15:35:01+09:00",
     "members": [
       {
         "id": "liv",
