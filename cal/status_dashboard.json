@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-30T04:05:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T03:57:55+09:00",
+    "updated_at": "2026-12-30T04:18:09+09:00",
     "total": 36,
     "done": 29,
     "open": 7,
@@ -60,7 +60,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T03:57:55+09:00",
+    "updated_at": "2026-12-30T04:18:09+09:00",
     "total": 22,
     "done": 17,
     "open": 5,
@@ -83,7 +83,7 @@
       {
         "id": 13,
         "title": "",
-        "status": "수정 요청",
+        "status": "재검수",
         "overdue": true,
         "need": "확인"
       },
