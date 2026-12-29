@@ -1,11 +1,11 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-29T19:50:02+09:00",
+  "updated_at": "2026-12-29T20:20:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T19:57:56+09:00",
-    "total": 31,
+    "updated_at": "2026-12-29T20:18:05+09:00",
+    "total": 36,
     "done": 29,
-    "open": 2,
+    "open": 7,
     "overdue": 0,
     "items": [
       {
@@ -21,11 +21,39 @@
         "status": "on_hold",
         "overdue": false,
         "need": "확인"
+      },
+      {
+        "id": 32,
+        "title": "",
+        "status": "review_waiting",
+        "overdue": false,
+        "need": "검증"
+      },
+      {
+        "id": 33,
+        "title": "",
+        "status": "in_progress",
+        "overdue": false,
+        "need": "구현"
+      },
+      {
+        "id": 34,
+        "title": "",
+        "status": "review_waiting",
+        "overdue": false,
+        "need": "검증"
+      },
+      {
+        "id": 35,
+        "title": "",
+        "status": "in_progress",
+        "overdue": false,
+        "need": "구현"
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T19:57:56+09:00",
+    "updated_at": "2026-12-29T20:18:05+09:00",
     "total": 20,
     "done": 15,
     "open": 5,
@@ -120,7 +148,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-29T19:50:02+09:00",
+    "updated_at": "2026-12-29T20:20:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -128,7 +156,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 37,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 36,
+        "pending": 34,
         "updated_at": "2026-12-29 12:56 KST",
         "read_ok": true
       },
@@ -178,7 +206,7 @@
         "name_ko": "유진",
         "weekly_used_percent": 8,
         "reset_at": "2026-12-31T21:04:00+09:00",
-        "pending": 4,
+        "pending": 3,
         "updated_at": "2026-12-29T12:56:27+09:00",
         "read_ok": true
       },
