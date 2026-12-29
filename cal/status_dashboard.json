@@ -2,106 +2,72 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-30T06:50:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T06:47:44+09:00",
+    "updated_at": "2026-12-30T06:57:50+09:00",
     "total": 37,
     "done": 29,
     "open": 8,
     "overdue": 0,
-    "items": [
+    "yesterday_date": "2026-12-29",
+    "yesterday_publish": [
       {
-        "id": 30,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
+        "blog": "japari",
+        "yesterday": 3,
+        "goal": "3",
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 10
       },
       {
-        "id": 31,
-        "title": "",
-        "status": "on_hold",
-        "overdue": false,
-        "need": "확인"
+        "blog": "donkyeol",
+        "yesterday": 1,
+        "goal": "1",
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 8
       },
       {
-        "id": 32,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
+        "blog": "thefishing",
+        "yesterday": 1,
+        "goal": "1",
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 4
       },
       {
-        "id": 33,
-        "title": "",
-        "status": "in_progress",
-        "overdue": false,
-        "need": "구현"
+        "blog": "fixhomenote",
+        "yesterday": 1,
+        "goal": "1",
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 4
       },
       {
-        "id": 34,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
+        "blog": "gearlog",
+        "yesterday": 1,
+        "goal": "1",
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 3
       },
       {
-        "id": 35,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 36,
-        "title": "",
-        "status": "in_progress",
-        "overdue": false,
-        "need": "구현"
-      },
-      {
-        "id": 37,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
+        "blog": "bomal",
+        "yesterday": 1,
+        "goal": "1",
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 3
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T06:47:44+09:00",
+    "updated_at": "2026-12-30T06:57:50+09:00",
     "total": 23,
     "done": 19,
     "open": 4,
     "overdue": 0,
-    "items": [
-      {
-        "id": 8,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 9,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 17,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 20,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      }
-    ],
+    "kind_b": 17,
+    "kind_c": 4,
+    "kind_missing": 2,
     "publish_date": "2026-12-30",
     "today_publish": [
       {
