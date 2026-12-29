@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-29T19:20:01+09:00",
+  "updated_at": "2026-12-29T19:50:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T19:28:09+09:00",
+    "updated_at": "2026-12-29T19:48:28+09:00",
     "total": 31,
     "done": 29,
     "open": 2,
@@ -25,7 +25,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T19:28:09+09:00",
+    "updated_at": "2026-12-29T19:48:28+09:00",
     "total": 20,
     "done": 15,
     "open": 5,
@@ -71,7 +71,7 @@
     "today_publish": [
       {
         "blog": "japari",
-        "today": 2,
+        "today": 3,
         "goal": "3",
         "last_date": "12/29",
         "gap_days": 0,
@@ -120,7 +120,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-29T19:20:01+09:00",
+    "updated_at": "2026-12-29T19:50:02+09:00",
     "members": [
       {
         "id": "liv",
@@ -128,7 +128,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 37,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 37,
+        "pending": 36,
         "updated_at": "2026-12-29 12:56 KST",
         "read_ok": true
       },
@@ -148,7 +148,7 @@
         "name_ko": "미나미",
         "weekly_used_percent": 12,
         "reset_at": "2027-01-04 07:30 KST",
-        "pending": 10,
+        "pending": 9,
         "updated_at": "2026-12-29 12:57 KST",
         "read_ok": true
       },
