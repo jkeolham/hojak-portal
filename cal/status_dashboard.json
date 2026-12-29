@@ -2,10 +2,10 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-30T07:05:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T06:57:50+09:00",
-    "total": 37,
+    "updated_at": "2026-12-30T07:18:02+09:00",
+    "total": 38,
     "done": 29,
-    "open": 8,
+    "open": 9,
     "overdue": 0,
     "yesterday_date": "2026-12-29",
     "yesterday_publish": [
@@ -60,7 +60,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T06:57:50+09:00",
+    "updated_at": "2026-12-30T07:18:02+09:00",
     "total": 23,
     "done": 19,
     "open": 4,
