@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-29T19:50:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T19:48:28+09:00",
+    "updated_at": "2026-12-29T19:57:56+09:00",
     "total": 31,
     "done": 29,
     "open": 2,
@@ -25,7 +25,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T19:48:28+09:00",
+    "updated_at": "2026-12-29T19:57:56+09:00",
     "total": 20,
     "done": 15,
     "open": 5,
@@ -103,11 +103,11 @@
       },
       {
         "blog": "gearlog",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/28",
-        "gap_days": 1,
-        "week_count": 2
+        "last_date": "12/29",
+        "gap_days": 0,
+        "week_count": 3
       },
       {
         "blog": "bomal",
