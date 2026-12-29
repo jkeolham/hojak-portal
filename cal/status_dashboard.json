@@ -2,99 +2,20 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-29T20:50:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T20:48:19+09:00",
-    "total": 36,
-    "done": 29,
-    "open": 7,
+    "updated_at": null,
+    "total": 0,
+    "done": 0,
+    "open": 0,
     "overdue": 0,
-    "items": [
-      {
-        "id": 30,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 31,
-        "title": "",
-        "status": "on_hold",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 32,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 33,
-        "title": "",
-        "status": "in_progress",
-        "overdue": false,
-        "need": "구현"
-      },
-      {
-        "id": 34,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 35,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      }
-    ]
+    "items": []
   },
   "minami_board": {
-    "updated_at": "2026-12-29T20:48:19+09:00",
-    "total": 20,
-    "done": 15,
-    "open": 5,
-    "overdue": 1,
-    "items": [
-      {
-        "id": 8,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 9,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 13,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": true,
-        "need": "확인"
-      },
-      {
-        "id": 17,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 20,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
-      }
-    ],
+    "updated_at": null,
+    "total": 0,
+    "done": 0,
+    "open": 0,
+    "overdue": 0,
+    "items": [],
     "publish_date": "2026-12-29",
     "today_publish": [
       {
