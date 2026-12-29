@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-29T14:35:01+09:00",
+  "updated_at": "2026-12-29T15:05:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T14:48:10+09:00",
+    "updated_at": "2026-12-29T14:58:05+09:00",
     "total": 31,
     "done": 29,
     "open": 2,
@@ -18,14 +18,14 @@
       {
         "id": 31,
         "title": "",
-        "status": "in_progress",
+        "status": "on_hold",
         "overdue": false,
-        "need": "구현"
+        "need": "확인"
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T14:48:10+09:00",
+    "updated_at": "2026-12-29T14:58:05+09:00",
     "total": 20,
     "done": 14,
     "open": 6,
@@ -127,7 +127,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-29T14:35:01+09:00",
+    "updated_at": "2026-12-29T15:05:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -185,7 +185,7 @@
         "name_ko": "유진",
         "weekly_used_percent": 8,
         "reset_at": "2026-12-31T21:04:00+09:00",
-        "pending": 8,
+        "pending": 7,
         "updated_at": "2026-12-29T12:56:27+09:00",
         "read_ok": true
       },
