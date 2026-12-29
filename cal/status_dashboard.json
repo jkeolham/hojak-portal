@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-29T12:35:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T12:28:24+09:00",
+    "updated_at": "2026-12-29T12:48:58+09:00",
     "total": 30,
     "done": 29,
     "open": 1,
@@ -11,14 +11,14 @@
       {
         "id": 30,
         "title": "",
-        "status": "in_progress",
+        "status": "review_waiting",
         "overdue": false,
-        "need": "구현"
+        "need": "검증"
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T12:28:24+09:00",
+    "updated_at": "2026-12-29T12:48:58+09:00",
     "total": 20,
     "done": 14,
     "open": 6,
