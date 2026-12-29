@@ -1,6 +1,6 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-30T07:05:01+09:00",
+  "updated_at": "2026-12-30T07:30:01+09:00",
   "liv_board": {
     "updated_at": "2026-12-30T07:18:02+09:00",
     "total": 38,
@@ -121,7 +121,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-30T07:05:01+09:00",
+    "updated_at": "2026-12-30T07:30:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -129,7 +129,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 48,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 24,
+        "pending": 23,
         "updated_at": "2026-12-30 05:27 KST",
         "read_ok": true
       },
@@ -139,7 +139,7 @@
         "name_ko": "제나",
         "weekly_used_percent": 19,
         "reset_at": "2027-01-04 06:51 KST",
-        "pending": 5,
+        "pending": 4,
         "updated_at": "2026-12-30 05:27 KST",
         "read_ok": true
       },
