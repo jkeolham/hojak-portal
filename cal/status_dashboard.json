@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-29T20:20:01+09:00",
+  "updated_at": "2026-12-29T20:50:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T20:28:22+09:00",
+    "updated_at": "2026-12-29T20:48:19+09:00",
     "total": 36,
     "done": 29,
     "open": 7,
@@ -46,14 +46,14 @@
       {
         "id": 35,
         "title": "",
-        "status": "in_progress",
+        "status": "review_waiting",
         "overdue": false,
-        "need": "구현"
+        "need": "검증"
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T20:28:22+09:00",
+    "updated_at": "2026-12-29T20:48:19+09:00",
     "total": 20,
     "done": 15,
     "open": 5,
@@ -148,7 +148,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-29T20:20:01+09:00",
+    "updated_at": "2026-12-29T20:50:02+09:00",
     "members": [
       {
         "id": "liv",
