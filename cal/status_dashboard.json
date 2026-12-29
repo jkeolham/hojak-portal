@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-30T06:25:02+09:00",
+  "updated_at": "2026-12-30T06:50:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T06:28:08+09:00",
+    "updated_at": "2026-12-30T06:47:44+09:00",
     "total": 37,
     "done": 29,
     "open": 8,
@@ -60,14 +60,14 @@
       {
         "id": 37,
         "title": "",
-        "status": "in_progress",
+        "status": "review_waiting",
         "overdue": false,
-        "need": "구현"
+        "need": "검증"
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T06:28:08+09:00",
+    "updated_at": "2026-12-30T06:47:44+09:00",
     "total": 23,
     "done": 19,
     "open": 4,
@@ -155,7 +155,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-30T06:25:02+09:00",
+    "updated_at": "2026-12-30T06:50:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -163,7 +163,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 48,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 29,
+        "pending": 25,
         "updated_at": "2026-12-30 05:27 KST",
         "read_ok": true
       },
@@ -183,7 +183,7 @@
         "name_ko": "미나미",
         "weekly_used_percent": 18,
         "reset_at": "2027-01-04 07:30 KST",
-        "pending": 9,
+        "pending": 6,
         "updated_at": "2026-12-30 05:27 KST",
         "read_ok": true
       },
