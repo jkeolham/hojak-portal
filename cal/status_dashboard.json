@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-29T23:35:01+09:00",
+  "updated_at": "2026-12-30T00:05:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T23:41:47+09:00",
+    "updated_at": "2026-12-29T23:58:53+09:00",
     "total": 36,
     "done": 29,
     "open": 7,
@@ -60,7 +60,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T23:41:47+09:00",
+    "updated_at": "2026-12-29T23:58:53+09:00",
     "total": 20,
     "done": 15,
     "open": 5,
@@ -102,60 +102,60 @@
         "need": "확인"
       }
     ],
-    "publish_date": "2026-12-29",
+    "publish_date": "2026-12-30",
     "today_publish": [
       {
         "blog": "japari",
-        "today": 3,
+        "today": 0,
         "goal": "3",
         "last_date": "12/29",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 10
       },
       {
         "blog": "donkyeol",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/29",
-        "gap_days": 0,
-        "week_count": 8
+        "gap_days": 1,
+        "week_count": 6
       },
       {
         "blog": "thefishing",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/29",
-        "gap_days": 0,
-        "week_count": 4
+        "gap_days": 1,
+        "week_count": 3
       },
       {
         "blog": "fixhomenote",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/29",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 4
       },
       {
         "blog": "gearlog",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/29",
-        "gap_days": 0,
-        "week_count": 3
+        "gap_days": 1,
+        "week_count": 2
       },
       {
         "blog": "bomal",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/29",
-        "gap_days": 0,
-        "week_count": 3
+        "gap_days": 1,
+        "week_count": 2
       }
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-29T23:35:01+09:00",
+    "updated_at": "2026-12-30T00:05:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -163,7 +163,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 44,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 34,
+        "pending": 33,
         "updated_at": "2026-12-29 20:56 KST",
         "read_ok": true
       },
