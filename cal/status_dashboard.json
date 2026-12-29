@@ -1,73 +1,17 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-30T07:50:01+09:00",
+  "updated_at": "2026-12-30T08:20:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T07:58:50+09:00",
+    "updated_at": "2026-12-30T08:19:01+09:00",
     "total": 38,
-    "done": 29,
-    "open": 9,
+    "done": 37,
+    "open": 1,
     "overdue": 0,
     "items": [
-      {
-        "id": 30,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
       {
         "id": 31,
         "title": "",
         "status": "on_hold",
-        "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 32,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 33,
-        "title": "",
-        "status": "in_progress",
-        "overdue": false,
-        "need": "구현"
-      },
-      {
-        "id": 34,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 35,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 36,
-        "title": "",
-        "status": "in_progress",
-        "overdue": false,
-        "need": "구현"
-      },
-      {
-        "id": 37,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 38,
-        "title": "",
-        "status": "waiting",
         "overdue": false,
         "need": "확인"
       }
@@ -125,7 +69,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T07:58:50+09:00",
+    "updated_at": "2026-12-30T08:19:01+09:00",
     "total": 23,
     "done": 19,
     "open": 4,
@@ -216,7 +160,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-30T07:50:01+09:00",
+    "updated_at": "2026-12-30T08:20:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -224,7 +168,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 48,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 20,
+        "pending": 19,
         "updated_at": "2026-12-30 05:27 KST",
         "read_ok": true
       },
@@ -244,7 +188,7 @@
         "name_ko": "미나미",
         "weekly_used_percent": 18,
         "reset_at": "2027-01-04 07:30 KST",
-        "pending": 5,
+        "pending": 6,
         "updated_at": "2026-12-30 05:27 KST",
         "read_ok": true
       },
