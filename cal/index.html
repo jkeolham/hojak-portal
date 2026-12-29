@@ -202,7 +202,7 @@
   }
   .board-meta .dash-src { color: #93c5fd; }
 
-  .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(4px, 0.5vw, 10px); margin: clamp(4px, 0.7vh, 10px) 0; flex: 0 0 auto; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 0.5vw, 10px); margin: clamp(4px, 0.7vh, 10px) 0; flex: 0 0 auto; }
   .stat {
     background: var(--card); border: 1px solid var(--border-soft);
     border-radius: clamp(7px, 0.6vw, 12px);
@@ -215,6 +215,9 @@
   .stat.done .stat-val, .stat.todaydone .stat-val { color: var(--green); }
   .stat.open .stat-val, .stat.pending .stat-val { color: var(--amber); }
   .stat.lasthour .stat-val { color: var(--sky); }
+  .stat.overdue .stat-val { color: var(--red); }
+  .board-summary-note { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: clamp(10px, 0.78vw, 14px); font-weight: 700; line-height: 1.45; border: 1px dashed var(--border); border-radius: 10px; padding: clamp(6px, 0.7vw, 12px); }
+  .board-summary-note strong { color: var(--text); }
 
   .board-items { flex: 1; display: flex; flex-direction: column; gap: clamp(4px, 0.7vh, 10px); min-height: 0; overflow: hidden; }
   .board-item {
@@ -260,9 +263,9 @@
   .sl-done { color: #4ade80; }
   .sl-ongoing { color: #93c5fd; }
   .sl-warn { color: #fca5a5; }
-  .queue-note { flex: 0 1 auto; margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: clamp(7.5px, 0.58vw, 10.5px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .queue-note[hidden] { display: none; }
-  .qn-dot { flex: 0 0 auto; width: clamp(4px, 0.34vw, 6px); height: clamp(4px, 0.34vw, 6px); border-radius: 50%; background: var(--green); }
+  .kind-note { flex: 0 1 auto; margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: clamp(7.5px, 0.58vw, 10.5px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .kind-note[hidden] { display: none; }
+  .kn-dot { flex: 0 0 auto; width: clamp(4px, 0.34vw, 6px); height: clamp(4px, 0.34vw, 6px); border-radius: 50%; background: var(--green); }
   .bi-top { display: flex; align-items: center; gap: clamp(4px, 0.45vw, 8px); min-width: 0; line-height: 1.25; }
   .bi-id {
     font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
@@ -289,6 +292,8 @@
   .publish-date { font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; font-size: clamp(9px, 0.7vw, 12.5px); font-weight: 800; color: var(--violet); white-space: nowrap; }
   .publish-hint { margin-left: auto; font-size: clamp(7px, 0.54vw, 10px); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .publish-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3px, 0.36vw, 7px); }
+  /* 37번: DEV·LIV 하단 YESTERDAY PUBLISH (TODAY와 같은 3x2 칩, 날짜만 하늘색) */
+  .liv-panel .publish-date { color: var(--sky); }
   .pub-chip {
     background: var(--card); border: 1px solid var(--border-soft);
     border-left: 3px solid rgba(74, 222, 128, 0.6);
@@ -358,8 +363,8 @@
   .q-amber .qc-badge { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
   .q-green .qc-badge { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
   .q-null .qc-badge { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
-  .qc-bar { position:relative; height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
-  .qc-pace { position:absolute; top:0; bottom:0; left:0; background:rgba(255,255,255,.28); border-right:2px solid #fff; } .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
+  .qc-bar { height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
+  .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
   .q-red .qc-bar i { background: linear-gradient(90deg, #f87171, #ef4444); }
   .q-amber .qc-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .q-green .qc-bar i { background: linear-gradient(90deg, #4ade80, #22c55e); }
@@ -396,7 +401,7 @@
     .qc-name span { font-size: 7.5px; }
     .qc-pct { font-size: 17px; }
     .qc-badge { font-size: 6.8px; padding: 0 4px; }
-    .qc-bar { position:relative; height: 4px; }
+    .qc-bar { height: 4px; }
     .qc-info { gap: 0; }
     .qc-row { font-size: 7.2px; line-height: 1.18; }
     .qc-foot { font-size: 6.2px; }
@@ -410,7 +415,7 @@
     .mi-pill { font-size: 6.5px; padding: 0 4px; }
     .minami-subrow { margin: 0 0 2px; }
     .status-legend { font-size: 7.5px; gap: 5px; }
-    .queue-note { font-size: 7.5px; }
+    .kind-note { font-size: 7.5px; }
     .board-item.liv { padding: 0 6px; gap: 4px; }
     .board-item.liv .bi-title { font-size: 10px; }
     .done-strip { margin-top: 3px; padding-top: 3px; gap: 1px; }
@@ -474,13 +479,20 @@
             <div>
               <div class="board-kicker accent-blue">DEV BOARD</div>
               <div class="board-title disp">DEV · LIV</div>
-              <div class="board-sub">개발 현황판 · 열린 항목</div>
+              <div class="board-sub">개발 현황판 · 숫자 요약</div>
             </div>
             <div class="board-meta" id="livMeta">--</div>
           </div>
           <div class="stats-row" id="livStats"></div>
           <div class="board-items liv-items" id="livItems"></div>
-          <div class="done-strip" id="livDone" hidden></div>
+          <div class="publish-block">
+            <div class="publish-head">
+              <span class="publish-title">YESTERDAY PUBLISH</span>
+              <span class="publish-date" id="ydayDate"></span>
+              <span class="publish-hint">yesterday / goal · gap</span>
+            </div>
+            <div class="publish-grid" id="yesterdayGrid"></div>
+          </div>
         </section>
 
         <section class="panel board-panel minami-panel">
@@ -488,14 +500,14 @@
             <div>
               <div class="board-kicker accent-violet">REVIEW BOARD</div>
               <div class="board-title disp">REVIEW · MINAMI</div>
-              <div class="board-sub">검수 현황판 · 최근 점검</div>
+              <div class="board-sub">검수 현황판 · 숫자 요약</div>
             </div>
             <div class="board-meta" id="minamiMeta">--</div>
           </div>
           <div class="stats-row" id="minamiStats"></div>
           <div class="minami-subrow">
             <div class="status-legend" id="minamiLegend"></div>
-            <div class="queue-note" id="minamiQueueNote" hidden></div>
+            <div class="kind-note" id="minamiKindNote" hidden></div>
           </div>
           <div class="board-items minami-items" id="minamiItems"></div>
           <div class="publish-block">
@@ -513,7 +525,7 @@
         <div class="quota-head">
           <div>
             <div class="board-kicker accent-violet">MUSE · WEEKLY USAGE</div>
-            <div class="board-title disp">M agents</div>
+            <div class="board-title disp">MUSE WEEKLY QUOTA</div>
             <div class="board-sub">뮤즈 11명 · 주간 사용률</div>
           </div>
           <div class="board-meta" id="quotaMeta">--</div>
@@ -561,67 +573,26 @@
     taeyeon:  { name: 'TAEYEON',  name_ko: '태연' }
   };
 
-  // status_dashboard.json fetch 실패 시에만 쓰는 시드 (실측 2026-12-28 09:00 KST)
-  const SEED_DASHBOARD = {
+  // fetch 실패 시 오래된 seed를 실데이터처럼 보여주지 않는다.
+  // 제목·완료 번호·대기 메모·kind 항목이 든 fallback은 두지 않고 미수집으로 표시한다.
+  const EMPTY_DASHBOARD = {
     schema: 'screensaver-dashboard/v1',
-    updated_at: '2026-12-28T09:00:00+09:00',
+    updated_at: null,
     liv_board: {
-      updated_at: '2026-12-28T08:40:00+09:00',
-      total: 16, done: 13, open: 3,
-      done_ids: [1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15],
-      items: [
-        { id: 5,  title: 'cc 룩앤필',    status: '검수' },
-        { id: 7,  title: 'cc 채팅 v.47', status: '검수' },
-        { id: 16, title: 'AudioWeb',    status: '확인' }
-      ]
+      updated_at: null, total: null, done: null, open: null, overdue: null,
+      yesterday_date: null, yesterday_publish: []
     },
     minami_board: {
-      updated_at: '2026-12-28T08:35:00+09:00',
-      pending: 15, today_completed: 2, last_hour: 1,
-      done_count: 2,
-      queue_note: '4곳 대기 0',
-      items: [
-        { kind: 'B', id: 1,  status: 'warn' },
-        { kind: 'B', id: 2,  status: 'on-going' },
-        { kind: 'B', id: 3,  status: 'on-going' },
-        { kind: 'B', id: 4,  status: 'warn' },
-        { kind: 'B', id: 5,  status: 'on-going' },
-        { kind: 'B', id: 7,  status: 'warn' },
-        { kind: 'B', id: 8,  status: 'on-going' },
-        { kind: 'B', id: 9,  status: 'on-going' },
-        { kind: 'C', id: 13, status: 'on-going' }
-      ],
-      publish_date: '2026-12-28',
-      today_publish: [
-        { blog: 'japari',      today: 0, goal: '3', last_date: '12/27', gap_days: 0, week_count: 20 },
-        { blog: 'donkyeol',    today: 0, goal: '1', last_date: '12/27', gap_days: 0, week_count: 9 },
-        { blog: 'thefishing',  today: 0, goal: '1', last_date: '12/24', gap_days: 3, week_count: 8 },
-        { blog: 'fixhomenote', today: 0, goal: '1', last_date: '12/24', gap_days: 3, week_count: 4 },
-        { blog: 'gearlog',     today: 0, goal: '1', last_date: '12/23', gap_days: 4, week_count: 4 },
-        { blog: 'bomal',       today: 0, goal: '1', last_date: '12/23', gap_days: 4, week_count: 2 }
-      ]
+      updated_at: null, total: null, done: null, open: null, overdue: null,
+      kind_b: null, kind_c: null, kind_missing: null,
+      publish_date: null, today_publish: []
     },
-    muse_quota: {
-      updated_at: '2026-12-28T08:25:01+09:00',
-      members: [
-        { id: 'liv',      name: 'LIV',      name_ko: '리브',   weekly_used_percent: 100,  reset_at: '2026-12-28 06:42 KST', pending: 57, updated_at: '2026-12-28 05:27 KST' },
-        { id: 'jena',     name: 'JENA',     name_ko: '제나',   weekly_used_percent: 96,   reset_at: '2026-12-28 06:51 KST', pending: 13, updated_at: '2026-12-28 05:28 KST' },
-        { id: 'minami',   name: 'MINAMI',   name_ko: '미나미', weekly_used_percent: 86,   reset_at: '2026-12-28 07:30 KST', pending: 15, updated_at: '2026-12-28 05:28 KST' },
-        { id: 'seolhyun', name: 'SEOLHYUN', name_ko: '설현',   weekly_used_percent: 8,    reset_at: '2027-01-03 15:24 KST', pending: 3,  updated_at: '2026-12-28 05:26 KST' },
-        { id: 'yuri',     name: 'YURI',     name_ko: '유리',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
-        { id: 'yujin',    name: 'YUJIN',    name_ko: '유진',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
-        { id: 'yoona',    name: 'YOONA',    name_ko: '윤아',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
-        { id: 'hyori',    name: 'HYORI',    name_ko: '효리',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
-        { id: 'sujeong',  name: 'SUJEONG',  name_ko: '수정',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
-        { id: 'choa',     name: 'CHOA',     name_ko: '초아',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null },
-        { id: 'taeyeon',  name: 'TAEYEON',  name_ko: '태연',   weekly_used_percent: null, reset_at: null, pending: null, updated_at: null }
-      ]
-    }
+    muse_quota: { updated_at: null, members: [] }
   };
 
   let calData = null;        // data.enc 복호화 결과
   let dashboard = null;      // 정규화된 현황 데이터
-  let dashSource = 'SEED';   // 'JSON' | 'SEED'
+  let dashSource = 'EMPTY';   // 'JSON' | 'EMPTY'
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function esc(s) {
@@ -696,6 +667,33 @@
 
   /* ================= 현황 데이터 (status_dashboard.json) ================= */
 
+  function numericOrNull(v) {
+    const n = Number(v);
+    return (v !== null && v !== undefined && v !== '' && isFinite(n)) ? n : null;
+  }
+  function sanitizeBoard(board, isMinami) {
+    if (!board || typeof board !== 'object') return null;
+    const out = {
+      updated_at: board.updated_at || null,
+      total: numericOrNull(board.total),
+      done: numericOrNull(board.done),
+      open: numericOrNull(board.open),
+      overdue: numericOrNull(board.overdue)
+    };
+    if (isMinami) {
+      out.kind_b = numericOrNull(board.kind_b);
+      out.kind_c = numericOrNull(board.kind_c);
+      out.kind_missing = numericOrNull(board.kind_missing);
+      out.publish_date = board.publish_date || null;
+      out.today_publish = board.today_publish || [];
+    } else {
+      // 37번: DEV·LIV 하단 전일 발행 (블로그 키+숫자만 소비)
+      out.yesterday_date = board.yesterday_date || null;
+      out.yesterday_publish = board.yesterday_publish || [];
+    }
+    return out;
+  }
+
   function normalizeDashboard(raw) {
     if (!raw || typeof raw !== 'object') return null;
 
@@ -725,25 +723,26 @@
       };
     }
 
-    // screensaver-dashboard/v1
+    // screensaver-dashboard/v1: 공개 화면은 숫자 요약만 소비한다.
+    // 구형 JSON에 항목 목록·제목·완료 번호·대기 메모가 남아 있어도 여기서 버린다.
     return {
       schema: raw.schema || 'screensaver-dashboard/v1',
       updated_at: raw.updated_at || null,
-      liv_board: (raw.liv_board && typeof raw.liv_board === 'object') ? raw.liv_board : null,
-      minami_board: (raw.minami_board && typeof raw.minami_board === 'object') ? raw.minami_board : null,
+      liv_board: sanitizeBoard(raw.liv_board, false),
+      minami_board: sanitizeBoard(raw.minami_board, true),
       muse_quota: (raw.muse_quota && typeof raw.muse_quota === 'object') ? raw.muse_quota : null
     };
   }
 
-  function withSeed(norm) {
-    const seed = JSON.parse(JSON.stringify(SEED_DASHBOARD));
-    if (!norm) return seed;
+  function withEmptyFallback(norm) {
+    const empty = JSON.parse(JSON.stringify(EMPTY_DASHBOARD));
+    if (!norm) return empty;
     return {
-      schema: norm.schema || seed.schema,
-      updated_at: norm.updated_at || seed.updated_at,
-      liv_board: norm.liv_board || seed.liv_board,
-      minami_board: norm.minami_board || seed.minami_board,
-      muse_quota: norm.muse_quota || seed.muse_quota
+      schema: norm.schema || empty.schema,
+      updated_at: norm.updated_at || null,
+      liv_board: norm.liv_board || empty.liv_board,
+      minami_board: norm.minami_board || empty.minami_board,
+      muse_quota: norm.muse_quota || empty.muse_quota
     };
   }
 
@@ -765,8 +764,8 @@
       } catch (e) {}
     }
 
-    dashboard = withSeed(loaded);
-    dashSource = loaded ? 'JSON' : 'SEED';
+    dashboard = withEmptyFallback(loaded);
+    dashSource = loaded ? 'JSON' : 'EMPTY';
     renderBoards();
   }
 
@@ -800,57 +799,34 @@
     return el;
   }
 
+  function boardSummaryText(b, label) {
+    if (!b || b.total === null || b.total === undefined) {
+      return label + ' 현황 미수집';
+    }
+    if (!b.open) return '열린 항목 없음';
+    const overdue = b.overdue ? ' · 지연 ' + b.overdue + '건' : '';
+    return '열린 항목 ' + b.open + '건' + overdue + ' · 목록은 내부 현황판에서 확인';
+  }
+  function renderBoardStats(el, b) {
+    el.innerHTML = '';
+    el.appendChild(makeStat('TOTAL', b.total, 'neutral'));
+    el.appendChild(makeStat('DONE', b.done, 'done'));
+    el.appendChild(makeStat('OPEN', b.open, 'open'));
+    el.appendChild(makeStat('OVERDUE', b.overdue, 'overdue'));
+  }
   function renderLivBoard() {
     const b = (dashboard && dashboard.liv_board) || {};
     const metaEl = document.getElementById('livMeta');
     const updMs = toMs(b.updated_at);
     metaEl.textContent = 'UPDATED ' + (updMs !== null ? fmtMonthDayTime(updMs) : '--');
-
-    const stats = document.getElementById('livStats');
-    stats.innerHTML = '';
-    stats.appendChild(makeStat('TOTAL', b.total, 'neutral'));
-    stats.appendChild(makeStat('DONE', b.done, 'done'));
-    stats.appendChild(makeStat('OPEN', b.open, 'open'));
-    stats.appendChild(makeStat('OVERDUE', b.overdue, 'open'));
-
+    renderBoardStats(document.getElementById('livStats'), b);
     const box = document.getElementById('livItems');
     box.innerHTML = '';
-    const items = Array.isArray(b.items) ? b.items : [];
-    const doneBox = document.getElementById('livDone');
-    doneBox.innerHTML = '';
-    const doneIds = Array.isArray(b.done_ids) ? b.done_ids : [];
-
-    if (!items.length) {
-      box.appendChild(emptyNote((Number(b.open)>0 ? '열린 '+b.open+'건 · 지연 '+(b.overdue||0)+'건' : '열린 항목 없음')));
-    } else {
-      items.slice(0, 4).forEach(it => {
-        const card = document.createElement('div');
-        card.className = 'board-item liv ' + pillClass(it.status);
-
-        const id = document.createElement('span'); id.className = 'bi-id'; id.textContent = '#' + (it.id ?? '-');
-        const title = document.createElement('span'); title.className = 'bi-title'; title.textContent = it.title || '';
-        const pill = document.createElement('span'); pill.className = 'pill ' + pillClass(it.status); pill.textContent = (it.overdue ? '지연·' : '') + (it.need || it.status || '—');
-
-        card.appendChild(id); card.appendChild(title); card.appendChild(pill);
-        card.title = '#' + (it.id ?? '-') + ' · ' + (it.title || '') + ' · ' + (it.status || '');
-        box.appendChild(card);
-      });
-    }
-
-    // 완료 13건: 번호만 한 줄로 아주 작게 축약 (제목·설명 없음)
-    if (doneIds.length) {
-      doneBox.hidden = false;
-      const lbl = document.createElement('span'); lbl.className = 'ds-label'; lbl.textContent = 'DONE';
-      doneBox.appendChild(lbl);
-      doneIds.forEach(n => {
-        const chip = document.createElement('span'); chip.className = 'ds-chip'; chip.textContent = '#' + n;
-        doneBox.appendChild(chip);
-      });
-      const tail = document.createElement('span'); tail.className = 'ds-tail'; tail.textContent = 'done';
-      doneBox.appendChild(tail);
-    } else {
-      doneBox.hidden = true;
-    }
+    const note = document.createElement('div');
+    note.className = 'board-summary-note';
+    note.textContent = boardSummaryText(b, '개발');
+    box.appendChild(note);
+    renderYesterdayPublish(b);
   }
 
   const MINAMI_STATUS = {
@@ -870,94 +846,63 @@
     const metaEl = document.getElementById('minamiMeta');
     const updMs = toMs(b.updated_at);
     metaEl.textContent = 'UPDATED ' + (updMs !== null ? fmtMonthDayTime(updMs) : '--');
+    renderBoardStats(document.getElementById('minamiStats'), b);
 
-    const stats = document.getElementById('minamiStats');
-    stats.innerHTML = '';
-    stats.appendChild(makeStat('대기', b.pending, 'pending'));
-    stats.appendChild(makeStat('오늘 완료', b.today_completed, 'todaydone'));
-    stats.appendChild(makeStat('최근 1시간', b.last_hour, 'lasthour'));
-
-    const items = Array.isArray(b.items) ? b.items : [];
-
-    // 상태 범례: done / on-going / warn 3종 고정 지원
     const legend = document.getElementById('minamiLegend');
     if (legend) {
       legend.innerHTML = '';
-      const counts = { 'done': 0, 'on-going': 0, 'warn': 0 };
-      items.forEach(it => { counts[minamiStatusKey(it.status)] += 1; });
-      const doneSummary = Number(b.done_count);
-      if (isFinite(doneSummary) && doneSummary > counts.done) counts.done = doneSummary;
       [
-        ['done', 'sl-done'],
-        ['on-going', 'sl-ongoing'],
-        ['warn', 'sl-warn']
-      ].forEach(([key, cls]) => {
+        ['B ' + (b.kind_b ?? '—'), 'sl-ongoing'],
+        ['C ' + (b.kind_c ?? '—'), 'sl-done'],
+        ['kind 미수집 ' + (b.kind_missing ?? '—'), 'sl-warn']
+      ].forEach(([label, cls]) => {
         const sp = document.createElement('span'); sp.className = 'sl-item ' + cls;
         const dot = document.createElement('i'); dot.className = 'sl-dot';
-        const txt = document.createElement('span'); txt.textContent = key + ' ' + counts[key];
+        const txt = document.createElement('span'); txt.textContent = label;
         sp.appendChild(dot); sp.appendChild(txt);
         legend.appendChild(sp);
       });
     }
 
-    const qn = document.getElementById('minamiQueueNote');
-    if (qn) {
-      if (b.queue_note) {
-        qn.hidden = false;
-        qn.innerHTML = '';
-        const dot = document.createElement('i'); dot.className = 'qn-dot';
-        const txt = document.createElement('span'); txt.textContent = b.queue_note;
-        qn.appendChild(dot); qn.appendChild(txt);
-      } else {
-        qn.hidden = true;
-      }
+    const kn = document.getElementById('minamiKindNote');
+    if (kn) {
+      kn.hidden = false;
+      kn.innerHTML = '';
+      const dot = document.createElement('i'); dot.className = 'kn-dot';
+      const txt = document.createElement('span');
+      txt.textContent = b.kind_missing === null || b.kind_missing === undefined
+        ? 'kind 미수집 확인 불가'
+        : (b.kind_missing ? 'kind 미적재 ' + b.kind_missing + '건 · 생산자 적재 필요'
+                          : 'kind 전수 적재');
+      kn.appendChild(dot); kn.appendChild(txt);
     }
 
     const box = document.getElementById('minamiItems');
+    box.className = 'board-items';
     box.innerHTML = '';
-    if (!items.length) {
-      box.appendChild(emptyNote('최근 검수 항목 없음'));
-    } else {
-      items.slice(0, 12).forEach(it => {
-        const key = minamiStatusKey(it.status);
-        const sm = MINAMI_STATUS[key];
-        const kind = String(it.kind || '').toUpperCase() === 'C' ? 'C' : 'B';
-
-        const tile = document.createElement('div');
-        tile.className = 'mi-tile ' + sm.tile;
-
-        const code = document.createElement('span');
-        code.className = 'mi-code kind-' + kind.toLowerCase();
-        const kEl = document.createElement('span'); kEl.className = 'mi-kind'; kEl.textContent = kind;
-        const nEl = document.createElement('span'); nEl.className = 'mi-num'; nEl.textContent = ' #' + (it.id ?? '-');
-        code.appendChild(kEl); code.appendChild(nEl);
-
-        const pill = document.createElement('span'); pill.className = 'mi-pill ' + sm.cls; pill.textContent = sm.label;
-
-        tile.appendChild(code); tile.appendChild(pill);
-        tile.title = kind + ' #' + (it.id ?? '-') + ' · ' + sm.label;
-        box.appendChild(tile);
-      });
-    }
-
+    const note = document.createElement('div');
+    note.className = 'board-summary-note';
+    note.textContent = boardSummaryText(b, '검수');
+    box.appendChild(note);
     renderPublish(b);
   }
 
-  function renderPublish(minami) {
-    const grid = document.getElementById('publishGrid');
+  // TODAY(minami)/YESTERDAY(liv) 공용 3x2 발행 칩 렌더러 (37번에서 일반화)
+  function renderPublishBlock(opts) {
+    const grid = document.getElementById(opts.gridId);
     grid.innerHTML = '';
-    const src = minami.today_publish || minami.publish_summary || [];
+    const src = opts.entries || [];
     let entries = [];
     if (Array.isArray(src)) entries = src.map(x => [(x && (x.blog || x.id || x.name)) || '', x || {}]);
     else if (src && typeof src === 'object') entries = Object.entries(src);
 
-    const dateEl = document.getElementById('pubDate');
+    const dateEl = document.getElementById(opts.dateId);
     let dateTxt = '';
-    if (minami.publish_date) {
-      const pm = String(minami.publish_date).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-      dateTxt = pm ? (+pm[2]) + '/' + (+pm[3]) : String(minami.publish_date);
-    } else {
-      const um = toMs(minami.updated_at);
+    if (opts.dateStr) {
+      const pm = String(opts.dateStr).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      dateTxt = pm ? (+pm[2]) + '/' + (+pm[3]) : String(opts.dateStr);
+    } else if (opts.fallbackUpdatedAt) {
+      const um = toMs(opts.fallbackUpdatedAt);
       if (um !== null) { const d = new Date(um); dateTxt = (d.getMonth() + 1) + '/' + d.getDate(); }
     }
     dateEl.textContent = dateTxt;
@@ -965,7 +910,8 @@
     if (!entries.length) { grid.innerHTML = '<div class="pub-empty">No publish data</div>'; return; }
 
     entries.forEach(([blog, p]) => {
-      const gap = isFinite(Number(p.gap_days)) ? Number(p.gap_days) : 0;
+      const gap = isFinite(Number(p.gap_days)) && p.gap_days !== null && p.gap_days !== undefined
+        ? Number(p.gap_days) : 0;
       const chip = document.createElement('div');
       chip.className = 'pub-chip ' + (gap >= 4 ? 'gap-red' : gap >= 3 ? 'gap-amber' : 'gap-ok');
 
@@ -981,9 +927,10 @@
       }
 
       const bottom = document.createElement('div'); bottom.className = 'pub-bottom';
-      const todayN = (p.today === 0 || p.today) ? p.today : 0;
+      const rawCount = p[opts.countKey];
+      const countN = (rawCount === null || rawCount === undefined || rawCount === '') ? null : rawCount;
       const count = document.createElement('span'); count.className = 'pub-count';
-      count.innerHTML = '<b>' + esc(String(todayN)) + '</b><em>/' + esc(String(p.goal ?? '-')) + '</em>';
+      count.innerHTML = '<b>' + esc(countN === null ? '—' : String(countN)) + '</b><em>/' + esc(String(p.goal ?? '-')) + '</em>';
       const week = document.createElement('span'); week.className = 'pub-week';
       const bits = [];
       if (p.last_date) bits.push(String(p.last_date));
@@ -992,8 +939,26 @@
       bottom.appendChild(count); bottom.appendChild(week);
 
       chip.appendChild(top); chip.appendChild(bottom);
-      chip.title = blog + ' · 오늘 ' + todayN + '/' + (p.goal ?? '-') + ' · 최근 ' + (p.last_date || '-') + ' · 공백 ' + gap + '일 · 최근 7일 ' + (p.week_count ?? '-') + '건';
+      chip.title = blog + ' · ' + opts.dayWord + ' ' + (countN === null ? '미수집' : countN) + '/' + (p.goal ?? '-') + ' · 최근 ' + (p.last_date || '-') + ' · 공백 ' + gap + '일 · 최근 7일 ' + (p.week_count ?? '-') + '건';
       grid.appendChild(chip);
+    });
+  }
+
+  function renderPublish(minami) {
+    renderPublishBlock({
+      gridId: 'publishGrid', dateId: 'pubDate',
+      entries: minami.today_publish || minami.publish_summary || [],
+      dateStr: minami.publish_date, fallbackUpdatedAt: minami.updated_at,
+      countKey: 'today', dayWord: '오늘'
+    });
+  }
+
+  function renderYesterdayPublish(liv) {
+    renderPublishBlock({
+      gridId: 'yesterdayGrid', dateId: 'ydayDate',
+      entries: liv.yesterday_publish || [],
+      dateStr: liv.yesterday_date, fallbackUpdatedAt: null,
+      countKey: 'yesterday', dayWord: '어제'
     });
   }
 
@@ -1106,7 +1071,6 @@
       const bar = document.createElement('div'); bar.className = 'qc-bar';
       const fill = document.createElement('i'); fill.style.width = (missing ? 0 : pct) + '%';
       bar.appendChild(fill);
-      if (resetMs !== null) { const pace = Math.max(0, Math.min(100, (1 - (resetMs - nowMs) / (7*24*3600*1000)) * 100)); const pm = document.createElement('span'); pm.className = 'qc-pace'; pm.style.width = pace + '%'; pm.title = '기간 경과 ' + Math.round(pace) + '%'; bar.appendChild(pm); }
       mid.appendChild(midRow); mid.appendChild(bar);
 
       const info = document.createElement('div'); info.className = 'qc-info';

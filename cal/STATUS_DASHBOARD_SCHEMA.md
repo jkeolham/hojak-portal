@@ -19,44 +19,50 @@
 |---|---|---|
 | `schema` | string | `"screensaver-dashboard/v1"` 고정 |
 | `updated_at` | ISO 8601 (+09:00) | 이 파일을 만든 시각 |
-| `liv_board` | object | 리브 개발현황판 (축약형) |
-| `minami_board` | object | 미나미 검수현황판 (내용 비노출 · `B`/`C` 코드 + status) + 오늘 발행 미니 요약 |
+| `liv_board` | object | 리브 개발현황판 숫자 요약 + 전일 발행 미니 요약 |
+| `minami_board` | object | 미나미 검수현황판 숫자 요약 + 오늘 발행 미니 요약 |
 | `muse_quota` | object | 뮤즈 주간 쿼터 (11인 고정, 피클 팀원 제외) |
 
-## liv_board — 리브 개발현황판 (초간결)
+## liv_board — 리브 개발현황판 숫자 요약
 
 ```json
 {
-  "updated_at": "2026-12-28T08:40:00+09:00",
-  "total": 16, "done": 13, "open": 3,
-  "done_ids": [1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15],
-  "items": [
-    { "id": 5, "title": "cc 룩앤필", "status": "검수" }
+  "updated_at": "2026-12-28T15:09:33+09:00",
+  "total": 24, "done": 21, "open": 3, "overdue": 2,
+  "yesterday_date": "2026-12-27",
+  "yesterday_publish": [
+    { "blog": "japari", "yesterday": 2, "goal": "3", "last_date": "12/27", "gap_days": 0, "week_count": 20 }
   ]
 }
 ```
 
-- `items`는 **열린 항목만** (화면에는 최대 4건까지 한 줄 컴팩트 행으로 표시).
-  - `id`: 번호(number 또는 string).
-  - `title`: **2~3단어 초약어만**. 상세 설명·담당자(`owners`)·다음 단계(`next_step`) 필드는 쓰지 않습니다.
-  - `status`: 2글자 이내 짧은 배지 권장(`검수`, `확인`, `진행`, `대기`, `완료` 등 —
-    `대기/요청/진행/검수/확인`은 주황, `완료/종결/pass`는 초록으로 표시).
-- `done_ids` (선택): 완료된 항목의 **번호만** 배열로. 화면 하단에 `DONE #1 #2 … done`처럼
-  아주 작은 번호 칩 한 줄로 표시합니다(제목·설명 없음). 없으면 줄을 숨깁니다.
+- 공개 화면에는 `total` / `done` / `open` / `overdue` 숫자만 표시합니다.
+- 항목 목록, 제목, 담당, 기한, 완료 번호 목록은 공개 JSON에 넣지 않습니다.
+- `open > 0`이면 목록이 없어도 `열린 항목 N건`으로 표시하고, `open = 0`일 때만
+  `열린 항목 없음`으로 표시합니다. 데이터가 없으면 미수집으로 표시합니다.
+- `yesterday_date` (선택, 37번): 전일 발행 기준일 `YYYY-MM-DD` (KST 어제).
+- `yesterday_publish` (선택, 37번): DEV·LIV 패널 하단 `YESTERDAY PUBLISH`
+  6개 블로그 전일 발행 미니 요약 (3×2 그리드). `today_publish`와 같은 형태에서
+  건수 필드만 `yesterday`입니다.
+  - `blog`(키), `yesterday`(전일 발행 수, number 또는 `null`=미수집),
+    `goal`(하루 목표, 문자열), `last_date`(전일 기준 최근 발행일 `M/D`),
+    `gap_days`(전일 기준 연속 공백 일수), `week_count`(전일로 끝나는 최근 7일 발행 수).
+  - `gap_days >= 3`이면 주황(`3d`), `>= 4`이면 빨강(`4d`) 배지로 강조합니다.
+  - 순서는 배열 순서 그대로 렌더링합니다. 필드가 없으면 `No publish data`로
+    표시하고 오래된 값을 실데이터처럼 보여주지 않습니다.
+  - 생성은 cal-sync가 6개 블로그 Tistory RSS를 집계합니다 (원문 제목 제외,
+    블로그 키와 숫자만). RSS 제공 범위 밖의 과거 글은 셀 수 없어 발행량이
+    많은 블로그는 전일 건수가 과소 집계될 수 있습니다.
+  - 블로그 1곳 RSS 실패 시 같은 `yesterday_date`의 기존 항목을 보존하고,
+    기존 항목도 없으면 숫자 필드를 `null`로 둡니다. 전체 sync는 실패하지 않습니다.
 
-## minami_board — 미나미 검수현황판 (내용 비노출)
+## minami_board — 미나미 검수현황판 숫자 요약
 
 ```json
 {
-  "updated_at": "2026-12-28T08:35:00+09:00",
-  "pending": 15, "today_completed": 2, "last_hour": 1,
-  "done_count": 2,
-  "queue_note": "4곳 대기 0",
-  "items": [
-    { "kind": "B", "id": 1, "status": "warn" },
-    { "kind": "B", "id": 2, "status": "on-going" },
-    { "kind": "C", "id": 13, "status": "on-going" }
-  ],
+  "updated_at": "2026-12-28T15:09:33+09:00",
+  "total": 18, "done": 8, "open": 10, "overdue": 5,
+  "kind_b": 11, "kind_c": 5, "kind_missing": 2,
   "publish_date": "2026-12-28",
   "today_publish": [
     { "blog": "japari", "today": 0, "goal": "3", "last_date": "12/27", "gap_days": 0, "week_count": 20 }
@@ -64,25 +70,24 @@
 }
 ```
 
-- `items`: 검수 항목 요약(화면에는 3열 컴팩트 타일, 최대 12건). **제목·수정 요청 문구·블로그명·주제 텍스트 등
-  상세 내용은 절대 넣지 않습니다.** 타일에는 아래 3개 필드만 표시됩니다.
-  - `kind`: `"B"`(블로그) 또는 `"C"`(커뮤니티). 화면 표기는 `B #1`, `C #13`.
-  - `id`: 항목 번호(number 또는 string). **정본에 있는 번호만 그대로 사용**하며 임의 번호를 만들지 않습니다.
-  - `status`: 정확히 **`"done"` / `"on-going"` / `"warn"`** 3종 중 하나.
-    - `done` → 초록 배지(`pill-green`), 초록 좌측 바
-    - `on-going` → 파랑 배지(`pill-blue`), 파랑 좌측 바
-    - `warn` → 빨강 배지(`pill-red`), 빨강 좌측 바
-    - 그 밖의 값이 들어오면 `on-going`으로 간주해 표시합니다.
-- `done_count` (선택): 오늘 완료된 검수 건수 요약(숫자). 상단 범례 `done {n}` 카운트에 반영됩니다
-  (`items` 안 `done` 타일 수와 비교해 큰 값을 사용).
-- 상단 범례는 `done / on-going / warn` 3종을 항상 표시합니다: `● done 2  ● on-going 6  ● warn 3`.
-- `queue_note` (선택): 통계 아래 한 줄 짧은 메모(예: `4곳 대기 0`). 길게 쓰지 않습니다.
+- 공개 화면에는 `total` / `done` / `open` / `overdue`와 kind 건수만 표시합니다.
+- `kind_b` / `kind_c`: 생산자 스냅샷에 B/C kind가 적재된 검수 항목 수입니다.
+- `kind_missing`: kind가 적재되지 않은 검수 항목 수입니다. 소비자는 없는 kind를
+  B 또는 C로 임의 생성하지 않고 `kind 미적재 N건`으로 표시합니다.
+  kind 원본 적재는 생산자 몫입니다.
+- 항목 목록, 제목, 상태 문구, 대기 메모는 공개 JSON에 넣지 않습니다.
 - `publish_date` (선택): 오늘 발행 기준일 `YYYY-MM-DD` (없으면 `updated_at`의 날짜 사용).
 - `today_publish`: 6개 블로그 오늘 발행 미니 요약 (3×2 그리드).
   - `blog`(키), `today`(오늘 발행 수, number), `goal`(하루 목표, 문자열 예 `"3"`·`"1"`),
     `last_date`(최근 발행일 `M/D`), `gap_days`(연속 공백 일수), `week_count`(최근 7일 발행 수).
   - `gap_days >= 3`이면 주황(`3d`), `>= 4`이면 빨강(`4d`) 배지로 강조합니다.
   - 순서는 배열 순서 그대로 렌더링합니다.
+
+## seed fallback
+
+화면은 오래된 seed fallback을 실데이터처럼 표시하지 않습니다.
+`status_dashboard.json`을 읽지 못하면 보드와 쿼터를 미수집 상태로 표시합니다.
+구형 JSON에 항목 목록·제목·완료 번호·대기 메모가 남아 있어도 화면 정규화 단계에서 버립니다.
 
 ## muse_quota — 뮤즈 주간 쿼터 (11인 고정 · 6열×2행)
 
@@ -135,5 +140,5 @@
 }
 ```
 
-이 경우 `muse_quota`만 원본에서 채우고 `liv_board`/`minami_board`는 내장 시드(또는 같은 파일에 함께 넣은 값)를 씁니다.
+이 경우 `muse_quota`만 원본에서 채우고 `liv_board`/`minami_board`는 미수집으로 표시합니다.
 원본에 없는 7명은 `미수집` 카드로 표시됩니다.
