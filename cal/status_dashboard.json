@@ -2,15 +2,23 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-29T11:05:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-29T10:58:14+09:00",
-    "total": 28,
+    "updated_at": "2026-12-29T11:19:16+09:00",
+    "total": 29,
     "done": 28,
-    "open": 0,
+    "open": 1,
     "overdue": 0,
-    "items": []
+    "items": [
+      {
+        "id": 29,
+        "title": "",
+        "status": "in_progress",
+        "overdue": false,
+        "need": "구현"
+      }
+    ]
   },
   "minami_board": {
-    "updated_at": "2026-12-29T10:58:14+09:00",
+    "updated_at": "2026-12-29T11:19:16+09:00",
     "total": 20,
     "done": 14,
     "open": 6,
