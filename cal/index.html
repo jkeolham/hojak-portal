@@ -363,8 +363,11 @@
   .q-amber .qc-badge { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
   .q-green .qc-badge { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
   .q-null .qc-badge { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
-  .qc-bar { height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
-  .qc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
+  .qc-bar { position: relative; height: clamp(4px, 0.45vh, 7px); border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; flex: 0 0 auto; }
+  .qc-bar i { position: relative; z-index: 1; display: block; height: 100%; border-radius: 999px; transition: width 0.6s ease; background: var(--green); }
+  /* 39번: 기간 경과 음영(빗금)과 기준선 */
+  .qc-pace-shade { position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.28) 0 2px, rgba(255,255,255,0.05) 2px 5px); }
+  .qc-pace-line { position: absolute; z-index: 3; top: 0; bottom: 0; width: 2px; margin-left: -1px; pointer-events: none; background: #fff; box-shadow: 0 0 3px rgba(255,255,255,0.9); }
   .q-red .qc-bar i { background: linear-gradient(90deg, #f87171, #ef4444); }
   .q-amber .qc-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .q-green .qc-bar i { background: linear-gradient(90deg, #4ade80, #22c55e); }
@@ -525,7 +528,7 @@
         <div class="quota-head">
           <div>
             <div class="board-kicker accent-violet">MUSE · WEEKLY USAGE</div>
-            <div class="board-title disp">MUSE WEEKLY QUOTA</div>
+            <div class="board-title disp">M QUOTA</div>
             <div class="board-sub">뮤즈 11명 · 주간 사용률</div>
           </div>
           <div class="board-meta" id="quotaMeta">--</div>
@@ -981,6 +984,16 @@
     return row;
   }
 
+  // 39번: 리셋 시각 기준 7일 기간 경과 비율. 리셋 경과·미수집이면 null(음영·기준선 숨김)
+  function quotaPacePct(resetMs, nowMs) {
+    if (resetMs === null || resetMs === undefined || !isFinite(resetMs)) return null;
+    if (resetMs <= nowMs) return null;
+    const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    const startMs = resetMs - WEEK_MS;
+    if (nowMs <= startMs) return 0;
+    return Math.max(0, Math.min(100, ((nowMs - startMs) / WEEK_MS) * 100));
+  }
+
   function renderQuota() {
     const q = (dashboard && dashboard.muse_quota) || {};
     const grid = document.getElementById('quotaGrid');
@@ -1071,6 +1084,12 @@
       const bar = document.createElement('div'); bar.className = 'qc-bar';
       const fill = document.createElement('i'); fill.style.width = (missing ? 0 : pct) + '%';
       bar.appendChild(fill);
+      const pacePct = quotaPacePct(resetMs, nowMs);
+      if (pacePct !== null) {
+        const shade = document.createElement('div'); shade.className = 'qc-pace-shade'; shade.style.width = pacePct + '%';
+        const line = document.createElement('div'); line.className = 'qc-pace-line'; line.style.left = pacePct + '%';
+        bar.appendChild(shade); bar.appendChild(line);
+      }
       mid.appendChild(midRow); mid.appendChild(bar);
 
       const info = document.createElement('div'); info.className = 'qc-info';
@@ -1083,7 +1102,7 @@
         const foot = document.createElement('div'); foot.className = 'qc-foot'; foot.textContent = '리셋 전 캡처';
         card.appendChild(foot);
       }
-      card.title = (m.name || id) + ' · 주간 ' + (missing ? '미수집' : pct + '%') + ' · 리셋 ' + (m.reset_at || '-') + ' · 갱신 ' + (m.updated_at || '-') + (preReset ? ' · 리셋 시각 경과(리셋 전 캡처)' : '');
+      card.title = (m.name || id) + ' · 주간 ' + (missing ? '미수집' : pct + '%') + (pacePct !== null ? ' · 기간 경과 ' + Math.round(pacePct) + '%' : '') + ' · 리셋 ' + (m.reset_at || '-') + ' · 갱신 ' + (m.updated_at || '-') + (preReset ? ' · 리셋 시각 경과(리셋 전 캡처)' : '');
       grid.appendChild(card);
     });
   }
