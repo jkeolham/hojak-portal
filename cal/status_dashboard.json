@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-30T23:50:04+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T23:47:44+09:00",
+    "updated_at": "2026-12-30T23:57:41+09:00",
     "total": 42,
     "done": 41,
     "open": 1,
@@ -16,29 +16,29 @@
         "need": "확인"
       }
     ],
-    "yesterday_date": "2026-12-29",
+    "yesterday_date": "2026-12-30",
     "yesterday_publish": [
       {
         "blog": "japari",
         "yesterday": 3,
         "goal": "3",
-        "last_date": "12/29",
+        "last_date": "12/30",
         "gap_days": 0,
-        "week_count": 7
+        "week_count": 10
       },
       {
         "blog": "donkyeol",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/29",
+        "last_date": "12/30",
         "gap_days": 0,
-        "week_count": 8
+        "week_count": 7
       },
       {
         "blog": "thefishing",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/29",
+        "last_date": "12/30",
         "gap_days": 0,
         "week_count": 4
       },
@@ -46,15 +46,15 @@
         "blog": "fixhomenote",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/29",
+        "last_date": "12/30",
         "gap_days": 0,
-        "week_count": 4
+        "week_count": 5
       },
       {
         "blog": "gearlog",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/29",
+        "last_date": "12/30",
         "gap_days": 0,
         "week_count": 3
       },
@@ -62,14 +62,14 @@
         "blog": "bomal",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/29",
+        "last_date": "12/30",
         "gap_days": 0,
         "week_count": 3
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T23:47:44+09:00",
+    "updated_at": "2026-12-30T23:57:41+09:00",
     "total": 25,
     "done": 22,
     "open": 3,
@@ -100,54 +100,54 @@
         "need": "확인"
       }
     ],
-    "publish_date": "2026-12-30",
+    "publish_date": "2026-12-31",
     "today_publish": [
       {
         "blog": "japari",
-        "today": 3,
+        "today": 0,
         "goal": "3",
         "last_date": "12/30",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 10
       },
       {
         "blog": "donkyeol",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/30",
-        "gap_days": 0,
-        "week_count": 7
+        "gap_days": 1,
+        "week_count": 6
       },
       {
         "blog": "thefishing",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/30",
-        "gap_days": 0,
-        "week_count": 4
+        "gap_days": 1,
+        "week_count": 3
       },
       {
         "blog": "fixhomenote",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/30",
-        "gap_days": 0,
-        "week_count": 5
+        "gap_days": 1,
+        "week_count": 3
       },
       {
         "blog": "gearlog",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/30",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 3
       },
       {
         "blog": "bomal",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "12/30",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 3
       }
     ]
