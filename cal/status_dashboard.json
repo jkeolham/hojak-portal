@@ -271,6 +271,16 @@
         "pending": 0,
         "updated_at": "2026-12-30 13:00 KST",
         "read_ok": true
+      },
+      {
+        "id": "karina",
+        "name": "KARINA",
+        "name_ko": "카리나",
+        "weekly_used_percent": null,
+        "reset_at": null,
+        "pending": null,
+        "updated_at": null,
+        "read_ok": false
       }
     ]
   }
