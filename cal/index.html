@@ -318,7 +318,7 @@
   .pub-week { font-size: clamp(7px, 0.54vw, 10px); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pub-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; }
 
-  /* ===== 오른쪽 아래: 뮤즈 주간 쿼터 (11명 · 6열×2행 컴팩트 그리드) ===== */
+  /* ===== 오른쪽 아래: 뮤즈 주간 쿼터 (12명 · 6열×2행 컴팩트 그리드) ===== */
   .quota-head {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
     padding-bottom: clamp(4px, 0.7vh, 9px); border-bottom: 1px solid var(--border-soft);
@@ -532,7 +532,7 @@
           <div>
             <div class="board-kicker accent-violet">MUSE · WEEKLY USAGE</div>
             <div class="board-title disp">M QUOTA</div>
-            <div class="board-sub">뮤즈 11명 · 주간 사용률</div>
+            <div class="board-sub">뮤즈 12명 · 주간 사용률</div>
           </div>
           <div class="board-meta" id="quotaMeta">--</div>
         </div>
@@ -564,7 +564,7 @@
   ]);
 
   // 뮤즈 멤버 11인 고정 표시 순서(6열×2행 그리드, 피클 팀원 제외)
-  const MUSE_ORDER = ['liv', 'jena', 'minami', 'seolhyun', 'yuri', 'yujin', 'yoona', 'hyori', 'sujeong', 'choa', 'taeyeon'];
+  const MUSE_ORDER = ['liv', 'jena', 'minami', 'seolhyun', 'yuri', 'yujin', 'yoona', 'hyori', 'sujeong', 'choa', 'taeyeon', 'karina'];
   const MUSE_DEFAULTS = {
     liv:      { name: 'LIV',      name_ko: '리브' },
     jena:     { name: 'JENA',     name_ko: '제나' },
@@ -576,7 +576,8 @@
     hyori:    { name: 'HYORI',    name_ko: '효리' },
     sujeong:  { name: 'SUJEONG',  name_ko: '수정' },
     choa:     { name: 'CHOA',     name_ko: '초아' },
-    taeyeon:  { name: 'TAEYEON',  name_ko: '태연' }
+    taeyeon:  { name: 'TAEYEON',  name_ko: '태연' },
+    karina:   { name: 'KARINA',   name_ko: '카리나' }
   };
 
   // fetch 실패 시 오래된 seed를 실데이터처럼 보여주지 않는다.
@@ -1002,7 +1003,7 @@
     const grid = document.getElementById('quotaGrid');
     grid.innerHTML = '';
 
-    // members: 배열 또는 { id: {...} } 객체 → 동적 수집 후 뮤즈 11인 고정 순서로 정렬
+    // members: 배열 또는 { id: {...} } 객체 → 동적 수집 후 뮤즈 12인 고정 순서로 정렬
     const map = {};
     const src = q.members || q.quota || {};
     if (Array.isArray(src)) {
@@ -1011,7 +1012,7 @@
       Object.keys(src).forEach(k => { const m = src[k]; if (m && typeof m === 'object') map[String(m.id || k).toLowerCase()] = m; });
     }
 
-    // 11인 고정 순서 + JSON에 없거나 null이면 미수집 플레이스홀더. 피클 팀원은 방어적 제외.
+    // 12인 고정 순서 + JSON에 없거나 null이면 미수집 플레이스홀더. 피클 팀원은 방어적 제외.
     const ordered = [];
     const seen = new Set();
     MUSE_ORDER.forEach(id => {

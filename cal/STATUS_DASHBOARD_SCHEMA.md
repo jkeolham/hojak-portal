@@ -21,7 +21,7 @@
 | `updated_at` | ISO 8601 (+09:00) | 이 파일을 만든 시각 |
 | `liv_board` | object | 리브 개발현황판 숫자 요약 + 전일 발행 미니 요약 |
 | `minami_board` | object | 미나미 검수현황판 숫자 요약 + 오늘 발행 미니 요약 |
-| `muse_quota` | object | 뮤즈 주간 쿼터 (11인 고정, 피클 팀원 제외) |
+| `muse_quota` | object | 뮤즈 주간 쿼터 (12인 고정, 피클 팀원 제외) |
 
 ## liv_board — 리브 개발현황판 숫자 요약
 
@@ -89,7 +89,7 @@
 `status_dashboard.json`을 읽지 못하면 보드와 쿼터를 미수집 상태로 표시합니다.
 구형 JSON에 항목 목록·제목·완료 번호·대기 메모가 남아 있어도 화면 정규화 단계에서 버립니다.
 
-## muse_quota — 뮤즈 주간 쿼터 (11인 고정 · 6열×2행)
+## muse_quota — 뮤즈 주간 쿼터 (12인 고정 · 6열×2행)
 
 ```json
 {
@@ -114,8 +114,9 @@
 ```
 
 - `members`는 배열 또는 `{ "liv": {...}, ... }` 객체 모두 허용.
-- **고정 표시 순서(11인)**: `liv`, `jena`, `minami`, `seolhyun`, `yuri`, `yujin`, `yoona`, `hyori`, `sujeong`,
-  `choa`, `taeyeon`. 화면은 이 순서대로 **6열×2행**(첫 행 6명 · 둘째 행 5명) 컴팩트 카드로 배치합니다.
+- **고정 표시 순서(12인)**: `liv`, `jena`, `minami`, `seolhyun`, `yuri`, `yujin`, `yoona`, `hyori`, `sujeong`,
+  `choa`, `taeyeon`, `karina`. 화면은 이 순서대로 **6열×2행**(첫 행 6명 · 둘째 행 6명) 컴팩트 카드로 배치합니다.
+  카리나는 N100 계정이 없어 one-team-imc 전용 이슈 댓글 수집기가 `karina.json`으로 취합합니다(42번).
   JSON에 빠진 멤버는 같은 이름·id로 `미수집` 카드를 자동으로 채우고, 목록에 없는 새 멤버 id는 뒤에 자동 추가됩니다.
 - **피클 팀원은 넣지 않습니다.** 화면에서도 `iu, woni, may, jarvis, jemi, euntab, igong, wangtab, tabtwo,
   hotab, chiltab, asam, hoeun, nomi` id는 방어적으로 제외합니다.
@@ -141,4 +142,4 @@
 ```
 
 이 경우 `muse_quota`만 원본에서 채우고 `liv_board`/`minami_board`는 미수집으로 표시합니다.
-원본에 없는 7명은 `미수집` 카드로 표시됩니다.
+원본에 없는 멤버는 `미수집` 카드로 표시됩니다.
