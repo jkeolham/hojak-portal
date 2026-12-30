@@ -111,51 +111,51 @@
     "today_publish": [
       {
         "blog": "japari",
-        "today": 0,
+        "today": 2,
         "goal": "3",
-        "last_date": "12/29",
-        "gap_days": 1,
+        "last_date": "12/30",
+        "gap_days": 0,
         "week_count": 10
       },
       {
         "blog": "donkyeol",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/29",
-        "gap_days": 1,
-        "week_count": 6
+        "last_date": "12/30",
+        "gap_days": 0,
+        "week_count": 7
       },
       {
         "blog": "thefishing",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/29",
-        "gap_days": 1,
-        "week_count": 3
-      },
-      {
-        "blog": "fixhomenote",
-        "today": 0,
-        "goal": "1",
-        "last_date": "12/29",
-        "gap_days": 1,
+        "last_date": "12/30",
+        "gap_days": 0,
         "week_count": 4
       },
       {
-        "blog": "gearlog",
-        "today": 0,
+        "blog": "fixhomenote",
+        "today": 1,
         "goal": "1",
-        "last_date": "12/29",
-        "gap_days": 1,
-        "week_count": 2
+        "last_date": "12/30",
+        "gap_days": 0,
+        "week_count": 5
+      },
+      {
+        "blog": "gearlog",
+        "today": 1,
+        "goal": "1",
+        "last_date": "12/30",
+        "gap_days": 0,
+        "week_count": 3
       },
       {
         "blog": "bomal",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/29",
-        "gap_days": 1,
-        "week_count": 2
+        "last_date": "12/30",
+        "gap_days": 0,
+        "week_count": 3
       }
     ]
   },
