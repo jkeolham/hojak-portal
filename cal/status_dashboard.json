@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-30T19:20:05+09:00",
+  "updated_at": "2026-12-30T19:35:05+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T19:17:40+09:00",
+    "updated_at": "2026-12-30T19:27:40+09:00",
     "total": 42,
     "done": 40,
     "open": 2,
@@ -31,7 +31,7 @@
         "goal": "3",
         "last_date": "12/29",
         "gap_days": 0,
-        "week_count": 8
+        "week_count": 7
       },
       {
         "blog": "donkyeol",
@@ -76,7 +76,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T19:17:40+09:00",
+    "updated_at": "2026-12-30T19:27:40+09:00",
     "total": 25,
     "done": 22,
     "open": 3,
@@ -111,7 +111,7 @@
     "today_publish": [
       {
         "blog": "japari",
-        "today": 2,
+        "today": 3,
         "goal": "3",
         "last_date": "12/30",
         "gap_days": 0,
@@ -160,7 +160,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-30T19:20:05+09:00",
+    "updated_at": "2026-12-30T19:35:05+09:00",
     "members": [
       {
         "id": "liv",
@@ -278,7 +278,7 @@
         "name_ko": "카리나",
         "weekly_used_percent": null,
         "reset_at": null,
-        "pending": null,
+        "pending": 0,
         "updated_at": null,
         "read_ok": false
       }
