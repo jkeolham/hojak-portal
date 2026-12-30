@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-30T20:35:01+09:00",
+  "updated_at": "2026-12-30T21:05:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-30T20:47:43+09:00",
+    "updated_at": "2026-12-30T20:57:39+09:00",
     "total": 42,
     "done": 40,
     "open": 2,
@@ -76,7 +76,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-30T20:47:43+09:00",
+    "updated_at": "2026-12-30T20:57:39+09:00",
     "total": 25,
     "done": 22,
     "open": 3,
@@ -160,16 +160,16 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-30T20:35:01+09:00",
+    "updated_at": "2026-12-30T21:05:01+09:00",
     "members": [
       {
         "id": "liv",
         "name": "LIV",
         "name_ko": "리브",
-        "weekly_used_percent": 50,
+        "weekly_used_percent": 52,
         "reset_at": "2027-01-04 06:42 KST",
         "pending": 17,
-        "updated_at": "2026-12-30 12:56 KST",
+        "updated_at": "2026-12-30 20:56 KST",
         "read_ok": true
       },
       {
@@ -179,17 +179,17 @@
         "weekly_used_percent": 20,
         "reset_at": "2027-01-04 06:51 KST",
         "pending": 2,
-        "updated_at": "2026-12-30 12:59 KST",
+        "updated_at": "2026-12-30 20:57 KST",
         "read_ok": true
       },
       {
         "id": "minami",
         "name": "MINAMI",
         "name_ko": "미나미",
-        "weekly_used_percent": 19,
+        "weekly_used_percent": 20,
         "reset_at": "2027-01-04 07:30 KST",
         "pending": 5,
-        "updated_at": "2026-12-30 12:56 KST",
+        "updated_at": "2026-12-30 20:58 KST",
         "read_ok": true
       },
       {
@@ -199,7 +199,7 @@
         "weekly_used_percent": 36,
         "reset_at": "2027-01-03 15:24 KST",
         "pending": 1,
-        "updated_at": "2026-12-30 12:58 KST",
+        "updated_at": "2026-12-30 20:58 KST",
         "read_ok": true
       },
       {
@@ -209,18 +209,18 @@
         "weekly_used_percent": 25,
         "reset_at": "2026-12-31 19:12 KST",
         "pending": 0,
-        "updated_at": "2026-12-30 12:55 KST",
+        "updated_at": "2026-12-30 20:57 KST",
         "read_ok": true
       },
       {
         "id": "yujin",
         "name": "YUJIN",
         "name_ko": "유진",
-        "weekly_used_percent": 24,
-        "reset_at": "2026-12-31T21:04:00+09:00",
+        "weekly_used_percent": null,
+        "reset_at": null,
         "pending": 1,
-        "updated_at": "2026-12-30T12:56:00+09:00",
-        "read_ok": true
+        "updated_at": null,
+        "read_ok": false
       },
       {
         "id": "yoona",
@@ -229,17 +229,17 @@
         "weekly_used_percent": 34,
         "reset_at": "2026-12-31 18:42 KST",
         "pending": 1,
-        "updated_at": "2026-12-30 13:00 KST",
+        "updated_at": "2026-12-30 20:56 KST",
         "read_ok": true
       },
       {
         "id": "hyori",
         "name": "HYORI",
         "name_ko": "효리",
-        "weekly_used_percent": 25,
+        "weekly_used_percent": 26,
         "reset_at": "2026-12-31 19:00 KST",
         "pending": 0,
-        "updated_at": "2026-12-30 12:58 KST",
+        "updated_at": "2026-12-30 20:56 KST",
         "read_ok": true
       },
       {
@@ -249,7 +249,7 @@
         "weekly_used_percent": 28,
         "reset_at": "2026-12-31 18:53 KST",
         "pending": 0,
-        "updated_at": "2026-12-30 12:55 KST",
+        "updated_at": "2026-12-30 20:56 KST",
         "read_ok": true
       },
       {
@@ -259,7 +259,7 @@
         "weekly_used_percent": 26,
         "reset_at": "2026-12-31 21:58 KST",
         "pending": 0,
-        "updated_at": "2026-12-30 13:00 KST",
+        "updated_at": "2026-12-30 20:57 KST",
         "read_ok": true
       },
       {
@@ -269,7 +269,7 @@
         "weekly_used_percent": 17,
         "reset_at": "2026-12-31 18:49 KST",
         "pending": 0,
-        "updated_at": "2026-12-30 13:00 KST",
+        "updated_at": "2026-12-30 20:57 KST",
         "read_ok": true
       },
       {
