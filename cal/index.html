@@ -368,8 +368,8 @@
   /* 39번: 기간 경과 음영(빗금)과 기준선 */
   .qc-pace-shade { position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.28) 0 2px, rgba(255,255,255,0.05) 2px 5px); }
   .qc-pace-line { position: absolute; z-index: 3; top: 0; bottom: 0; width: 2px; margin-left: -1px; pointer-events: none; background: #fff; box-shadow: 0 0 3px rgba(255,255,255,0.9); }
-  /* 40번: 게이지 아래 기간진행률 (흰색 글씨) */
-  .qc-pace-label { flex: 0 0 auto; color: #fff; font-size: clamp(7.5px, 0.58vw, 11px); font-weight: 800; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* 41번: 게이지 아래 기간진행률 숫자%만 (흰색, 40번보다 2단계 확대) */
+  .qc-pace-label { flex: 0 0 auto; color: #fff; font-size: clamp(9.5px, 0.74vw, 14px); font-weight: 800; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .q-red .qc-bar i { background: linear-gradient(90deg, #f87171, #ef4444); }
   .q-amber .qc-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .q-green .qc-bar i { background: linear-gradient(90deg, #4ade80, #22c55e); }
@@ -407,7 +407,7 @@
     .qc-pct { font-size: 17px; }
     .qc-badge { font-size: 6.8px; padding: 0 4px; }
     .qc-bar { height: 4px; }
-    .qc-pace-label { font-size: 7.2px; line-height: 1.18; }
+    .qc-pace-label { font-size: 9.2px; line-height: 1.18; }
     .qc-info { gap: 0; }
     .qc-row { font-size: 7.2px; line-height: 1.18; }
     .qc-foot { font-size: 6.2px; }
@@ -1094,7 +1094,7 @@
         bar.appendChild(shade); bar.appendChild(line);
       }
       const paceLabel = document.createElement('div'); paceLabel.className = 'qc-pace-label';
-      paceLabel.textContent = pacePct !== null ? '기간진행률 ' + Math.round(pacePct) + '%' : '기간진행률 —';
+      paceLabel.textContent = pacePct !== null ? Math.round(pacePct) + '%' : '—';
       mid.appendChild(midRow); mid.appendChild(bar); mid.appendChild(paceLabel);
 
       const info = document.createElement('div'); info.className = 'qc-info';
