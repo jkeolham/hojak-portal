@@ -2,10 +2,10 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-31T07:05:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T06:57:36+09:00",
-    "total": 43,
+    "updated_at": "2026-12-31T07:17:35+09:00",
+    "total": 46,
     "done": 41,
-    "open": 2,
+    "open": 5,
     "overdue": 0,
     "items": [
       {
@@ -21,6 +21,27 @@
         "status": "review_waiting",
         "overdue": false,
         "need": "검증"
+      },
+      {
+        "id": 44,
+        "title": "",
+        "status": "in_progress",
+        "overdue": false,
+        "need": "구현"
+      },
+      {
+        "id": 45,
+        "title": "",
+        "status": "in_progress",
+        "overdue": false,
+        "need": "구현"
+      },
+      {
+        "id": 46,
+        "title": "",
+        "status": "in_progress",
+        "overdue": false,
+        "need": "구현"
       }
     ],
     "yesterday_date": "2026-12-30",
@@ -76,7 +97,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T07:02:08+09:00",
+    "updated_at": "2026-12-31T07:17:35+09:00",
     "total": 33,
     "done": 26,
     "open": 7,
@@ -123,14 +144,14 @@
       {
         "id": 32,
         "title": "",
-        "status": "대기",
+        "status": "제출",
         "overdue": false,
         "need": "확인"
       },
       {
         "id": 33,
         "title": "",
-        "status": "대기",
+        "status": "착수 확인",
         "overdue": false,
         "need": "확인"
       }
@@ -311,5 +332,17 @@
         "read_ok": true
       }
     ]
+  },
+  "writing_rule_research": {
+    "owner": "검수팀 / minami",
+    "schedule": "매일 04:30 KST, 23곳 표본",
+    "proposals_total": 5,
+    "accepted_total": 0,
+    "latest_file": "writing_rules_research_20261224.md",
+    "latest_url": null,
+    "last_run_date": "2026-12-24",
+    "gap_days": 7,
+    "status": "delayed",
+    "warning": "⚠️ D+7 지연"
   }
 }
