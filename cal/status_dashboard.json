@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-31T08:35:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T08:27:50+09:00",
+    "updated_at": "2026-12-31T08:47:40+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T08:27:50+09:00",
+    "updated_at": "2026-12-31T08:47:40+09:00",
     "total": 34,
     "done": 26,
     "open": 8,
@@ -144,7 +144,7 @@
       {
         "id": 33,
         "title": "",
-        "status": "착수 확인",
+        "status": "제출",
         "overdue": false,
         "need": "확인"
       },
