@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-31T09:35:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T09:27:41+09:00",
+    "updated_at": "2026-12-31T09:47:35+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -45,7 +45,7 @@
         "goal": "3",
         "last_date": "12/30",
         "gap_days": 0,
-        "week_count": 10
+        "week_count": 9
       },
       {
         "blog": "donkyeol",
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T09:27:41+09:00",
+    "updated_at": "2026-12-31T09:47:35+09:00",
     "total": 35,
     "done": 26,
     "open": 9,
@@ -167,19 +167,19 @@
     "today_publish": [
       {
         "blog": "japari",
-        "today": 0,
+        "today": 1,
         "goal": "3",
-        "last_date": "12/30",
-        "gap_days": 1,
+        "last_date": "12/31",
+        "gap_days": 0,
         "week_count": 10
       },
       {
         "blog": "donkyeol",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/30",
-        "gap_days": 1,
-        "week_count": 6
+        "last_date": "12/31",
+        "gap_days": 0,
+        "week_count": 7
       },
       {
         "blog": "thefishing",
