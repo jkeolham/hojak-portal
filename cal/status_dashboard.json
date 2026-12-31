@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T04:50:05+09:00",
+  "updated_at": "2027-01-01T05:20:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T04:58:07+09:00",
+    "updated_at": "2027-01-01T05:17:39+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T04:58:07+09:00",
+    "updated_at": "2027-01-01T05:17:39+09:00",
     "total": 44,
     "done": 36,
     "open": 8,
@@ -151,7 +151,7 @@
       {
         "id": 44,
         "title": "",
-        "status": "수정 요청",
+        "status": "재검수",
         "overdue": false,
         "need": "확인"
       }
@@ -209,7 +209,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T04:50:05+09:00",
+    "updated_at": "2027-01-01T05:20:01+09:00",
     "members": [
       {
         "id": "liv",
