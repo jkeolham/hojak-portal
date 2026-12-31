@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-31T12:30:01+09:00",
+  "updated_at": "2026-12-31T12:50:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T12:27:44+09:00",
+    "updated_at": "2026-12-31T12:47:46+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T12:27:44+09:00",
+    "updated_at": "2026-12-31T12:47:46+09:00",
     "total": 35,
     "done": 26,
     "open": 9,
@@ -130,7 +130,7 @@
       {
         "id": 31,
         "title": "",
-        "status": "착수 확인",
+        "status": "제출",
         "overdue": false,
         "need": "확인"
       },
@@ -216,7 +216,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-31T12:30:01+09:00",
+    "updated_at": "2026-12-31T12:50:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -224,7 +224,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 53,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 18,
+        "pending": 17,
         "updated_at": "2026-12-31 05:27 KST",
         "read_ok": true
       },
