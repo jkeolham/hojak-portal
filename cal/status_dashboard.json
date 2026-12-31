@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2026-12-31T15:20:02+09:00",
+  "updated_at": "2026-12-31T15:50:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T15:27:41+09:00",
+    "updated_at": "2026-12-31T15:47:40+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -90,12 +90,12 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T15:27:41+09:00",
-    "total": 35,
-    "done": 28,
+    "updated_at": "2026-12-31T15:47:40+09:00",
+    "total": 38,
+    "done": 31,
     "open": 7,
     "overdue": 0,
-    "kind_b": 26,
+    "kind_b": 29,
     "kind_c": 7,
     "kind_missing": 2,
     "items": [
@@ -169,11 +169,11 @@
       },
       {
         "blog": "thefishing",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/30",
-        "gap_days": 1,
-        "week_count": 3
+        "last_date": "12/31",
+        "gap_days": 0,
+        "week_count": 4
       },
       {
         "blog": "fixhomenote",
@@ -202,7 +202,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2026-12-31T15:20:02+09:00",
+    "updated_at": "2026-12-31T15:50:02+09:00",
     "members": [
       {
         "id": "liv",
@@ -210,7 +210,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 54,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 17,
+        "pending": 16,
         "updated_at": "2026-12-31 12:56 KST",
         "read_ok": true
       },
