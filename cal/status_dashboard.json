@@ -1,11 +1,11 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T08:20:01+09:00",
+  "updated_at": "2027-01-01T08:50:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T08:27:51+09:00",
-    "total": 49,
+    "updated_at": "2027-01-01T08:47:43+09:00",
+    "total": 50,
     "done": 44,
-    "open": 5,
+    "open": 6,
     "overdue": 0,
     "items": [
       {
@@ -42,6 +42,13 @@
         "status": "in_progress",
         "overdue": false,
         "need": "구현"
+      },
+      {
+        "id": 50,
+        "title": "",
+        "status": "waiting",
+        "overdue": false,
+        "need": "확인"
       }
     ],
     "yesterday_date": "2026-12-31",
@@ -97,10 +104,10 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T08:27:51+09:00",
+    "updated_at": "2027-01-01T08:47:43+09:00",
     "total": 45,
-    "done": 36,
-    "open": 9,
+    "done": 37,
+    "open": 8,
     "overdue": 3,
     "kind_b": 34,
     "kind_c": 9,
@@ -161,13 +168,6 @@
         "status": "재검수",
         "overdue": false,
         "need": "확인"
-      },
-      {
-        "id": 45,
-        "title": "",
-        "status": "수정 요청",
-        "overdue": false,
-        "need": "확인"
       }
     ],
     "publish_date": "2027-01-01",
@@ -223,7 +223,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T08:20:01+09:00",
+    "updated_at": "2027-01-01T08:50:01+09:00",
     "members": [
       {
         "id": "liv",
