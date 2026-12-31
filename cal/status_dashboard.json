@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-01T04:20:02+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T04:17:40+09:00",
+    "updated_at": "2027-01-01T04:27:42+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T04:17:40+09:00",
+    "updated_at": "2027-01-01T04:27:42+09:00",
     "total": 43,
     "done": 36,
     "open": 7,
@@ -331,11 +331,10 @@
     "schedule": "매일 04:30 KST, 23곳 표본",
     "proposals_total": 5,
     "accepted_total": 0,
-    "latest_file": "writing_rules_research_20261224.md",
+    "latest_file": "writing_rules_research_20270101.md",
     "latest_url": null,
-    "last_run_date": "2026-12-24",
-    "gap_days": 8,
-    "status": "delayed",
-    "warning": "⚠️ D+8 지연"
+    "last_run_date": "2027-01-01",
+    "gap_days": 0,
+    "status": "ok"
   }
 }
