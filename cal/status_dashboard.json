@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-31T16:20:02+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T16:17:47+09:00",
+    "updated_at": "2026-12-31T16:27:46+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T16:17:47+09:00",
+    "updated_at": "2026-12-31T16:27:46+09:00",
     "total": 38,
     "done": 31,
     "open": 7,
@@ -177,11 +177,11 @@
       },
       {
         "blog": "fixhomenote",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/30",
-        "gap_days": 1,
-        "week_count": 3
+        "last_date": "12/31",
+        "gap_days": 0,
+        "week_count": 4
       },
       {
         "blog": "gearlog",
