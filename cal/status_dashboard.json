@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2026-12-31T14:20:01+09:00",
   "liv_board": {
-    "updated_at": "2026-12-31T14:17:39+09:00",
+    "updated_at": "2026-12-31T14:27:46+09:00",
     "total": 46,
     "done": 42,
     "open": 4,
@@ -45,7 +45,7 @@
         "goal": "3",
         "last_date": "12/30",
         "gap_days": 0,
-        "week_count": 9
+        "week_count": 8
       },
       {
         "blog": "donkyeol",
@@ -90,7 +90,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2026-12-31T14:17:39+09:00",
+    "updated_at": "2026-12-31T14:27:46+09:00",
     "total": 35,
     "done": 26,
     "open": 9,
@@ -167,7 +167,7 @@
     "today_publish": [
       {
         "blog": "japari",
-        "today": 1,
+        "today": 2,
         "goal": "3",
         "last_date": "12/31",
         "gap_days": 0,
