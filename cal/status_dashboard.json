@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-02T02:35:01+09:00",
+  "updated_at": "2027-01-02T03:05:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T02:47:42+09:00",
+    "updated_at": "2027-01-02T02:57:37+09:00",
     "total": 56,
     "done": 54,
     "open": 2,
@@ -76,12 +76,12 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T02:47:42+09:00",
-    "total": 57,
-    "done": 49,
+    "updated_at": "2027-01-02T03:04:18+09:00",
+    "total": 59,
+    "done": 51,
     "open": 8,
     "overdue": 0,
-    "kind_b": 46,
+    "kind_b": 48,
     "kind_c": 9,
     "kind_missing": 2,
     "items": [
@@ -195,7 +195,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-02T02:35:01+09:00",
+    "updated_at": "2027-01-02T03:05:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -223,7 +223,7 @@
         "name_ko": "미나미",
         "weekly_used_percent": 22,
         "reset_at": "2027-01-04 07:30 KST",
-        "pending": 4,
+        "pending": 3,
         "updated_at": "2027-01-01 20:59 KST",
         "read_ok": true
       },
@@ -263,7 +263,7 @@
         "name_ko": "윤아",
         "weekly_used_percent": 0,
         "reset_at": "2027-01-07 20:56 KST",
-        "pending": 1,
+        "pending": 0,
         "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
