@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T20:35:01+09:00",
+  "updated_at": "2027-01-01T21:05:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T20:47:34+09:00",
+    "updated_at": "2027-01-01T20:57:36+09:00",
     "total": 56,
     "done": 54,
     "open": 2,
@@ -76,7 +76,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T20:47:34+09:00",
+    "updated_at": "2027-01-01T20:57:36+09:00",
     "total": 48,
     "done": 43,
     "open": 5,
@@ -174,26 +174,26 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T20:35:01+09:00",
+    "updated_at": "2027-01-01T21:05:01+09:00",
     "members": [
       {
         "id": "liv",
         "name": "LIV",
         "name_ko": "리브",
-        "weekly_used_percent": 62,
+        "weekly_used_percent": 65,
         "reset_at": "2027-01-04 06:42 KST",
         "pending": 6,
-        "updated_at": "2027-01-01 12:55 KST",
+        "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
       {
         "id": "jena",
         "name": "JENA",
         "name_ko": "제나",
-        "weekly_used_percent": 24,
+        "weekly_used_percent": 25,
         "reset_at": "2027-01-04 06:51 KST",
         "pending": 2,
-        "updated_at": "2027-01-01 12:59 KST",
+        "updated_at": "2027-01-01 20:57 KST",
         "read_ok": true
       },
       {
@@ -203,17 +203,17 @@
         "weekly_used_percent": 22,
         "reset_at": "2027-01-04 07:30 KST",
         "pending": 4,
-        "updated_at": "2027-01-01 12:57 KST",
+        "updated_at": "2027-01-01 20:59 KST",
         "read_ok": true
       },
       {
         "id": "seolhyun",
         "name": "SEOLHYUN",
         "name_ko": "설현",
-        "weekly_used_percent": 40,
+        "weekly_used_percent": 41,
         "reset_at": "2027-01-03 15:24 KST",
         "pending": 2,
-        "updated_at": "2027-01-01 12:58 KST",
+        "updated_at": "2027-01-01 20:58 KST",
         "read_ok": true
       },
       {
@@ -223,17 +223,17 @@
         "weekly_used_percent": 1,
         "reset_at": "2027-01-07 20:21 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 12:55 KST",
+        "updated_at": "2027-01-01 20:57 KST",
         "read_ok": true
       },
       {
         "id": "yujin",
         "name": "YUJIN",
         "name_ko": "유진",
-        "weekly_used_percent": 6,
+        "weekly_used_percent": 9,
         "reset_at": "2027-01-07 21:07 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 12:56 KST",
+        "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
       {
@@ -243,27 +243,27 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-07 20:56 KST",
         "pending": 1,
-        "updated_at": "2027-01-01 12:59 KST",
+        "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
       {
         "id": "hyori",
         "name": "HYORI",
         "name_ko": "효리",
-        "weekly_used_percent": 2,
+        "weekly_used_percent": 3,
         "reset_at": "2027-01-07 19:51 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 12:58 KST",
+        "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
       {
         "id": "sujeong",
         "name": "SUJEONG",
         "name_ko": "수정",
-        "weekly_used_percent": 0,
+        "weekly_used_percent": 1,
         "reset_at": "2027-01-07 20:56 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 12:55 KST",
+        "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
       {
@@ -273,7 +273,7 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-08 00:24 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 13:00 KST",
+        "updated_at": "2027-01-01 20:57 KST",
         "read_ok": true
       },
       {
@@ -283,7 +283,7 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-07 20:00 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 12:59 KST",
+        "updated_at": "2027-01-01 20:57 KST",
         "read_ok": true
       },
       {
