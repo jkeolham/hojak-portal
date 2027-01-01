@@ -1,6 +1,6 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T17:05:03+09:00",
+  "updated_at": "2027-01-01T17:35:01+09:00",
   "liv_board": {
     "updated_at": "2027-01-01T17:18:33+09:00",
     "total": 56,
@@ -181,7 +181,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T17:05:03+09:00",
+    "updated_at": "2027-01-01T17:35:01+09:00",
     "members": [
       {
         "id": "liv",
