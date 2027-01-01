@@ -2,10 +2,10 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-01T17:05:03+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T16:57:45+09:00",
+    "updated_at": "2027-01-01T17:18:33+09:00",
     "total": 56,
-    "done": 53,
-    "open": 3,
+    "done": 54,
+    "open": 2,
     "overdue": 0,
     "items": [
       {
@@ -17,13 +17,6 @@
       },
       {
         "id": 51,
-        "title": "",
-        "status": "review_waiting",
-        "overdue": false,
-        "need": "검증"
-      },
-      {
-        "id": 53,
         "title": "",
         "status": "review_waiting",
         "overdue": false,
@@ -83,12 +76,12 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T16:57:45+09:00",
-    "total": 47,
-    "done": 39,
-    "open": 8,
-    "overdue": 4,
-    "kind_b": 36,
+    "updated_at": "2027-01-01T17:18:33+09:00",
+    "total": 48,
+    "done": 42,
+    "open": 6,
+    "overdue": 1,
+    "kind_b": 37,
     "kind_c": 9,
     "kind_missing": 2,
     "items": [
@@ -104,27 +97,6 @@
         "title": "",
         "status": "수정 요청",
         "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 31,
-        "title": "",
-        "status": "제출",
-        "overdue": true,
-        "need": "확인"
-      },
-      {
-        "id": 32,
-        "title": "",
-        "status": "제출",
-        "overdue": true,
-        "need": "확인"
-      },
-      {
-        "id": 33,
-        "title": "",
-        "status": "제출",
-        "overdue": true,
         "need": "확인"
       },
       {
@@ -146,6 +118,13 @@
         "title": "",
         "status": "재검수",
         "overdue": true,
+        "need": "확인"
+      },
+      {
+        "id": 48,
+        "title": "",
+        "status": "검수 중",
+        "overdue": false,
         "need": "확인"
       }
     ],
