@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-02T07:35:01+09:00",
+  "updated_at": "2027-01-02T08:05:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T07:47:45+09:00",
+    "updated_at": "2027-01-02T07:57:59+09:00",
     "total": 57,
     "done": 54,
     "open": 3,
@@ -83,7 +83,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T07:47:45+09:00",
+    "updated_at": "2027-01-02T07:57:59+09:00",
     "total": 59,
     "done": 51,
     "open": 8,
@@ -202,7 +202,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-02T07:35:01+09:00",
+    "updated_at": "2027-01-02T08:05:01+09:00",
     "members": [
       {
         "id": "liv",
