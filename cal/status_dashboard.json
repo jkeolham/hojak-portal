@@ -1,11 +1,11 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T11:50:01+09:00",
+  "updated_at": "2027-01-01T12:20:02+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T11:57:44+09:00",
-    "total": 52,
-    "done": 46,
-    "open": 6,
+    "updated_at": "2027-01-01T12:17:39+09:00",
+    "total": 55,
+    "done": 47,
+    "open": 8,
     "overdue": 0,
     "items": [
       {
@@ -44,7 +44,21 @@
         "need": "검증"
       },
       {
-        "id": 52,
+        "id": 53,
+        "title": "",
+        "status": "review_waiting",
+        "overdue": false,
+        "need": "검증"
+      },
+      {
+        "id": 54,
+        "title": "",
+        "status": "review_waiting",
+        "overdue": false,
+        "need": "검증"
+      },
+      {
+        "id": 55,
         "title": "",
         "status": "in_progress",
         "overdue": false,
@@ -104,7 +118,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T11:57:44+09:00",
+    "updated_at": "2027-01-01T12:17:39+09:00",
     "total": 47,
     "done": 39,
     "open": 8,
@@ -223,7 +237,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T11:50:01+09:00",
+    "updated_at": "2027-01-01T12:20:02+09:00",
     "members": [
       {
         "id": "liv",
@@ -231,7 +245,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 57,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 12,
+        "pending": 10,
         "updated_at": "2027-01-01 05:27 KST",
         "read_ok": true
       },
@@ -251,7 +265,7 @@
         "name_ko": "미나미",
         "weekly_used_percent": 21,
         "reset_at": "2027-01-04 07:30 KST",
-        "pending": 5,
+        "pending": 4,
         "updated_at": "2027-01-01 05:27 KST",
         "read_ok": true
       },
@@ -261,7 +275,7 @@
         "name_ko": "설현",
         "weekly_used_percent": 38,
         "reset_at": "2027-01-03 15:24 KST",
-        "pending": 1,
+        "pending": 2,
         "updated_at": "2027-01-01 05:26 KST",
         "read_ok": true
       },
