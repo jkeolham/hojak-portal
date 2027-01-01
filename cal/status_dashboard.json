@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T13:05:01+09:00",
+  "updated_at": "2027-01-01T13:35:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T13:17:38+09:00",
+    "updated_at": "2027-01-01T13:27:46+09:00",
     "total": 55,
     "done": 47,
     "open": 8,
@@ -118,7 +118,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T13:17:38+09:00",
+    "updated_at": "2027-01-01T13:27:46+09:00",
     "total": 47,
     "done": 39,
     "open": 8,
@@ -237,7 +237,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T13:05:01+09:00",
+    "updated_at": "2027-01-01T13:35:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -295,7 +295,7 @@
         "name_ko": "유진",
         "weekly_used_percent": 6,
         "reset_at": "2027-01-07 21:07 KST",
-        "pending": 1,
+        "pending": 0,
         "updated_at": "2027-01-01 12:56 KST",
         "read_ok": true
       },
