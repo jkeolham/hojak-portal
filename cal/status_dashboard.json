@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T12:35:01+09:00",
+  "updated_at": "2027-01-01T13:05:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T12:47:49+09:00",
+    "updated_at": "2027-01-01T12:57:51+09:00",
     "total": 55,
     "done": 47,
     "open": 8,
@@ -118,7 +118,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T12:47:49+09:00",
+    "updated_at": "2027-01-01T12:57:51+09:00",
     "total": 47,
     "done": 39,
     "open": 8,
@@ -237,66 +237,66 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T12:35:01+09:00",
+    "updated_at": "2027-01-01T13:05:01+09:00",
     "members": [
       {
         "id": "liv",
         "name": "LIV",
         "name_ko": "리브",
-        "weekly_used_percent": 57,
+        "weekly_used_percent": 62,
         "reset_at": "2027-01-04 06:42 KST",
         "pending": 10,
-        "updated_at": "2027-01-01 05:27 KST",
+        "updated_at": "2027-01-01 12:55 KST",
         "read_ok": true
       },
       {
         "id": "jena",
         "name": "JENA",
         "name_ko": "제나",
-        "weekly_used_percent": 23,
+        "weekly_used_percent": 24,
         "reset_at": "2027-01-04 06:51 KST",
         "pending": 2,
-        "updated_at": "2027-01-01 05:27 KST",
+        "updated_at": "2027-01-01 12:59 KST",
         "read_ok": true
       },
       {
         "id": "minami",
         "name": "MINAMI",
         "name_ko": "미나미",
-        "weekly_used_percent": 21,
+        "weekly_used_percent": 22,
         "reset_at": "2027-01-04 07:30 KST",
         "pending": 4,
-        "updated_at": "2027-01-01 05:27 KST",
+        "updated_at": "2027-01-01 12:57 KST",
         "read_ok": true
       },
       {
         "id": "seolhyun",
         "name": "SEOLHYUN",
         "name_ko": "설현",
-        "weekly_used_percent": 38,
+        "weekly_used_percent": 40,
         "reset_at": "2027-01-03 15:24 KST",
         "pending": 2,
-        "updated_at": "2027-01-01 05:26 KST",
+        "updated_at": "2027-01-01 12:58 KST",
         "read_ok": true
       },
       {
         "id": "yuri",
         "name": "YURI",
         "name_ko": "유리",
-        "weekly_used_percent": 0,
+        "weekly_used_percent": 1,
         "reset_at": "2027-01-07 20:21 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 05:26 KST",
+        "updated_at": "2027-01-01 12:55 KST",
         "read_ok": true
       },
       {
         "id": "yujin",
         "name": "YUJIN",
         "name_ko": "유진",
-        "weekly_used_percent": 3,
+        "weekly_used_percent": 6,
         "reset_at": "2027-01-07 21:07 KST",
         "pending": 1,
-        "updated_at": "2027-01-01 05:27 KST",
+        "updated_at": "2027-01-01 12:56 KST",
         "read_ok": true
       },
       {
@@ -306,17 +306,17 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-07 20:56 KST",
         "pending": 1,
-        "updated_at": "2027-01-01 05:29 KST",
+        "updated_at": "2027-01-01 12:59 KST",
         "read_ok": true
       },
       {
         "id": "hyori",
         "name": "HYORI",
         "name_ko": "효리",
-        "weekly_used_percent": 0,
+        "weekly_used_percent": 2,
         "reset_at": "2027-01-07 19:51 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 05:25 KST",
+        "updated_at": "2027-01-01 12:58 KST",
         "read_ok": true
       },
       {
@@ -326,7 +326,7 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-07 20:56 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 05:25 KST",
+        "updated_at": "2027-01-01 12:55 KST",
         "read_ok": true
       },
       {
@@ -336,7 +336,7 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-08 00:24 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 05:25 KST",
+        "updated_at": "2027-01-01 13:00 KST",
         "read_ok": true
       },
       {
@@ -346,7 +346,7 @@
         "weekly_used_percent": 0,
         "reset_at": "2027-01-07 20:00 KST",
         "pending": 0,
-        "updated_at": "2027-01-01 05:29 KST",
+        "updated_at": "2027-01-01 12:59 KST",
         "read_ok": true
       },
       {
