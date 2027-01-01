@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T17:35:01+09:00",
+  "updated_at": "2027-01-01T18:05:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T17:40:30+09:00",
+    "updated_at": "2027-01-01T18:00:12+09:00",
     "total": 56,
     "done": 54,
     "open": 2,
@@ -76,11 +76,11 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T17:40:30+09:00",
+    "updated_at": "2027-01-01T18:00:12+09:00",
     "total": 48,
-    "done": 42,
-    "open": 6,
-    "overdue": 1,
+    "done": 43,
+    "open": 5,
+    "overdue": 0,
     "kind_b": 37,
     "kind_c": 9,
     "kind_missing": 2,
@@ -111,13 +111,6 @@
         "title": "",
         "status": "검수 중",
         "overdue": false,
-        "need": "확인"
-      },
-      {
-        "id": 44,
-        "title": "",
-        "status": "재검수",
-        "overdue": true,
         "need": "확인"
       },
       {
@@ -181,7 +174,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T17:35:01+09:00",
+    "updated_at": "2027-01-01T18:05:01+09:00",
     "members": [
       {
         "id": "liv",
