@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T23:05:01+09:00",
+  "updated_at": "2027-01-01T23:35:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T23:18:03+09:00",
+    "updated_at": "2027-01-01T23:27:43+09:00",
     "total": 56,
     "done": 54,
     "open": 2,
@@ -76,7 +76,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T23:18:03+09:00",
+    "updated_at": "2027-01-01T23:27:43+09:00",
     "total": 48,
     "done": 43,
     "open": 5,
@@ -141,40 +141,40 @@
       },
       {
         "blog": "thefishing",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/31",
-        "gap_days": 1,
-        "week_count": 4
+        "last_date": "01/01",
+        "gap_days": 0,
+        "week_count": 5
       },
       {
         "blog": "fixhomenote",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/31",
-        "gap_days": 1,
-        "week_count": 4
+        "last_date": "01/01",
+        "gap_days": 0,
+        "week_count": 5
       },
       {
         "blog": "gearlog",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/31",
-        "gap_days": 1,
-        "week_count": 4
+        "last_date": "01/01",
+        "gap_days": 0,
+        "week_count": 5
       },
       {
         "blog": "bomal",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "12/31",
-        "gap_days": 1,
-        "week_count": 4
+        "last_date": "01/01",
+        "gap_days": 0,
+        "week_count": 5
       }
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T23:05:01+09:00",
+    "updated_at": "2027-01-01T23:35:01+09:00",
     "members": [
       {
         "id": "liv",
