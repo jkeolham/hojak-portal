@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T09:20:01+09:00",
+  "updated_at": "2027-01-01T09:50:02+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T09:27:40+09:00",
+    "updated_at": "2027-01-01T09:47:39+09:00",
     "total": 50,
     "done": 44,
     "open": 6,
@@ -59,7 +59,7 @@
         "goal": "3",
         "last_date": "12/31",
         "gap_days": 0,
-        "week_count": 10
+        "week_count": 9
       },
       {
         "blog": "donkyeol",
@@ -104,12 +104,12 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T09:27:40+09:00",
-    "total": 45,
+    "updated_at": "2027-01-01T09:47:39+09:00",
+    "total": 47,
     "done": 37,
-    "open": 8,
+    "open": 10,
     "overdue": 3,
-    "kind_b": 34,
+    "kind_b": 36,
     "kind_c": 9,
     "kind_missing": 2,
     "items": [
@@ -168,16 +168,30 @@
         "status": "재검수",
         "overdue": false,
         "need": "확인"
+      },
+      {
+        "id": 46,
+        "title": "",
+        "status": "대기",
+        "overdue": false,
+        "need": "확인"
+      },
+      {
+        "id": 47,
+        "title": "",
+        "status": "수정 요청",
+        "overdue": false,
+        "need": "확인"
       }
     ],
     "publish_date": "2027-01-01",
     "today_publish": [
       {
         "blog": "japari",
-        "today": 0,
+        "today": 1,
         "goal": "3",
-        "last_date": "12/31",
-        "gap_days": 1,
+        "last_date": "01/01",
+        "gap_days": 0,
         "week_count": 10
       },
       {
@@ -223,7 +237,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T09:20:01+09:00",
+    "updated_at": "2027-01-01T09:50:02+09:00",
     "members": [
       {
         "id": "liv",
