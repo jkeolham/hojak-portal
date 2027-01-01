@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-01T23:35:01+09:00",
+  "updated_at": "2027-01-02T00:05:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T23:47:26+09:00",
+    "updated_at": "2027-01-01T23:57:40+09:00",
     "total": 56,
     "done": 54,
     "open": 2,
@@ -23,21 +23,21 @@
         "need": "검증"
       }
     ],
-    "yesterday_date": "2026-12-31",
+    "yesterday_date": "2027-01-01",
     "yesterday_publish": [
       {
         "blog": "japari",
-        "yesterday": 4,
+        "yesterday": 3,
         "goal": "3",
-        "last_date": "12/31",
+        "last_date": "1/1",
         "gap_days": 0,
-        "week_count": 7
+        "week_count": 10
       },
       {
         "blog": "donkyeol",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/31",
+        "last_date": "1/1",
         "gap_days": 0,
         "week_count": 7
       },
@@ -45,38 +45,38 @@
         "blog": "thefishing",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/31",
+        "last_date": "1/1",
         "gap_days": 0,
-        "week_count": 4
+        "week_count": 5
       },
       {
         "blog": "fixhomenote",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/31",
+        "last_date": "1/1",
         "gap_days": 0,
-        "week_count": 4
+        "week_count": 5
       },
       {
         "blog": "gearlog",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/31",
+        "last_date": "1/1",
         "gap_days": 0,
-        "week_count": 4
+        "week_count": 5
       },
       {
         "blog": "bomal",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "12/31",
+        "last_date": "1/1",
         "gap_days": 0,
-        "week_count": 4
+        "week_count": 5
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T23:47:26+09:00",
+    "updated_at": "2027-01-01T23:57:40+09:00",
     "total": 51,
     "done": 45,
     "open": 6,
@@ -128,60 +128,60 @@
         "need": "확인"
       }
     ],
-    "publish_date": "2027-01-01",
+    "publish_date": "2027-01-02",
     "today_publish": [
       {
         "blog": "japari",
-        "today": 3,
+        "today": 0,
         "goal": "3",
         "last_date": "01/01",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 10
       },
       {
         "blog": "donkyeol",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/01",
-        "gap_days": 0,
-        "week_count": 7
+        "gap_days": 1,
+        "week_count": 6
       },
       {
         "blog": "thefishing",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/01",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 5
       },
       {
         "blog": "fixhomenote",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/01",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 5
       },
       {
         "blog": "gearlog",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/01",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 5
       },
       {
         "blog": "bomal",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/01",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 5
       }
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-01T23:35:01+09:00",
+    "updated_at": "2027-01-02T00:05:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -189,7 +189,7 @@
         "name_ko": "리브",
         "weekly_used_percent": 65,
         "reset_at": "2027-01-04 06:42 KST",
-        "pending": 6,
+        "pending": 4,
         "updated_at": "2027-01-01 20:56 KST",
         "read_ok": true
       },
@@ -313,7 +313,7 @@
     "latest_file": "writing_rules_research_20270101.md",
     "latest_url": null,
     "last_run_date": "2027-01-01",
-    "gap_days": 0,
+    "gap_days": 1,
     "status": "ok"
   }
 }
