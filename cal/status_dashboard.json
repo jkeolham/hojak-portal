@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-01T08:50:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-01T08:47:43+09:00",
+    "updated_at": "2027-01-01T08:57:56+09:00",
     "total": 50,
     "done": 44,
     "open": 6,
@@ -104,7 +104,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-01T08:47:43+09:00",
+    "updated_at": "2027-01-01T08:57:56+09:00",
     "total": 45,
     "done": 37,
     "open": 8,
