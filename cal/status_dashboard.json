@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-02T06:05:01+09:00",
+  "updated_at": "2027-01-02T06:35:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T06:18:11+09:00",
+    "updated_at": "2027-01-02T06:27:36+09:00",
     "total": 57,
     "done": 54,
     "open": 3,
@@ -83,7 +83,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T06:18:11+09:00",
+    "updated_at": "2027-01-02T06:27:36+09:00",
     "total": 59,
     "done": 51,
     "open": 8,
@@ -202,7 +202,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-02T06:05:01+09:00",
+    "updated_at": "2027-01-02T06:35:01+09:00",
     "members": [
       {
         "id": "liv",
@@ -318,10 +318,10 @@
         "id": "karina",
         "name": "KARINA",
         "name_ko": "카리나",
-        "weekly_used_percent": 41,
+        "weekly_used_percent": 77,
         "reset_at": "2027-01-03 08:22 KST",
         "pending": 0,
-        "updated_at": "2026-12-30 21:02 KST",
+        "updated_at": "2027-01-02 05:30 KST",
         "read_ok": true
       }
     ]
