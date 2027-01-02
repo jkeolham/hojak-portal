@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<title>피클 초대 링크 복사</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --field: #f7f9fb;
+    --line: #dfe5ec;
+    --line-strong: #c8d2de;
+    --text: #111a24;
+    --muted: #5b6979;
+    --code-bg: #f1f4f8;
+    --code-line: #d9e1ea;
+    --accent: #1c7c54;
+    --accent-ink: #ffffff;
+    --accent-soft: #e2f2e9;
+    --ring: rgba(28, 124, 84, .22);
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 30px rgba(16, 24, 40, .07);
+    --done-bg: #111a24;
+    --done-ink: #ffffff;
+    --toast-bg: #111a24;
+    --toast-ink: #ffffff;
+    --error: #c03a3a;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1016;
+      --card: #141b23;
+      --field: #10161d;
+      --line: #27313d;
+      --line-strong: #374553;
+      --text: #e9eff6;
+      --muted: #94a4b6;
+      --code-bg: #0d131a;
+      --code-line: #263140;
+      --accent: #4cc98a;
+      --accent-ink: #05160d;
+      --accent-soft: rgba(76, 201, 138, .14);
+      --ring: rgba(76, 201, 138, .24);
+      --shadow: 0 1px 0 rgba(255, 255, 255, .02), 0 14px 34px rgba(0, 0, 0, .42);
+      --done-bg: #e9eff6;
+      --done-ink: #0b1016;
+      --toast-bg: #e9eff6;
+      --toast-ink: #0b1016;
+      --error: #ff8d8d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 22px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+  .hero { padding: 6px 2px 18px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 15.5px;
+    letter-spacing: -.01em;
+  }
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 800;
+    flex: 0 0 auto;
+  }
+  .hint {
+    margin: -4px 0 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .hint strong { color: var(--accent); }
+
+  /* slot cards */
+  .slot {
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    background: var(--field);
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .slot + .slot { margin-top: 12px; }
+  .slot.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--ring);
+    background: var(--card);
+  }
+  .slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .slot-title { font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+  .role {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: 1px;
+  }
+  .slot-state {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .slot:not(.active) .slot-state { visibility: hidden; }
+
+  /* code blocks */
+  .code {
+    margin: 10px 0 0;
+    padding: 12px 13px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-line);
+    border-radius: 11px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    user-select: all;
+    -webkit-user-select: all;
+    cursor: text;
+    tab-size: 2;
+  }
+  .slot .code { font-size: 13.5px; }
+
+  /* buttons */
+  .actions { display: flex; gap: 10px; margin-top: 12px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .08s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); flex: 1 1 auto; }
+  .btn-primary.done { background: var(--done-bg); color: var(--done-ink); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line-strong);
+    flex: 0 0 88px;
+    padding: 0 12px;
+  }
+  .btn-ghost:active { background: var(--field); }
+
+  /* alternate selector */
+  .alternate {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--field);
+    border: 1px solid var(--line);
+  }
+  .alt-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .alt-title { font-weight: 800; font-size: 14.5px; }
+  .alt-current { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .alt-current strong { color: var(--accent); }
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 13px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-line);
+  }
+  .seg button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .seg button span { font-size: 11px; font-weight: 600; opacity: .8; }
+  .seg button.on {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  }
+  .seg button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 4px 0;
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .check input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex: 0 0 auto;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .check-text small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+
+  /* situation templates */
+  .tpl {
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    background: var(--field);
+  }
+  .tpl + .tpl { margin-top: 12px; }
+  .tpl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tpl-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+  .tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag.subtle { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); }
+
+  /* edit form */
+  .edit summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .edit summary::-webkit-details-marker { display: none; }
+  .sum-main { display: flex; flex-direction: column; gap: 2px; }
+  .sum-title { font-size: 15px; font-weight: 800; }
+  .sum-sub { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .chev { margin-left: auto; color: var(--muted); font-size: 13px; transition: transform .18s ease; }
+  details[open] .chev { transform: rotate(180deg); }
+  .edit-body { padding-top: 4px; }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 11px;
+    background: var(--code-bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13.5px;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .edit-body .btn-ghost { flex: 0 0 auto; }
+  .edit-msg {
+    min-height: 20px;
+    margin: 10px 2px 0;
+    font-size: 12.5px;
+    color: var(--accent);
+  }
+  .edit-msg.error { color: var(--error); }
+
+  .foot {
+    margin: 6px 4px 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--toast-bg);
+    color: var(--toast-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    opacity: 0;
+    transform: translate(-50%, 14px);
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">PICKLE INVITE</p>
+    <h1>피클 초대 링크 복사</h1>
+    <p class="lead">버튼 한 번으로 초대 링크와 상황별 문구를 바로 복사할 수 있어요.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="secLinks">
+    <h2 id="secLinks"><span class="num">1</span>초대 링크 바로 복사</h2>
+
+    <div class="slot active" data-slot="main">
+      <div class="slot-head">
+        <div class="slot-title">아이유 <span class="role">메인</span></div>
+        <span class="slot-state">선택됨</span>
+      </div>
+      <pre class="code">https://pickle.com/i/28682SKDSPZS</pre>
+      <div class="actions">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="slot" data-slot="main" data-idle="복사" aria-label="아이유 초대 링크 복사"><span class="btn-label">복사</span></button>
+        <a class="btn btn-ghost open-link" href="https://pickle.com/i/28682SKDSPZS" target="_blank" rel="noopener noreferrer" aria-label="아이유 초대 링크 열기">열기</a>
+      </div>
+    </div>
+
+    <div class="slot" data-slot="sub">
+      <div class="slot-head">
+        <div class="slot-title">메이 <span class="role">서브</span></div>
+        <span class="slot-state">선택됨</span>
+      </div>
+      <pre class="code">https://pickle.com/i/P4CN32C83XR8</pre>
+      <div class="actions">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="slot" data-slot="sub" data-idle="복사" aria-label="메이 초대 링크 복사"><span class="btn-label">복사</span></button>
+        <a class="btn btn-ghost open-link" href="https://pickle.com/i/P4CN32C83XR8" target="_blank" rel="noopener noreferrer" aria-label="메이 초대 링크 열기">열기</a>
+      </div>
+    </div>
+
+    <div class="alternate">
+      <div class="alt-head">
+        <span class="alt-title">교대 추천</span>
+        <span class="alt-current">지금 선택: <strong id="activeName">아이유</strong></span>
+      </div>
+      <div class="seg" role="group" aria-label="복사할 슬롯 선택">
+        <button type="button" data-slot="main" class="on" aria-pressed="true">아이유 <span>메인</span></button>
+        <button type="button" data-slot="sub" aria-pressed="false">메이 <span>서브</span></button>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="autoSwitch" checked>
+        <span class="check-text">다음 차례로 자동 전환<small>복사에 성공하면 선택이 다른 슬롯으로 넘어가요.</small></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="secTpl">
+    <h2 id="secTpl"><span class="num">2</span>상황별 문구 복사</h2>
+    <p class="hint">지금 선택된 <strong id="tplSlotName">아이유</strong> 링크가 문구 안에 자동으로 들어가요.</p>
+
+    <article class="tpl">
+      <div class="tpl-head">
+        <h3>이벤트방 · 앱테크방 공유용</h3>
+        <span class="tag">링크 포함</span>
+      </div>
+      <pre class="code" id="tplEvent">[피클 AI] 초대 링크 공유합니다!
+일정·메일 정리나 검색·예약까지 맡길 수 있는 AI 비서 앱이에요.
+아래 링크로 가입 완료하시면 저와 가입하신 분 양쪽 다 '전체 초기화 티켓'을 받습니다.
+필요하신 분 편하게 쓰세요!
+
+https://pickle.com/i/28682SKDSPZS</pre>
+      <div class="actions">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="tpl" data-target="tplEvent" data-idle="복사" aria-label="이벤트방 공유용 문구 복사"><span class="btn-label">복사</span></button>
+      </div>
+    </article>
+
+    <article class="tpl">
+      <div class="tpl-head">
+        <h3>오픈채팅 질문 답글용</h3>
+        <span class="tag">링크 포함</span>
+      </div>
+      <pre class="code" id="tplReply">저도 피클 쓰고 있어요! 가입할 때 초대 링크로 시작하면 서로 전체 초기화 티켓 받아요. 필요하시면 이거 쓰세요 😊
+https://pickle.com/i/28682SKDSPZS</pre>
+      <div class="actions">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="tpl" data-target="tplReply" data-idle="복사" aria-label="오픈채팅 답글용 문구 복사"><span class="btn-label">복사</span></button>
+      </div>
+    </article>
+
+    <article class="tpl">
+      <div class="tpl-head">
+        <h3>조심스러운 방 · 1:1 안내형</h3>
+        <span class="tag subtle">링크 없음</span>
+      </div>
+      <pre class="code" id="tplGentle">피클 초대 링크 필요하시면 말씀 주세요! 서로 초기화 티켓 받는 링크라 원하실 때 편하게 보내드릴게요.</pre>
+      <div class="actions">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="tpl" data-target="tplGentle" data-no-advance data-idle="복사" aria-label="1대1 안내형 문구 복사"><span class="btn-label">복사</span></button>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel edit">
+    <details>
+      <summary>
+        <span class="sum-main">
+          <span class="sum-title">링크 직접 수정</span>
+          <span class="sum-sub">초대 링크가 바뀌면 여기서 바꿔 저장하세요</span>
+        </span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="edit-body">
+        <label class="field">아이유 (메인) 초대 링크
+          <input id="inMain" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://pickle.com/i/...">
+        </label>
+        <label class="field">메이 (서브) 초대 링크
+          <input id="inSub" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://pickle.com/i/...">
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="saveLinks">저장</button>
+          <button type="button" class="btn btn-ghost" id="resetLinks">기본값 복원</button>
+        </div>
+        <p class="edit-msg" id="editMsg" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">잔여 횟수·유효 여부는 각 앱 초대 화면에서 확인해 주세요.</footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULTS = {
+    main: 'https://pickle.com/i/28682SKDSPZS',
+    sub: 'https://pickle.com/i/P4CN32C83XR8'
+  };
+  var NAMES = { main: '아이유', sub: '메이' };
+  var KEYS = {
+    links: 'pickle-invite:links:v1',
+    active: 'pickle-invite:active:v1',
+    auto: 'pickle-invite:auto:v1'
+  };
+  var TPL_EVENT = [
+    '[피클 AI] 초대 링크 공유합니다!',
+    '일정·메일 정리나 검색·예약까지 맡길 수 있는 AI 비서 앱이에요.',
+    "아래 링크로 가입 완료하시면 저와 가입하신 분 양쪽 다 '전체 초기화 티켓'을 받습니다.",
+    '필요하신 분 편하게 쓰세요!',
+    '',
+    '{URL}'
+  ].join('\n');
+  var TPL_REPLY = [
+    '저도 피클 쓰고 있어요! 가입할 때 초대 링크로 시작하면 서로 전체 초기화 티켓 받아요. 필요하시면 이거 쓰세요 😊',
+    '{URL}'
+  ].join('\n');
+  var TPL_GENTLE = '피클 초대 링크 필요하시면 말씀 주세요! 서로 초기화 티켓 받는 링크라 원하실 때 편하게 보내드릴게요.';
+
+  var state = {
+    links: { main: DEFAULTS.main, sub: DEFAULTS.sub },
+    active: 'main',
+    auto: true
+  };
+
+  function storageGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+  }
+  function storageDel(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function cleanUrl(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return null;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s;
+    try {
+      var u = new URL(s);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      if (!u.hostname) return null;
+      return u.href;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function loadState() {
+    var rawLinks = storageGet(KEYS.links);
+    if (rawLinks) {
+      try {
+        var parsed = JSON.parse(rawLinks);
+        if (parsed && typeof parsed === 'object') {
+          var m = cleanUrl(parsed.main);
+          var s = cleanUrl(parsed.sub);
+          if (m) state.links.main = m;
+          if (s) state.links.sub = s;
+        }
+      } catch (e) {}
+    }
+    var active = storageGet(KEYS.active);
+    if (active === 'main' || active === 'sub') state.active = active;
+    var auto = storageGet(KEYS.auto);
+    if (auto === '0') state.auto = false;
+    else if (auto === '1') state.auto = true;
+  }
+
+  var els = {
+    slots: Array.prototype.slice.call(document.querySelectorAll('.slot')),
+    segBtns: Array.prototype.slice.call(document.querySelectorAll('.seg button')),
+    autoSwitch: document.getElementById('autoSwitch'),
+    activeName: document.getElementById('activeName'),
+    tplSlotName: document.getElementById('tplSlotName'),
+    tplEvent: document.getElementById('tplEvent'),
+    tplReply: document.getElementById('tplReply'),
+    tplGentle: document.getElementById('tplGentle'),
+    inMain: document.getElementById('inMain'),
+    inSub: document.getElementById('inSub'),
+    saveLinks: document.getElementById('saveLinks'),
+    resetLinks: document.getElementById('resetLinks'),
+    editMsg: document.getElementById('editMsg'),
+    toast: document.getElementById('toast')
+  };
+
+  function render() {
+    els.slots.forEach(function (card) {
+      var slot = card.getAttribute('data-slot');
+      var on = state.active === slot;
+      card.classList.toggle('active', on);
+      var stateEl = card.querySelector('.slot-state');
+      if (stateEl) stateEl.textContent = '선택됨';
+      var codeEl = card.querySelector('.code');
+      if (codeEl) codeEl.textContent = state.links[slot];
+      var openEl = card.querySelector('.open-link');
+      if (openEl) openEl.setAttribute('href', state.links[slot]);
+    });
+    els.segBtns.forEach(function (btn) {
+      var on = state.active === btn.getAttribute('data-slot');
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    els.activeName.textContent = NAMES[state.active];
+    els.tplSlotName.textContent = NAMES[state.active];
+    var url = state.links[state.active];
+    els.tplEvent.textContent = TPL_EVENT.replace('{URL}', url);
+    els.tplReply.textContent = TPL_REPLY.replace('{URL}', url);
+    els.tplGentle.textContent = TPL_GENTLE;
+    els.autoSwitch.checked = state.auto;
+  }
+
+  var toastTimer = null;
+  function showToast(message) {
+    els.toast.textContent = message;
+    els.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.classList.remove('show');
+      toastTimer = null;
+    }, 2200);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        var ok = false;
+        try {
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        resolve(!!ok);
+      }
+      var clip = navigator.clipboard;
+      if (clip && typeof clip.writeText === 'function') {
+        var p = null;
+        try { p = clip.writeText(text); } catch (e) { p = null; }
+        if (p && typeof p.then === 'function') {
+          p.then(function () { resolve(true); }, fallback);
+        } else {
+          fallback();
+        }
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  function flashDone(btn) {
+    var label = btn.querySelector('.btn-label');
+    if (!label) return;
+    var idle = btn.getAttribute('data-idle') || '복사';
+    if (btn._timer) clearTimeout(btn._timer);
+    btn.classList.add('done');
+    label.textContent = '복사 완료!';
+    btn._timer = setTimeout(function () {
+      btn.classList.remove('done');
+      label.textContent = idle;
+      btn._timer = null;
+    }, 1600);
+  }
+
+  function flashFail() {
+    showToast('복사가 안 되면 코드블록을 길게 눌러 직접 복사해 주세요.');
+  }
+
+  function handleCopyClick(btn) {
+    var kind = btn.getAttribute('data-copy');
+    var copiedSlot = null;
+    var text = '';
+    if (kind === 'slot') {
+      copiedSlot = btn.getAttribute('data-slot');
+      if (!state.links[copiedSlot]) return;
+      text = state.links[copiedSlot];
+    } else if (kind === 'tpl') {
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if (!target) return;
+      text = target.textContent;
+      if (!btn.hasAttribute('data-no-advance')) copiedSlot = state.active;
+    } else {
+      return;
+    }
+    copyText(text).then(function (ok) {
+      if (!ok) { flashFail(); return; }
+      flashDone(btn);
+      var message = '복사 완료!';
+      if (state.auto && copiedSlot) {
+        var next = copiedSlot === 'main' ? 'sub' : 'main';
+        if (next !== state.active) {
+          state.active = next;
+          storageSet(KEYS.active, state.active);
+          render();
+          message = '복사 완료! 다음 차례: ' + NAMES[state.active];
+        }
+      }
+      showToast(message);
+      try { btn.focus({ preventScroll: true }); } catch (e) {}
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (btn) {
+    btn.addEventListener('click', function () { handleCopyClick(btn); });
+  });
+
+  els.slots.forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && (t.closest('button') || t.closest('a'))) return;
+      var slot = card.getAttribute('data-slot');
+      if (state.active !== slot) {
+        state.active = slot;
+        storageSet(KEYS.active, slot);
+        render();
+      }
+    });
+  });
+
+  els.segBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var slot = btn.getAttribute('data-slot');
+      if (state.active !== slot) {
+        state.active = slot;
+        storageSet(KEYS.active, slot);
+        render();
+      }
+    });
+  });
+
+  els.autoSwitch.addEventListener('change', function () {
+    state.auto = !!els.autoSwitch.checked;
+    storageSet(KEYS.auto, state.auto ? '1' : '0');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('pre.code'), function (pre) {
+    pre.addEventListener('click', function () {
+      try {
+        var sel = window.getSelection && window.getSelection();
+        if (!sel) return;
+        var range = document.createRange();
+        range.selectNodeContents(pre);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    });
+  });
+
+  function fillInputs() {
+    els.inMain.value = state.links.main;
+    els.inSub.value = state.links.sub;
+  }
+  function setEditMsg(text, isError) {
+    els.editMsg.textContent = text;
+    els.editMsg.classList.toggle('error', !!isError);
+  }
+
+  els.saveLinks.addEventListener('click', function () {
+    var m = cleanUrl(els.inMain.value);
+    if (!m) {
+      setEditMsg('아이유 (메인) 링크가 올바른 주소가 아니에요. https:// 로 시작하는지 확인해 주세요.', true);
+      els.inMain.focus();
+      return;
+    }
+    var s = cleanUrl(els.inSub.value);
+    if (!s) {
+      setEditMsg('메이 (서브) 링크가 올바른 주소가 아니에요. https:// 로 시작하는지 확인해 주세요.', true);
+      els.inSub.focus();
+      return;
+    }
+    state.links.main = m;
+    state.links.sub = s;
+    storageSet(KEYS.links, JSON.stringify(state.links));
+    fillInputs();
+    render();
+    setEditMsg('저장했어요. 위 코드블록에 바로 반영됐어요.', false);
+  });
+
+  els.resetLinks.addEventListener('click', function () {
+    state.links.main = DEFAULTS.main;
+    state.links.sub = DEFAULTS.sub;
+    storageDel(KEYS.links);
+    fillInputs();
+    render();
+    setEditMsg('기본값으로 되돌렸어요.', false);
+  });
+
+  loadState();
+  fillInputs();
+  render();
+})();
+</script>
+</body>
+</html>
