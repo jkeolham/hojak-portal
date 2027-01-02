@@ -2,11 +2,11 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-02T23:50:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T23:47:30+09:00",
+    "updated_at": "2027-01-02T23:57:36+09:00",
     "total": 68,
     "done": 55,
     "open": 13,
-    "overdue": 3,
+    "overdue": 4,
     "items": [
       {
         "id": 31,
@@ -96,31 +96,31 @@
         "id": 68,
         "title": "",
         "status": "in_progress",
-        "overdue": false,
+        "overdue": true,
         "need": "구현"
       }
     ],
-    "yesterday_date": "2027-01-01",
+    "yesterday_date": "2027-01-02",
     "yesterday_publish": [
       {
         "blog": "japari",
         "yesterday": 3,
         "goal": "3",
-        "last_date": "1/1",
+        "last_date": "1/2",
         "gap_days": 0,
-        "week_count": 7
+        "week_count": 10
       },
       {
         "blog": "donkyeol",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "1/1",
+        "last_date": "1/2",
         "gap_days": 0,
         "week_count": 7
       },
       {
         "blog": "thefishing",
-        "yesterday": 1,
+        "yesterday": 0,
         "goal": "1",
         "last_date": "1/1",
         "gap_days": 0,
@@ -130,30 +130,30 @@
         "blog": "fixhomenote",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "1/1",
+        "last_date": "1/2",
         "gap_days": 0,
-        "week_count": 5
+        "week_count": 6
       },
       {
         "blog": "gearlog",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "1/1",
+        "last_date": "1/2",
         "gap_days": 0,
-        "week_count": 5
+        "week_count": 6
       },
       {
         "blog": "bomal",
         "yesterday": 1,
         "goal": "1",
-        "last_date": "1/1",
+        "last_date": "1/2",
         "gap_days": 0,
-        "week_count": 5
+        "week_count": 6
       }
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T23:47:30+09:00",
+    "updated_at": "2027-01-02T23:57:36+09:00",
     "total": 60,
     "done": 53,
     "open": 7,
@@ -212,54 +212,54 @@
         "need": "확인"
       }
     ],
-    "publish_date": "2027-01-02",
+    "publish_date": "2027-01-03",
     "today_publish": [
       {
         "blog": "japari",
-        "today": 3,
+        "today": 0,
         "goal": "3",
         "last_date": "01/02",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 10
       },
       {
         "blog": "donkyeol",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/02",
-        "gap_days": 0,
-        "week_count": 7
+        "gap_days": 1,
+        "week_count": 6
       },
       {
         "blog": "thefishing",
         "today": 0,
         "goal": "1",
         "last_date": "01/01",
-        "gap_days": 1,
+        "gap_days": 2,
         "week_count": 5
       },
       {
         "blog": "fixhomenote",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/02",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 6
       },
       {
         "blog": "gearlog",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/02",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 6
       },
       {
         "blog": "bomal",
-        "today": 1,
+        "today": 0,
         "goal": "1",
         "last_date": "01/02",
-        "gap_days": 0,
+        "gap_days": 1,
         "week_count": 6
       }
     ]
@@ -397,7 +397,8 @@
     "latest_file": "writing_rules_research_20270101.md",
     "latest_url": null,
     "last_run_date": "2027-01-01",
-    "gap_days": 1,
-    "status": "ok"
+    "gap_days": 2,
+    "status": "delayed",
+    "warning": "⚠️ D+2 지연"
   }
 }
