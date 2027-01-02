@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-02T09:35:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T09:27:36+09:00",
+    "updated_at": "2027-01-02T09:47:33+09:00",
     "total": 57,
     "done": 54,
     "open": 3,
@@ -38,7 +38,7 @@
         "goal": "3",
         "last_date": "1/1",
         "gap_days": 0,
-        "week_count": 10
+        "week_count": 9
       },
       {
         "blog": "donkyeol",
@@ -83,10 +83,10 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T09:33:48+09:00",
+    "updated_at": "2027-01-02T09:47:33+09:00",
     "total": 60,
-    "done": 51,
-    "open": 9,
+    "done": 52,
+    "open": 8,
     "overdue": 1,
     "kind_b": 48,
     "kind_c": 10,
@@ -147,23 +147,16 @@
         "status": "수정 요청",
         "overdue": false,
         "need": "확인"
-      },
-      {
-        "id": 60,
-        "title": "",
-        "status": "재검수",
-        "overdue": false,
-        "need": "확인"
       }
     ],
     "publish_date": "2027-01-02",
     "today_publish": [
       {
         "blog": "japari",
-        "today": 0,
+        "today": 1,
         "goal": "3",
-        "last_date": "01/01",
-        "gap_days": 1,
+        "last_date": "01/02",
+        "gap_days": 0,
         "week_count": 10
       },
       {
