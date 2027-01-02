@@ -2,11 +2,11 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-02T21:20:02+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T21:17:34+09:00",
-    "total": 65,
+    "updated_at": "2027-01-02T21:27:30+09:00",
+    "total": 66,
     "done": 54,
-    "open": 11,
-    "overdue": 1,
+    "open": 12,
+    "overdue": 2,
     "items": [
       {
         "id": 31,
@@ -82,6 +82,13 @@
         "id": 65,
         "title": "",
         "status": "in_progress",
+        "overdue": true,
+        "need": "구현"
+      },
+      {
+        "id": 66,
+        "title": "",
+        "status": "in_progress",
         "overdue": false,
         "need": "구현"
       }
@@ -139,7 +146,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T21:17:34+09:00",
+    "updated_at": "2027-01-02T21:27:30+09:00",
     "total": 60,
     "done": 53,
     "open": 7,
