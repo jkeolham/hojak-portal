@@ -2,7 +2,7 @@
   "schema": "screensaver-dashboard/v1",
   "updated_at": "2027-01-02T20:20:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T20:17:30+09:00",
+    "updated_at": "2027-01-02T20:27:26+09:00",
     "total": 64,
     "done": 54,
     "open": 10,
@@ -132,7 +132,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T20:17:30+09:00",
+    "updated_at": "2027-01-02T20:27:26+09:00",
     "total": 60,
     "done": 53,
     "open": 7,
@@ -203,11 +203,11 @@
       },
       {
         "blog": "donkyeol",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "01/01",
-        "gap_days": 1,
-        "week_count": 6
+        "last_date": "01/02",
+        "gap_days": 0,
+        "week_count": 7
       },
       {
         "blog": "thefishing",
