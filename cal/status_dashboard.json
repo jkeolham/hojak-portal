@@ -1,8 +1,8 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-02T11:05:01+09:00",
+  "updated_at": "2027-01-02T11:35:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-02T11:17:39+09:00",
+    "updated_at": "2027-01-02T11:27:46+09:00",
     "total": 57,
     "done": 54,
     "open": 3,
@@ -83,7 +83,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-02T11:17:39+09:00",
+    "updated_at": "2027-01-02T11:27:46+09:00",
     "total": 60,
     "done": 52,
     "open": 8,
@@ -193,16 +193,16 @@
       },
       {
         "blog": "bomal",
-        "today": 0,
+        "today": 1,
         "goal": "1",
-        "last_date": "01/01",
-        "gap_days": 1,
-        "week_count": 5
+        "last_date": "01/02",
+        "gap_days": 0,
+        "week_count": 6
       }
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-02T11:05:01+09:00",
+    "updated_at": "2027-01-02T11:35:01+09:00",
     "members": [
       {
         "id": "liv",
