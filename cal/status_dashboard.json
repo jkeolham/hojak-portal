@@ -1,12 +1,12 @@
 {
   "schema": "screensaver-dashboard/v1",
-  "updated_at": "2027-01-03T00:20:01+09:00",
+  "updated_at": "2027-01-03T00:50:01+09:00",
   "liv_board": {
-    "updated_at": "2027-01-03T00:27:55+09:00",
+    "updated_at": "2027-01-03T00:47:42+09:00",
     "total": 69,
     "done": 55,
     "open": 14,
-    "overdue": 4,
+    "overdue": 3,
     "items": [
       {
         "id": 31,
@@ -95,9 +95,9 @@
       {
         "id": 68,
         "title": "",
-        "status": "in_progress",
-        "overdue": true,
-        "need": "구현"
+        "status": "review_waiting",
+        "overdue": false,
+        "need": "검증"
       },
       {
         "id": 69,
@@ -160,7 +160,7 @@
     ]
   },
   "minami_board": {
-    "updated_at": "2027-01-03T00:27:55+09:00",
+    "updated_at": "2027-01-03T00:47:42+09:00",
     "total": 60,
     "done": 53,
     "open": 7,
@@ -272,7 +272,7 @@
     ]
   },
   "muse_quota": {
-    "updated_at": "2027-01-03T00:20:01+09:00",
+    "updated_at": "2027-01-03T00:50:01+09:00",
     "members": [
       {
         "id": "liv",
